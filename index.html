@@ -537,6 +537,10 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
 .dt-srail-btn{width:46px;height:46px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--text);transition:transform .12s,border-color .12s,background .12s}
 .dt-srail-btn:hover,.dt-srail-btn.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card));transform:scale(1.06)}
 .dt-short-info{max-width:440px;margin:12px auto 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.dt-sh-nav{max-width:440px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dt-sh-nav button{padding:11px 14px;border-radius:12px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dt-sh-nav .dt-sh-next-big{background:var(--accent);color:var(--ink);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.dt-sh-nav .dt-sh-prev-big{background:var(--card);border:1px solid var(--line);color:var(--text)}
 .dt-pip{position:fixed;right:14px;bottom:84px;z-index:55;width:min(320px,84vw);background:var(--elev);border:1.5px solid var(--accent);border-radius:14px;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.65)}
 .dt-pip[hidden]{display:none}
 .dt-pip-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--card);font-size:11.5px;font-weight:700}
@@ -862,7 +866,7 @@ const savePls=()=>LS.set('dokify_pls_v3',userPls);
 const saveYtSaved=()=>LS.set('dokify_yt_saved_v1',ytSaved);
 const saveLocalMeta=()=>LS.set('dokify_local_meta_v4',localTracks);
 const DEFAULT_YT_KEY='AIzaSyA2a8kp3ls-PdfGdyOfwM2uunAX9jquiMM';
-const getYtKey=()=>LS.rawGet('dokify-ykey').trim()||DEFAULT_YT_KEY;
+const getYtKey=()=>{const k=LS.rawGet('dokify-ykey').trim();return /^AIza.{25,}$/.test(k)?k:DEFAULT_YT_KEY};
 const trackCacheKey=t=>'dokify-r:'+((t.artist||'')+'|'+t.title).toLowerCase();
 
 const LDB={
@@ -998,12 +1002,25 @@ const DZAPI={
 };
 
 async function ytApi(path,overrideKey){
-  const key=(overrideKey!==undefined?overrideKey:getYtKey()).trim();
-  const url='https://www.googleapis.com/youtube/v3/'+path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(key);
-  let r,j;
-  try{r=await fetch(url);j=await r.json().catch(()=>({}))}
-  catch(e){j=await jsonp(url,true);r={ok:!j.error,status:(j.error&&j.error.code)||200}}
-  if(!r.ok)throw new Error('YouTube: '+((j.error&&j.error.message)||r.status));
+  const key=(overrideKey!==undefined?overrideKey:getYtKey()).trim()||DEFAULT_YT_KEY;
+  const run=async k=>{
+    const url='https://www.googleapis.com/youtube/v3/'+path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(k);
+    let r,j;
+    try{r=await fetch(url);j=await r.json().catch(()=>({}))}
+    catch(e){j=await jsonp(url,true);r={ok:!j.error,status:(j.error&&j.error.code)||200}}
+    return {r,j};
+  };
+  let {r,j}=await run(key);
+  // If a saved custom key is invalid/blocked, auto-recover back to DEFAULT_YT_KEY.
+  if(!r.ok&&overrideKey===undefined&&key!==DEFAULT_YT_KEY&&(r.status===400||r.status===403)){
+    LS.rawSet('dokify-ykey','');
+    ({r,j}=await run(DEFAULT_YT_KEY));
+  }
+  if(!r.ok){
+    const msg=(j.error&&j.error.message)||String(r.status);
+    if(r.status===429||/quota/i.test(msg))throw new Error('Cota diária de buscas do YouTube atingida (feeds Em Alta, Canais e Shorts continuam ativos; ou cole sua chave grátis em ⚙).');
+    throw new Error('YouTube: '+msg);
+  }
   return j;
 }
 const ALT_VER_RE=/\b(slowed|sped\s*up|speed\s*up|nightcore|remix|cover|karaoke|8d|reverb|mashup|tiktok|shorts|reaction|pitched|chipmunk|alvin|bass\s*boosted)\b/i;
@@ -1920,8 +1937,10 @@ function openQueue(){
 }
 function openCfg(){
   const custom=LS.rawGet('dokify-ykey').trim();
-  $('#ykey').value=custom;
-  $('#cfgSt').textContent=custom?'Usando sua chave personalizada ✓':'Chave padrão do DokiFy ativa ✓ (opcional: cole outra acima)';
+  $('#ykey').value=/^AIza.{25,}$/.test(custom)?custom:'';
+  $('#cfgSt').textContent=/^AIza.{25,}$/.test(custom)
+    ?'Usando sua chave personalizada ✓'
+    :'Chave padrão do DokiFy ativa automaticamente para todos ✓ (opcional: cole sua própria chave grátis acima para ter cota exclusiva de buscas)';
   $('#cfgSt').classList.remove('err');
   $('#cfgOv').hidden=false;
 }
@@ -3707,24 +3726,25 @@ const DT_THEMES=[
   {id:'arcade',label:'🎮 Arcade Gold',dot:'#FFD166'}
 ];
 const DT_SHORT_TOPICS=[
-  {id:'hot',label:'🔥 Em Alta',q:'#shorts brasil viral comedia'},
-  {id:'games',label:'🎮 Games',q:'#shorts gameplay minecraft valorant roblox'},
-  {id:'anime',label:'🌸 Anime',q:'#shorts anime edit cena'},
-  {id:'ddlc',label:'🎀 DDLC',q:'#shorts doki doki literature club ddlc'},
-  {id:'memes',label:'😂 Memes',q:'#shorts memes brasil engraçado'},
-  {id:'music',label:'🎵 Música',q:'#shorts musica edit cover'}
+  {id:'hot',label:'🔥 Em Alta',cat:'',reg:'BR'},
+  {id:'games',label:'🎮 Games',cat:'20',reg:'BR'},
+  {id:'comedy',label:'😂 Comédia',cat:'23',reg:'BR'},
+  {id:'ent',label:'🌸 Entretenimento',cat:'24',reg:'BR'},
+  {id:'music',label:'🎵 Música',cat:'10',reg:'BR'},
+  {id:'global',label:'🌎 Global',cat:'',reg:'US'}
 ];
 const DT_CATS=[
   {id:'trending',label:'Em Alta 🔥',mode:'pop',cat:''},
   {id:'shorts',label:'⚡ Shorts',mode:'shorts'},
-  {id:'live',label:'🔴 Ao Vivo',mode:'live'},
   {id:'subs',label:'Inscrições ⭐',mode:'subs'},
   {id:'games',label:'Games 🎮',mode:'pop',cat:'20'},
-  {id:'anime',label:'Anime 🌸',mode:'search',q:'anime brasil review episodios trailers'},
-  {id:'ddlc',label:'DDLC 🎀',mode:'search',q:'doki doki literature club gameplay historia mods'},
-  {id:'podcasts',label:'Podcasts 🎙️',mode:'search',q:'podcast brasil corte episodio completo'},
+  {id:'ent',label:'Entretenimento 🎬',mode:'pop',cat:'24'},
+  {id:'comedy',label:'Comédia 😂',mode:'pop',cat:'23'},
   {id:'tech',label:'Tech 💻',mode:'pop',cat:'28'},
   {id:'music',label:'Música 🎵',mode:'pop',cat:'10'},
+  {id:'sports',label:'Esportes ⚽',mode:'pop',cat:'17'},
+  {id:'ddlc',label:'DDLC 🎀',mode:'search',q:'doki doki literature club gameplay historia mods'},
+  {id:'live',label:'🔴 Ao Vivo',mode:'live'},
   {id:'lists',label:'Listas 📋',mode:'lists'},
   {id:'wl',label:'Assistir Depois 📌',mode:'wl'},
   {id:'hist',label:'Histórico 🕒',mode:'hist'}
@@ -3860,12 +3880,38 @@ function closeDtPip(){
 $('#dtPipClose').onclick=closeDtPip;
 $('#dtPipExpand').onclick=()=>{const v=dtState.pipVideo;closeDtPip();if(v)openDtWatch(v)};
 
+// Fetch creator's uploads via playlistItems (1 unit out of 10,000/day — avoids search.list 100/day cap!).
+async function dtChannelUploads(channelId,max=16){
+  if(!channelId||!channelId.startsWith('UC'))return [];
+  const plId='UU'+channelId.slice(2);
+  const j=await ytApi(`playlistItems?part=snippet,contentDetails&playlistId=${encodeURIComponent(plId)}&maxResults=${max}`);
+  const raw=(j.items||[]).map(x=>{
+    const sn=x.snippet||{};
+    const vid=(sn.resourceId&&sn.resourceId.videoId)||(x.contentDetails&&x.contentDetails.videoId)||'';
+    if(!vid)return null;
+    const th=sn.thumbnails||{};
+    return {
+      vid,title:dec(sn.title||'Vídeo'),channel:dec(sn.videoOwnerChannelTitle||sn.channelTitle||'Criador'),
+      channelId:sn.videoOwnerChannelId||sn.channelId||channelId,
+      thumb:(th.high||th.medium||th.default||{}).url||`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+      dur:0,views:0,likes:0,published:sn.publishedAt||'',desc:sn.description||'',emb:true
+    };
+  }).filter(Boolean);
+  return dtEnrichVideos(raw);
+}
+function dtStepShort(delta){
+  if(!dtState.shorts.length)return;
+  dtState.shortIdx=(dtState.shortIdx+delta+dtState.shorts.length)%dtState.shorts.length;
+  renderView();
+  const main=$('#main');if(main)main.scrollTop=0;
+  try{window.focus()}catch(e){}
+}
 async function dtLoadShorts(topicId='hot',openPage=false,startIdx=0){
   dtState.shortTopic=topicId;
   const tp=DT_SHORT_TOPICS.find(x=>x.id===topicId)||DT_SHORT_TOPICS[0];
   const ck='sh:'+tp.id;
   if(openPage)setNav({tab:'tube',page:'dt_shorts',data:null});
-  if(dtMemCache[ck]){
+  if(dtMemCache[ck]&&dtMemCache[ck].length){
     dtState.shorts=dtReg(dtMemCache[ck]);
     dtState.shortIdx=Math.max(0,Math.min(startIdx,dtState.shorts.length-1));
     dtState.shortLoading=false;
@@ -3875,11 +3921,28 @@ async function dtLoadShorts(topicId='hot',openPage=false,startIdx=0){
   dtState.shortLoading=true;
   if(navState.page==='dt_shorts')renderView();
   try{
-    const j=await ytApi(`search?part=snippet&type=video&videoDuration=short&videoEmbeddable=true&maxResults=15&q=${encodeURIComponent(tp.q)}`);
-    const items=dtReg(await dtEnrichVideos((j.items||[]).map(normDtItem).filter(Boolean)));
-    dtMemCache[ck]=items;dtState.shorts=items;
-    dtState.shortIdx=Math.max(0,Math.min(startIdx,items.length-1));
-  }catch(e){toast('Erro ao carregar DokiShorts.')}
+    // Use videos.list mostPopular (10,000/day quota, zero search.list calls!) and prioritize true short clips (<=90s).
+    const fetchPop=async(reg,cat)=>{
+      const p=`videos?part=snippet,contentDetails,statistics,status&chart=mostPopular&regionCode=${reg}&maxResults=50${cat?'&videoCategoryId='+cat:''}`;
+      const j=await ytApi(p);
+      return (j.items||[]).map(normDtItem).filter(v=>v&&v.emb!==false&&!v.isLive);
+    };
+    let all=await fetchPop(tp.reg||'BR',tp.cat||'');
+    let shorts=all.filter(v=>v.dur>0&&v.dur<=90);
+    if(shorts.length<8){
+      const extra=await fetchPop(tp.reg==='BR'?'US':'BR',tp.cat||'').catch(()=>[]);
+      const seen=new Set(shorts.map(x=>x.vid));
+      extra.filter(v=>v.dur>0&&v.dur<=90&&!seen.has(v.vid)).forEach(v=>{seen.add(v.vid);shorts.push(v)});
+    }
+    if(shorts.length<5){
+      // Fallback: shortest popular videos available so DokiShorts is never empty.
+      const seen=new Set(shorts.map(x=>x.vid));
+      [...all].sort((a,b)=>(a.dur||9999)-(b.dur||9999)).forEach(v=>{if(!seen.has(v.vid)&&shorts.length<15){seen.add(v.vid);shorts.push(v)}});
+    }
+    shorts.sort((a,b)=>((a.dur||999)<=65?0:1)-((b.dur||999)<=65?0:1));
+    dtMemCache[ck]=dtReg(shorts);dtState.shorts=shorts;
+    dtState.shortIdx=Math.max(0,Math.min(startIdx,Math.max(0,shorts.length-1)));
+  }catch(e){toast('Erro ao carregar DokiShorts: '+(e.message||''))}
   dtState.shortLoading=false;
   if(navState.page==='dt_shorts'||navState.page==='tube')renderView();
 }
@@ -3936,11 +3999,11 @@ async function dtLoadCat(catId,force=false){
     if(!force&&dtMemCache[ck]){dtState.videos=dtReg(dtMemCache[ck]);dtState.loading=false;renderView();return}
     dtState.loading=true;renderView();
     try{
-      const jobs=dtSubs.slice(0,4).map(c=>ytApi(`search?part=snippet&type=video&order=date&videoEmbeddable=true&maxResults=6&channelId=${encodeURIComponent(c.id)}`).catch(()=>({items:[]})));
+      const jobs=dtSubs.slice(0,5).map(c=>dtChannelUploads(c.id,6).catch(()=>[]));
       const res=await Promise.all(jobs);
-      let raw=[];res.forEach(j=>raw.push(...(j.items||[]).map(normDtItem).filter(Boolean)));
+      let raw=[];res.forEach(list=>raw.push(...list));
       raw.sort((a,b)=>new Date(b.published||0)-new Date(a.published||0));
-      const enriched=dtReg(await dtEnrichVideos(raw.slice(0,20)));
+      const enriched=dtReg(raw.slice(0,24));
       dtMemCache[ck]=enriched;dtState.videos=enriched;
     }catch(e){dtState.err=e.message||'Não consegui carregar suas inscrições.'}
     dtState.loading=false;if(navState.page==='tube')renderView();return;
@@ -3951,9 +4014,13 @@ async function dtLoadCat(catId,force=false){
   try{
     let items=[];
     if(cat.mode==='pop'){
-      const p=`videos?part=snippet,contentDetails,statistics,status&chart=mostPopular&regionCode=BR&maxResults=20${cat.cat?'&videoCategoryId='+cat.cat:''}`;
+      const p=`videos?part=snippet,contentDetails,statistics,status&chart=mostPopular&regionCode=BR&maxResults=35${cat.cat?'&videoCategoryId='+cat.cat:''}`;
       const j=await ytApi(p);
       items=(j.items||[]).map(normDtItem).filter(v=>v&&v.emb!==false);
+      if(catId==='trending'&&!dtState.shorts.length){
+        const sh=items.filter(v=>v.dur>0&&v.dur<=90);
+        if(sh.length){dtState.shorts=dtReg(sh);dtMemCache['sh:hot']=sh}
+      }
     }else if(cat.mode==='live'){
       const j=await ytApi(`search?part=snippet&type=video&eventType=live&videoEmbeddable=true&regionCode=BR&maxResults=16&q=${encodeURIComponent('ao vivo brasil games musica')}`);
       items=await dtEnrichVideos((j.items||[]).map(x=>{const n=normDtItem(x);if(n)n.isLive=true;return n}).filter(Boolean));
@@ -3964,7 +4031,6 @@ async function dtLoadCat(catId,force=false){
     dtMemCache[ck]=dtReg(items);dtState.videos=items;
   }catch(e){dtState.err=e.message||'Sem conexão ou cota do YouTube esgotada.'}
   dtState.loading=false;
-  if(catId==='trending'&&!dtState.shorts.length)dtLoadShorts('hot',false,0);
   if(navState.page==='tube')renderView();
 }
 async function dtSearch(q){
@@ -4026,10 +4092,8 @@ async function openDtWatch(v){
     const relJobs=[];
     if(chId)relJobs.push(ytApi(`channels?part=snippet,statistics&id=${encodeURIComponent(chId)}`).catch(()=>null));
     else relJobs.push(Promise.resolve(null));
-    const relQ=chId?`search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&channelId=${encodeURIComponent(chId)}`
-      :`search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q=${encodeURIComponent(watchData.video.title.slice(0,45))}`;
-    relJobs.push(ytApi(relQ).catch(()=>null));
-    const [chRes,relRes]=await Promise.all(relJobs);
+    relJobs.push(chId?dtChannelUploads(chId,10).catch(()=>[]):Promise.resolve([]));
+    const [chRes,relList]=await Promise.all(relJobs);
     if(navState.page!=='dt_watch'||navState.data!==watchData)return;
     if(chRes&&chRes.items&&chRes.items[0]){
       const ci=chRes.items[0];
@@ -4040,7 +4104,8 @@ async function openDtWatch(v){
         videos:+(ci.statistics&&ci.statistics.videoCount||0)
       };
     }
-    const relRaw=((relRes&&relRes.items)||[]).map(normDtItem).filter(x=>x&&x.vid!==watchData.video.vid);
+    let relRaw=(relList||[]).filter(x=>x&&x.vid!==watchData.video.vid);
+    if(!relRaw.length)relRaw=(dtState.videos||[]).filter(x=>x&&x.vid!==watchData.video.vid);
     watchData.related=dtReg(relRaw.slice(0,8));
   }catch(e){}
   watchData.loadingMeta=false;
@@ -4055,7 +4120,7 @@ async function openDtChannel(channelId,channelName){
   try{
     const [ci,vs]=await Promise.all([
       ytApi(`channels?part=snippet,statistics&id=${encodeURIComponent(channelId)}`).catch(()=>null),
-      ytApi(`search?part=snippet&type=video&order=date&videoEmbeddable=true&maxResults=18&channelId=${encodeURIComponent(channelId)}`)
+      dtChannelUploads(channelId,18)
     ]);
     if(ci&&ci.items&&ci.items[0]){
       const x=ci.items[0];
@@ -4067,7 +4132,7 @@ async function openDtChannel(channelId,channelName){
       const s=dtSubs.find(z=>z.id===channelId);
       if(s&&chData.avatar){s.avatar=chData.avatar;s.name=chData.name;saveDtSubs()}
     }
-    chData.videos=dtReg(await dtEnrichVideos((vs.items||[]).map(normDtItem).filter(Boolean)));
+    chData.videos=dtReg(vs||[]);
     dtMemCache[ck]={name:chData.name,avatar:chData.avatar,desc:chData.desc,subs:chData.subs,vcount:chData.vcount,videos:chData.videos};
   }catch(e){chData.err=e.message||'Não consegui carregar os vídeos deste canal.'}
   chData.loading=false;
@@ -4152,9 +4217,9 @@ function renderDtShorts(v){
   const lkOn=curS&&!!dtLikes[curS.vid];
   const wlOn=curS&&isDtWl(curS.vid);
   const subOn=curS&&isDtSub(curS.channelId);
-  v.innerHTML=`<div class="page">
+  v.innerHTML=`<div class="page" id="dtShortsWrap">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:8px"><span class="dt-sh-tag" style="position:static;font-size:12px;padding:4px 10px">⚡ DokiShorts</span><small style="color:var(--muted)">Use ↑ / ↓ para trocar</small></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="dt-sh-tag" style="position:static;font-size:12px;padding:4px 10px">⚡ DokiShorts</span><small style="color:var(--muted)">Arraste ↑/↓, role o mouse ou clique abaixo</small></div>
       <div style="display:flex;gap:6px">
         <button class="btn-ghost" id="dtThemeToggle" style="padding:6px 11px;font-size:12px">🎨 Temas</button>
         <button class="btn-ghost" id="dtShBackTube" style="padding:6px 11px;font-size:12px">← DokiTube</button>
@@ -4177,16 +4242,25 @@ function renderDtShorts(v){
           <button class="dt-srail-btn" id="dtShNext" title="Próximo Short (↓)">⬇️</button>
         </div>
       </div>
+      <div class="dt-sh-nav">
+        <button class="dt-sh-prev-big" id="dtShPrev2">⬆️ Anterior</button>
+        <button class="dt-sh-next-big" id="dtShNext2">⬇️ Próximo Short</button>
+      </div>
       <div class="dt-short-info">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
           <div class="dt-chbar-l" data-dt-ch="${esc(curS.channelId)}" data-dt-chn="${esc(curS.channel)}">
             <div class="dt-av" style="${grad(hashH(curS.channelId||curS.channel))}">${esc((curS.channel||'D')[0].toUpperCase())}</div>
-            <div><b>${esc(curS.channel)}</b><small>Short ${dtState.shortIdx+1} de ${list.length}${curS.views?' · '+fmtViews(curS.views)+' views':''}</small></div>
+            <div><b>${esc(curS.channel)}</b><small>Short ${dtState.shortIdx+1} de ${list.length}${curS.views?' · '+fmtViews(curS.views)+' views':''}${curS.dur?' · '+fmt(curS.dur):''}</small></div>
           </div>
           <button class="dt-subbtn${subOn?' on':''}" id="dtShSub">${subOn?'✓ Inscrito':'⭐ Inscrever'}</button>
         </div>
         <p style="font-size:13px;font-weight:700;margin-top:8px;line-height:1.35">${esc(curS.title)}</p>
-      </div>`}
+      </div>
+      <div class="sec-head" style="max-width:520px;margin:16px auto 8px"><h2>Próximos Shorts ⚡</h2></div>
+      <div class="dt-sh-shelf" style="max-width:520px;margin:0 auto">${list.map((s,i)=>`<div class="dt-sh-card" data-dt-shidx="${i}" style="${i===dtState.shortIdx?'border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)':''}">
+        <div class="dt-sh-th"><img src="${esc(s.thumb)}" alt="" loading="lazy"><span class="dt-sh-tag">${i===dtState.shortIdx?'▶ AGORA':'#'+(i+1)}</span></div>
+        <div class="dt-sh-card-b"><b>${esc(s.title)}</b><small>${esc(s.channel)}</small></div>
+      </div>`).join('')}</div>`}
   </div>`;
 }
 function dtWatchMetaHTML(wd){
@@ -4297,9 +4371,26 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{
   if(navState.page!=='dt_shorts'||!dtState.shorts.length)return;
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-  if(e.key==='ArrowDown'){e.preventDefault();dtState.shortIdx=(dtState.shortIdx+1)%dtState.shorts.length;renderView()}
-  else if(e.key==='ArrowUp'){e.preventDefault();dtState.shortIdx=(dtState.shortIdx-1+dtState.shorts.length)%dtState.shorts.length;renderView()}
+  if(e.key==='ArrowDown'){e.preventDefault();dtStepShort(1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();dtStepShort(-1)}
 });
+let dtWheelTs=0,dtTouchY=0;
+document.addEventListener('wheel',e=>{
+  if(navState.page!=='dt_shorts'||!dtState.shorts.length)return;
+  if(e.target&&e.target.closest('.dt-sh-shelf,.gchips'))return;
+  if(Math.abs(e.deltaY)<28||Date.now()-dtWheelTs<450)return;
+  dtWheelTs=Date.now();
+  dtStepShort(e.deltaY>0?1:-1);
+},{passive:true});
+document.addEventListener('touchstart',e=>{
+  if(navState.page!=='dt_shorts'||!e.touches||!e.touches[0])return;
+  dtTouchY=e.touches[0].clientY;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(navState.page!=='dt_shorts'||!dtState.shorts.length||!dtTouchY||!e.changedTouches||!e.changedTouches[0])return;
+  const dy=dtTouchY-e.changedTouches[0].clientY;dtTouchY=0;
+  if(Math.abs(dy)>=55)dtStepShort(dy>0?1:-1);
+},{passive:true});
 document.addEventListener('submit',e=>{
   if(e.target&&e.target.id==='dtSearchForm'){
     e.preventDefault();dtSearch($('#dtSearchIn').value);return;
@@ -4345,8 +4436,8 @@ document.addEventListener('click',e=>{
     else toast('Carregue um feed primeiro!');
     return;
   }
-  if(el.closest('#dtShPrev')&&dtState.shorts.length){dtState.shortIdx=(dtState.shortIdx-1+dtState.shorts.length)%dtState.shorts.length;renderView();return}
-  if(el.closest('#dtShNext')&&dtState.shorts.length){dtState.shortIdx=(dtState.shortIdx+1)%dtState.shorts.length;renderView();return}
+  if((el.closest('#dtShPrev')||el.closest('#dtShPrev2'))&&dtState.shorts.length){dtStepShort(-1);return}
+  if((el.closest('#dtShNext')||el.closest('#dtShNext2'))&&dtState.shorts.length){dtStepShort(1);return}
   if(el.closest('#dtShLike')&&dtState.shorts[dtState.shortIdx]){const vid=dtState.shorts[dtState.shortIdx].vid;dtLikes[vid]=!dtLikes[vid];saveDtLikes();renderView();toast(dtLikes[vid]?'Short curtido 💖':'Curtida removida');return}
   if(el.closest('#dtShWl')&&dtState.shorts[dtState.shortIdx]){toggleDtWl(dtState.shorts[dtState.shortIdx]);return}
   if(el.closest('#dtShSub')&&dtState.shorts[dtState.shortIdx]){const s=dtState.shorts[dtState.shortIdx];toggleDtSub(s.channelId,s.channel,'');return}
@@ -4434,12 +4525,12 @@ document.addEventListener('click',e=>{
   }
 });
 
-/* ===== SISTEMA DE ATUALIZAÇÃO OTA (Android + Windows + Linux Bazzite) ===== */
-const APP_VERSION='5.5.6';
+/* ===== SISTEMA DE ATUALIZAÇÃO OTA 100% AUTOMÁTICO (Android + Windows + Linux Bazzite) ===== */
+const APP_VERSION='5.6.0';
 // Servidor oficial de atualizações automáticas (GitHub Pages do Arthur):
 const DEFAULT_OTA_URL='https://arthurlalaista123-hub.github.io/dokify/version.json';
 const getOtaUrl=()=>LS.rawGet('dokify_ota_url').trim()||DEFAULT_OTA_URL;
-let otaPending=null;
+let otaPending=null,otaBusy=false,otaAutoFailedVer='';
 
 function cmpSemver(a,b){
   const pa=String(a||'0').replace(/^v/i,'').split('.').map(n=>parseInt(n,10)||0);
@@ -4452,7 +4543,11 @@ function cmpSemver(a,b){
 function isSafeOtaUrl(u){
   return typeof u==='string'&&(u.startsWith('https://')||u.startsWith('http://127.0.0.1:')||u.startsWith('http://localhost:'));
 }
+function canApplyOtaHere(){
+  return !!(window.AndroidUpdater&&window.AndroidUpdater.applyUpdate)||location.hostname==='127.0.0.1'||location.hostname==='localhost';
+}
 async function otaCheck(silent=false){
+  if(otaBusy)return;
   const u=getOtaUrl();
   const st=$('#otaSt');
   if(!u){
@@ -4468,6 +4563,12 @@ async function otaCheck(silent=false){
     if(!j||!j.version||!j.url)throw new Error('version.json inválido');
     if(cmpSemver(j.version,APP_VERSION)>0){
       otaPending=j;
+      // Zero-click auto-update whenever running inside the installed APK / EXE / Linux app!
+      if(canApplyOtaHere()&&otaAutoFailedVer!==j.version){
+        if(st)st.textContent=`Baixando e instalando v${j.version} automaticamente…`;
+        await otaApplyNow(true);
+        return;
+      }
       $('#otaMsg').textContent=`✨ Nova atualização v${j.version}${j.notes?' — '+j.notes:''}`;
       $('#otaBanner').hidden=false;
       if(!silent&&st)st.textContent=`Atualização v${j.version} disponível! Toque em "Atualizar agora" no topo.`;
@@ -4478,9 +4579,11 @@ async function otaCheck(silent=false){
     if(!silent&&st)st.textContent='Não consegui verificar: '+e.message;
   }
 }
-async function otaApplyNow(){
-  if(!otaPending||!isSafeOtaUrl(otaPending.url)){toast('URL de atualização inválida.');return}
-  const btn=$('#otaNowBtn');btn.textContent='Baixando…';btn.disabled=true;
+async function otaApplyNow(auto=false){
+  if(otaBusy||!otaPending||!isSafeOtaUrl(otaPending.url)){if(!auto)toast('URL de atualização inválida.');return}
+  otaBusy=true;
+  const btn=$('#otaNowBtn');if(btn){btn.textContent='Atualizando…';btn.disabled=true}
+  if(auto)toast(`✨ Atualizando DokiFy para v${otaPending.version}…`);
   try{
     const r=await fetch(otaPending.url+(otaPending.url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error('Falha no download ('+r.status+')');
@@ -4498,11 +4601,14 @@ async function otaApplyNow(){
       throw new Error('Abra pelo app instalado (APK/EXE/Linux) para aplicar OTA.');
     }
     if(!ok)throw new Error('Não foi possível salvar a atualização.');
-    toast(`Atualizado para v${otaPending.version}! Recarregando…`);
-    setTimeout(()=>location.reload(),700);
+    toast(`Atualizado para v${otaPending.version} ✓ Recarregando…`);
+    setTimeout(()=>location.reload(),450);
   }catch(e){
-    btn.textContent='Atualizar agora';btn.disabled=false;
-    toast('Erro ao atualizar: '+e.message);
+    otaBusy=false;
+    if(auto&&otaPending)otaAutoFailedVer=otaPending.version;
+    if(btn){btn.textContent='Atualizar agora';btn.disabled=false}
+    if(!auto)toast('Erro ao atualizar: '+e.message);
+    else if(otaPending){$('#otaMsg').textContent=`✨ Nova atualização v${otaPending.version}`;$('#otaBanner').hidden=false}
   }
 }
 async function otaRollback(){
@@ -4517,7 +4623,7 @@ async function otaRollback(){
   }catch(e){toast('Erro ao restaurar.')}
 }
 
-$('#otaNowBtn').onclick=otaApplyNow;
+$('#otaNowBtn').onclick=()=>otaApplyNow(false);
 $('#otaDismiss').onclick=()=>$('#otaBanner').hidden=true;
 document.addEventListener('click',e=>{
   const el=e.target;
@@ -4531,7 +4637,11 @@ setTheme(LS.get('dokify_theme_v3','dark'));
 renderSidebarPls();
 renderView();
 loadHome();
-setTimeout(()=>otaCheck(true),2500);
+// Auto-check & auto-apply updates on startup, every 60s, and whenever returning to the app.
+setTimeout(()=>otaCheck(true),700);
+setInterval(()=>otaCheck(true),60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)otaCheck(true)});
+window.addEventListener('focus',()=>otaCheck(true));
 </script>
 </body>
 </html>

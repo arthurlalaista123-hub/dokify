@@ -1,5 +1,5 @@
 {
-  "version": "5.5.6",
-  "notes": "Teste OTA ao vivo: ícone da Natsuki removido do DokiTube (voltou o ícone ▶).",
+  "version": "5.6.0",
+  "notes": "OTA 100% automático (sem clicar), DokiShorts funcionando sem estourar cota + swipe/scroll/botões pra baixo, e recuperação automática da chave YouTube.",
   "url": "https://arthurlalaista123-hub.github.io/dokify/index.html"
 }
