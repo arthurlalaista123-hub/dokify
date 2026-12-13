@@ -850,13 +850,17 @@ const saveLikes=()=>LS.set('dokify_liked_v3',likedMap);
 const savePls=()=>LS.set('dokify_pls_v3',userPls);
 const saveYtSaved=()=>LS.set('dokify_yt_saved_v1',ytSaved);
 const saveLocalMeta=()=>LS.set('dokify_local_meta_v4',localTracks);
+const OLD_SHARED_KEYS=new Set(['AIzaSyA2a8kp3ls-PdfGdyOfwM2uunAX9jquiMM','AIzaSyA-Ntu9vF_luK9pLg7tU6DRyi-vbqUMgoY']);
 const DEFAULT_YT_KEYS=['AIzaSyBKyywG1hFMaY-La2uvwAfZMXwIBRMQ5vI','AIzaSyA2a8kp3ls-PdfGdyOfwM2uunAX9jquiMM'];
 const DEFAULT_YT_KEY=DEFAULT_YT_KEYS[0];
-const getYtKeyPool=()=>{
-  const custom=LS.rawGet('dokify-ykey').split(/[\s,;]+/).map(s=>s.trim()).filter(k=>/^AIza.{25,}$/.test(k));
-  const all=[...custom,...DEFAULT_YT_KEYS];
-  return [...new Set(all)];
+const getCustomYtKeys=()=>{
+  const raw=LS.rawGet('dokify-ykey').split(/[\s,;]+/).map(s=>s.trim()).filter(k=>/^AIza.{25,}$/.test(k));
+  const clean=raw.filter(k=>!OLD_SHARED_KEYS.has(k));
+  // Auto-clean legacy shared keys saved in ⚙ so existing phones immediately switch to Cloudflare Worker + dokify-2.
+  if(raw.length&&!clean.length)LS.rawSet('dokify-ykey','');
+  return clean;
 };
+const getYtKeyPool=()=>[...new Set([...getCustomYtKeys(),...DEFAULT_YT_KEYS])];
 const getYtKey=()=>getYtKeyPool()[0]||DEFAULT_YT_KEY;
 const trackCacheKey=t=>'dokify-r:'+((t.artist||'')+'|'+t.title).toLowerCase();
 
@@ -994,21 +998,22 @@ const DZAPI={
 
 const YT_PROXY_URL='https://dokify-yt.dokify-arthur.workers.dev';
 async function ytApi(path,overrideKey){
-  const customKeys=overrideKey!==undefined?[overrideKey.trim()]:LS.rawGet('dokify-ykey').split(/[\s,;]+/).map(s=>s.trim()).filter(k=>/^AIza.{25,}$/.test(k));
-  // Use Cloudflare global KV cache proxy by default (shares cache across all friends -> ~95% quota saved!).
-  if(overrideKey===undefined&&!customKeys.length&&YT_PROXY_URL){
+  const customKeys=overrideKey!==undefined?[overrideKey.trim()]:getCustomYtKeys();
+  const tryProxy=async()=>{
+    if(!YT_PROXY_URL)return null;
     try{
       const pr=await fetch(YT_PROXY_URL+'/'+path.replace(/^\/+/,''));
       const pj=await pr.json().catch(()=>({}));
-      if(pr.ok)return pj;
-      const pmsg=(pj.error&&pj.error.message)||String(pr.status);
-      if(pr.status===429||/quota/i.test(pmsg))throw new Error('Cota diária de buscas do YouTube atingida (reseta às 05h). Use Audius ♾️ grátis ou cole sua chave em ⚙.');
-    }catch(pe){
-      if(pe&&/Cota diária/.test(pe.message||''))throw pe;
-      // Network/proxy error -> fall back transparently to direct YouTube API below.
-    }
+      if(pr.ok)return {ok:true,data:pj};
+      return {ok:false,status:pr.status,data:pj};
+    }catch(e){return null}
+  };
+  // Default path: go straight through Cloudflare global 7-day KV cache proxy.
+  if(overrideKey===undefined&&!customKeys.length){
+    const pr=await tryProxy();
+    if(pr&&pr.ok)return pr.data;
   }
-  const pool=customKeys.length?customKeys:getYtKeyPool();
+  const pool=overrideKey!==undefined?customKeys:getYtKeyPool();
   const run=async k=>{
     const url='https://www.googleapis.com/youtube/v3/'+path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(k);
     let r,j;
@@ -1023,6 +1028,11 @@ async function ytApi(path,overrideKey){
     lastR=r;lastJ=j;
     const msg=(j.error&&j.error.message)||'';
     if(!(r.status===400||r.status===403||r.status===429||/quota/i.test(msg)))break;
+  }
+  // If custom key failed/429, also try Cloudflare proxy as final fallback!
+  if(overrideKey===undefined&&customKeys.length){
+    const pr=await tryProxy();
+    if(pr&&pr.ok)return pr.data;
   }
   const msg=(lastJ.error&&lastJ.error.message)||String(lastR.status);
   if(lastR.status===429||/quota/i.test(msg))throw new Error('Cota diária de buscas do YouTube atingida (reseta às 05h). Use Audius ♾️ grátis ou adicione outra chave em ⚙.');
@@ -4366,7 +4376,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ===== SISTEMA DE ATUALIZAÇÃO OTA 100% AUTOMÁTICO (Android + Windows + Linux Bazzite) ===== */
-const APP_VERSION='6.2.2';
+const APP_VERSION='6.2.3';
 // Servidor oficial de atualizações automáticas (GitHub Pages do Arthur):
 const DEFAULT_OTA_URL='https://arthurlalaista123-hub.github.io/dokify/version.json';
 const getOtaUrl=()=>LS.rawGet('dokify_ota_url').trim()||DEFAULT_OTA_URL;
