@@ -105,6 +105,33 @@ body.mode-open .sw-chev{transform:rotate(180deg);color:var(--accent)}
 .top-ic{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--text)}
 .top-ic.ok{border-color:var(--accent);color:var(--accent)}
 .theme-btn{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.acc-btn{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap;flex:none;transition:border-color .15s,background .15s}
+.acc-btn:hover{border-color:var(--accent);background:var(--card-h)}
+.acc-btn.plus{border-color:#FFD166;color:#FFD166;background:linear-gradient(135deg,rgba(255,209,102,.18),var(--card))}
+.acc-btn.admin{border-color:#FFD166;color:#140B02;background:linear-gradient(135deg,#FFD166,#FF9F1C);box-shadow:0 4px 14px rgba(255,209,102,.32)}
+:root[data-theme="gold"]{--bg:#090806;--bg2:#12100B;--card:#1C1810;--card-h:#282216;--elev:#211C12;--text:#FFF8E7;--muted:#C7B899;--dim:#8A7C60;--accent:#FFD166;--accent2:#FF9F1C;--ink:#140B02;--line:rgba(255,209,102,.24);--rail:rgba(255,209,102,.2);--glass:rgba(12,10,6,.92);--shadow:0 12px 32px rgba(255,209,102,.16)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.auth-tab{padding:8px;border-radius:9px;font-size:13px;font-weight:800;color:var(--muted);transition:all .15s}
+.auth-tab.on{background:var(--accent);color:var(--ink)}
+.auth-pwd-wrap{position:relative;display:flex;align-items:center}
+.auth-pwd-wrap input{padding-right:42px}
+.auth-eye{position:absolute;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.av-pick{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.av-opt{width:38px;height:38px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:18px;transition:transform .1s,border-color .12s}
+.av-opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,var(--card));transform:scale(1.08)}
+.plus-card{padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,209,102,.22),color-mix(in srgb,var(--accent) 14%,var(--card)));border:1.5px solid rgba(255,209,102,.52)}
+.plus-card h4{font-size:15px;font-weight:800;color:#FFD166;display:flex;align-items:center;gap:6px}
+.plus-list{margin:8px 0 12px;padding-left:18px;font-size:12.5px;color:var(--text);line-height:1.65}
+.admin-panel{padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(57,255,136,.12),var(--card));border:1.5px solid rgba(57,255,136,.38);display:flex;flex-direction:column;gap:9px}
+.admin-panel h4{font-size:14px;font-weight:800;color:#39FF88;display:flex;align-items:center;justify-content:space-between}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.admin-btn{padding:9px 10px;border-radius:10px;background:var(--elev);border:1px solid var(--line);font-size:12px;font-weight:700;text-align:left;color:var(--text);transition:border-color .14s,background .14s}
+.admin-btn:hover{border-color:#39FF88;background:var(--card-h)}
+.acc-hero{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.acc-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--ink);flex:none;border:2px solid var(--accent)}
+.role-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--elev);border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.role-pill.plus{background:rgba(255,209,102,.18);border-color:#FFD166;color:#FFD166}
+.role-pill.admin{background:linear-gradient(135deg,#FFD166,#FF9F1C);border-color:transparent;color:#140B02}
 
 .page{padding:16px}
 .hero-greet{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
@@ -574,6 +601,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
         <button class="search-clr" id="qClr" hidden aria-label="Limpar busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <button class="top-ic" id="cfgBtn" title="Configurações do YouTube" aria-label="Configurações"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+      <button class="acc-btn" id="authBtn" aria-label="Conta DokiFy"><span id="authBtnLb">Entrar</span></button>
       <button class="theme-btn" id="themeBtn" aria-label="Trocar tema"><span id="themeLb">Escuro</span></button>
     </header>
     <div class="ota-bar" id="otaBanner" hidden>
@@ -678,6 +706,53 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
     </div>
   </div>
 </section>
+
+<!-- Auth Login / Sign-Up Sheet (Optional, required only for Plus / Account) -->
+<div class="ov" id="authOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Entrar ou criar conta">
+    <div class="sheet-bar"></div>
+    <div class="sheet-head"><h3 id="authTitle">Conta DokiFy 🎀</h3><button class="ic-btn" id="authClose" aria-label="Fechar"></button></div>
+    <div class="sheet-body">
+      <div class="auth-tabs">
+        <button class="auth-tab on" type="button" id="authTabLogin">Entrar</button>
+        <button class="auth-tab" type="button" id="authTabSignup">Criar conta</button>
+      </div>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px">
+        <div class="field"><label for="authUser">Usuário</label><input id="authUser" placeholder="ex: arthur ou admin" maxlength="24" autocomplete="username" required></div>
+        <div class="field" id="authDispWrap" hidden><label for="authDisp">Nome de exibição</label><input id="authDisp" placeholder="Como aparece no Clube" maxlength="28" autocomplete="name"></div>
+        <div class="field"><label for="authPass">Senha</label>
+          <div class="auth-pwd-wrap">
+            <input id="authPass" type="password" placeholder="Sua senha" maxlength="64" autocomplete="current-password" required>
+            <button type="button" class="auth-eye" id="authEye" aria-label="Mostrar senha">👁</button>
+          </div>
+        </div>
+        <div class="field" id="authPass2Wrap" hidden><label for="authPass2">Confirmar senha</label><input id="authPass2" type="password" placeholder="Repita a senha" maxlength="64" autocomplete="new-password"></div>
+        <div class="field" id="authAvWrap" hidden><label>Escolha seu avatar</label>
+          <div class="av-pick" id="authAvPick">
+            <button type="button" class="av-opt on" data-av="🎀">🎀</button>
+            <button type="button" class="av-opt" data-av="☀️">☀️</button>
+            <button type="button" class="av-opt" data-av="💜">💜</button>
+            <button type="button" class="av-opt" data-av="💚">💚</button>
+            <button type="button" class="av-opt" data-av="🎵">🎵</button>
+            <button type="button" class="av-opt" data-av="⚡">⚡</button>
+          </div>
+        </div>
+        <div class="cfg-st" id="authSt"></div>
+        <button type="submit" class="btn-play" id="authSubmit" style="width:100%;justify-content:center">Entrar</button>
+      </form>
+      <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5">Login é <b>100% opcional</b> — use o DokiFy grátis sem conta. Criar conta será necessário apenas para ativar o <b>DokiFy Plus ✦</b> ou salvar recursos de conta.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Account, DokiFy Plus & Admin Panel Sheet -->
+<div class="ov" id="accOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Minha conta e DokiFy Plus">
+    <div class="sheet-bar"></div>
+    <div class="sheet-head"><h3 id="accTitle">Minha Conta</h3><button class="ic-btn" id="accClose" aria-label="Fechar"></button></div>
+    <div class="sheet-body" id="accBody"></div>
+  </div>
+</div>
 
 <!-- App Mode Switcher Sheet (TikTok-style) -->
 <div class="ov" id="modeOv" hidden>
@@ -2062,7 +2137,8 @@ const THEMES=[
   {id:'sayori',label:'Sayori',bg:'#FFF8F2',dot:'#FF6B6B',light:true},
   {id:'yuri',label:'Yuri',bg:'#0E0916',dot:'#B975FF',light:false},
   {id:'monika',label:'Monika',bg:'#060B08',dot:'#39FF88',light:false},
-  {id:'act1',label:'Ato 1',bg:'#FFF5F8',dot:'#E8387D',light:true}
+  {id:'act1',label:'Ato 1',bg:'#FFF5F8',dot:'#E8387D',light:true},
+  {id:'gold',label:'Plus Gold ✦',bg:'#090806',dot:'#FFD166',light:false,plusOnly:true}
 ];
 function setTheme(id,speak){
   const t=THEMES.find(x=>x.id===id)||THEMES[0];
@@ -2088,7 +2164,8 @@ $('#plClose').innerHTML=IC.x;$('#qClose').innerHTML=IC.x;$('#cfgClose').innerHTM
 
 $('#themeBtn').onclick=()=>{
   const curId=document.documentElement.dataset.theme||'dark';
-  const nxt=THEMES[(THEMES.findIndex(x=>x.id===curId)+1)%THEMES.length];
+  const avail=THEMES.filter(x=>!x.plusOnly||hasPlusAccess());
+  const nxt=avail[(avail.findIndex(x=>x.id===curId)+1)%avail.length];
   setTheme(nxt.id,true);toast(`Tema: ${nxt.label}`);
   if(navState.page==='club')renderView();
 };
@@ -2232,6 +2309,8 @@ window.__dokifyCtl=cmd=>{
 };
 
 window.__dokifyBack=()=>{
+  if(!$('#authOv').hidden){$('#authOv').hidden=true;return true}
+  if(!$('#accOv').hidden){$('#accOv').hidden=true;return true}
   if(!$('#modeOv').hidden){closeModeSwitcher();return true}
   if(!$('#toolOv').hidden){$('#toolOv').hidden=true;return true}
   if(!$('#linkOv').hidden){$('#linkOv').hidden=true;return true}
@@ -4375,8 +4454,294 @@ document.addEventListener('click',e=>{
   }
 });
 
+/* ===== SISTEMA DE CONTAS (LOGIN/CADASTRO OPCIONAL), DOKIFY PLUS ✦ & PAINEL ADMIN 🛠️ ===== */
+// shortcut: local test admin credentials for dev/friends only; replace with real backend auth & billing before selling Plus.
+const ADMIN_SALT='dkf_adm_s1_2026';
+let authUsers=LS.get('dokify_users_v1',[]);
+let authSession=LS.get('dokify_session_v1',null);
+let authMode='login',authPickAv='🎀',adminSimPlan='';
+const saveAuthUsers=()=>LS.set('dokify_users_v1',authUsers);
+const saveAuthSession=()=>LS.set('dokify_session_v1',authSession);
+
+async function hashPwd(salt,pwd){
+  const raw=salt+':'+String(pwd||'');
+  try{
+    if(crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+      return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  // Fallback deterministic hash when subtle crypto is unavailable on non-secure origin.
+  let h=2166136261;
+  for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619)}
+  return 'fb_'+(h>>>0).toString(16);
+}
+async function ensureAdminAccount(){
+  const idx=authUsers.findIndex(u=>u.u==='admin');
+  const h=await hashPwd(ADMIN_SALT,'admin123');
+  if(idx<0){
+    authUsers.unshift({u:'admin',name:'Admin DokiFy',av:'👑',role:'admin',plus:true,salt:ADMIN_SALT,hash:h,created:new Date().toISOString()});
+    saveAuthUsers();
+  }else if(authUsers[idx].role!=='admin'||!authUsers[idx].hash){
+    authUsers[idx]={...authUsers[idx],role:'admin',plus:true,salt:ADMIN_SALT,hash:h};
+    saveAuthUsers();
+  }
+}
+function curUser(){
+  if(!authSession||!authSession.u)return null;
+  return authUsers.find(x=>x.u===authSession.u)||null;
+}
+function isRealAdmin(){const u=curUser();return !!(u&&u.role==='admin')}
+function effectivePlan(){
+  const u=curUser();
+  if(!u)return 'guest';
+  if(u.role==='admin'){
+    if(adminSimPlan==='free')return 'free';
+    if(adminSimPlan==='plus')return 'plus';
+    return 'admin';
+  }
+  return u.plus?'plus':'free';
+}
+function hasPlusAccess(){const p=effectivePlan();return p==='plus'||p==='admin'}
+
+function applyAdminUnlockAll(silent=false){
+  if(!LS.get('dokify_pre_admin_snap_v1',null)){
+    LS.set('dokify_pre_admin_snap_v1',{clubAch:{...clubAch},v5:JSON.parse(JSON.stringify(v5))});
+  }
+  ACH_DEF.forEach(a=>{clubAch[a.id]=true});
+  saveAch();
+  v5.xp=Math.max(v5.xp||0,9900);
+  v5.affinity={Natsuki:100,Sayori:100,Yuri:100,Monika:100};
+  v5.streak.days=Math.max(v5.streak.days||1,365);
+  v5.quizBest=10;
+  v5.reflexBest=Math.max(v5.reflexBest||0,99);
+  v5.missions={date:todayKey(),plays:99,poems:99,tools:99};
+  v5.profile.name='Admin DokiFy 👑';
+  saveV5();
+  if(!silent){
+    toast(`👑 Modo Admin ativo! Todas as ${ACH_DEF.length} conquistas + Plus liberados!`);
+    vnSay('Monika','Bem-vindo ao modo Admin! Todas as conquistas, nível máximo e o Painel Admin foram liberados para testes.');
+  }
+}
+function restorePreAdminSnap(){
+  const snap=LS.get('dokify_pre_admin_snap_v1',null);
+  if(snap){
+    if(snap.clubAch){clubAch=snap.clubAch;saveAch()}
+    if(snap.v5){v5=snap.v5;saveV5()}
+    LS.rawSet('dokify_pre_admin_snap_v1','');
+  }
+}
+function paintAuthBtn(){
+  const btn=$('#authBtn'),lb=$('#authBtnLb');if(!btn||!lb)return;
+  const u=curUser(),plan=effectivePlan();
+  btn.classList.remove('plus','admin');
+  if(!u){lb.textContent='Entrar';return}
+  if(plan==='admin'){btn.classList.add('admin');lb.textContent=`👑 ${u.u}`}
+  else if(plan==='plus'){btn.classList.add('plus');lb.textContent=`✦ ${u.name.split(' ')[0]}`}
+  else{lb.textContent=`${u.av||'🎀'} ${u.name.split(' ')[0]}`}
+}
+function setAuthTab(mode){
+  authMode=mode;
+  $('#authTabLogin').classList.toggle('on',mode==='login');
+  $('#authTabSignup').classList.toggle('on',mode==='signup');
+  $('#authDispWrap').hidden=mode==='login';
+  $('#authPass2Wrap').hidden=mode==='login';
+  $('#authAvWrap').hidden=mode==='login';
+  $('#authSubmit').textContent=mode==='login'?'Entrar na conta':'Criar conta grátis';
+  $('#authSt').textContent='';$('#authSt').classList.remove('err');
+}
+function openAuthModal(mode='login',hint=''){
+  setAuthTab(mode);
+  $('#authClose').innerHTML=IC.x;
+  $('#authUser').value='';$('#authDisp').value='';$('#authPass').value='';$('#authPass2').value='';
+  if(hint)$('#authSt').textContent=hint;
+  $('#authOv').hidden=false;
+  setTimeout(()=>$('#authUser').focus(),60);
+}
+function openAccountModal(){
+  const u=curUser();
+  if(!u){openAuthModal('login');return}
+  const plan=effectivePlan(),realAdm=isRealAdmin();
+  const roleTag=plan==='admin'?'<span class="role-pill admin">👑 ADMIN · PLUS</span>':plan==='plus'?'<span class="role-pill plus">✦ PLUS</span>':'<span class="role-pill">Gratuito</span>';
+  const simNote=realAdm&&adminSimPlan?`<small style="display:block;color:#FFD166;margin-top:4px">🎭 Simulando visão: <b>${adminSimPlan.toUpperCase()}</b></small>`:'';
+  const otherUsers=authUsers.filter(x=>x.u!=='admin');
+  $('#accTitle').textContent=realAdm?'Conta & Painel Admin 👑':'Minha Conta · DokiFy';
+  $('#accClose').innerHTML=IC.x;
+  $('#accBody').innerHTML=`
+    <div class="acc-hero">
+      <div class="acc-av">${esc(u.av||'🎀')}</div>
+      <div style="min-width:0;flex:1">
+        <b style="font-size:16px">${esc(u.name)}${roleTag}</b>
+        <small style="display:block;color:var(--muted)">@${esc(u.u)} · Nível ${getLevel()} (${getTitle()}) · ${Object.keys(clubAch).length}/${ACH_DEF.length} conquistas</small>
+        ${simNote}
+      </div>
+      <button class="btn-ghost btn-danger" id="accLogoutBtn" style="padding:7px 12px;font-size:12px">Sair</button>
+    </div>
+
+    <div class="plus-card">
+      <h4>✦ DokiFy Plus ${hasPlusAccess()?'<span style="font-size:11px;background:#FFD166;color:#140B02;padding:2px 8px;border-radius:999px">ATIVO</span>':'<span style="font-size:11px;opacity:.85">EM BREVE</span>'}</h4>
+      <ul class="plus-list">
+        <li>🎨 <b>Temas VIP exclusivos</b> (já liberado para teste: <b>Plus Gold ✦</b>)</li>
+        <li>✨ Selo dourado ✦ no perfil e nos cards Wrapped</li>
+        <li>☁️ Backup/sync na nuvem de playlists e curtidas (futuro)</li>
+        <li>⚡ Prioridade de busca / cota ampliada no servidor</li>
+      </ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${hasPlusAccess()
+          ?`<button class="btn-play" id="accUseGoldBtn" style="padding:8px 14px;font-size:12px;background:#FFD166;color:#140B02">✨ Ativar Tema Plus Gold</button>`
+          :`<button class="btn-play" id="accWantPlusBtn" style="padding:8px 14px;font-size:12px;background:#FFD166;color:#140B02">✦ Entrar na Lista VIP Plus</button>`}
+      </div>
+    </div>
+
+    ${realAdm?`<div class="admin-panel">
+      <h4><span>🛠️ Painel Admin (Testes & Futuro)</span><small style="color:var(--muted)">v${APP_VERSION}</small></h4>
+      <div class="admin-grid">
+        <button class="admin-btn" id="admUnlockAll">🏆 100% Conquistas + Lv100</button>
+        <button class="admin-btn" id="admAnnounce">📢 Enviar Aviso VN</button>
+        <button class="admin-btn" id="admTestCloud">☁️ Testar Cloudflare + OTA</button>
+        <button class="admin-btn" id="admForceOta">🔄 Checar Update Agora</button>
+        <button class="admin-btn" id="admSimCycle">🎭 Simular: ${adminSimPlan||'Admin'}</button>
+        <button class="admin-btn" id="admGoClub">✨ Abrir Clube Doki</button>
+      </div>
+      <div id="admOut" class="term-box" style="font-size:14px;padding:10px" hidden></div>
+      <div style="margin-top:4px">
+        <small style="color:var(--muted);font-weight:700;display:block;margin-bottom:6px">👥 Contas cadastradas neste aparelho (${authUsers.length})</small>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${otherUsers.length?otherUsers.map(x=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--elev);font-size:12px">
+            <span>${esc(x.av||'🎀')} <b>${esc(x.name)}</b> <small style="color:var(--muted)">@${esc(x.u)} · ${x.plus?'✦ Plus':'Grátis'}</small></span>
+            <div style="display:flex;gap:5px">
+              <button class="btn-ghost" data-adm-plus="${esc(x.u)}" style="padding:4px 9px;font-size:11px">${x.plus?'Tirar Plus':'Dar Plus ✦'}</button>
+              <button class="btn-ghost btn-danger" data-adm-del="${esc(x.u)}" style="padding:4px 9px;font-size:11px">✕</button>
+            </div>
+          </div>`).join(''):'<small style="color:var(--muted)">Nenhuma outra conta criada neste aparelho ainda (só admin).</small>'}
+        </div>
+      </div>
+    </div>`:''}
+  `;
+  $('#accOv').hidden=false;
+}
+function requirePlus(featureName='este recurso Plus'){
+  if(hasPlusAccess())return true;
+  if(!curUser()){
+    openAuthModal('login',`Entre ou crie uma conta para usar ${featureName} (DokiFy Plus ✦).`);
+    return false;
+  }
+  toast(`✦ ${featureName} é exclusivo do DokiFy Plus!`);
+  openAccountModal();
+  return false;
+}
+
+// Intercept Gold Plus theme so Free/Guest users see the Plus gate cleanly while Admin/Plus unlock it!
+const _origSetTheme=setTheme;
+setTheme=function(id,speak=false){
+  if(id==='gold'&&!hasPlusAccess()){
+    if(!speak)id='dark';
+    else{requirePlus('o tema Plus Gold ✦');return}
+  }
+  return _origSetTheme(id,speak);
+};
+
+$('#authBtn').onclick=()=>{curUser()?openAccountModal():openAuthModal('login')};
+$('#authClose').onclick=()=>$('#authOv').hidden=true;
+$('#authOv').onclick=e=>{if(e.target===$('#authOv'))$('#authOv').hidden=true};
+$('#accClose').onclick=()=>$('#accOv').hidden=true;
+$('#accOv').onclick=e=>{if(e.target===$('#accOv'))$('#accOv').hidden=true};
+$('#authTabLogin').onclick=()=>setAuthTab('login');
+$('#authTabSignup').onclick=()=>setAuthTab('signup');
+$('#authEye').onclick=()=>{const i=$('#authPass');i.type=i.type==='password'?'text':'password'};
+$('#authAvPick').onclick=e=>{
+  const b=e.target.closest('[data-av]');if(!b)return;
+  authPickAv=b.dataset.av;
+  document.querySelectorAll('#authAvPick .av-opt').forEach(x=>x.classList.toggle('on',x===b));
+};
+$('#authForm').onsubmit=async e=>{
+  e.preventDefault();
+  const st=$('#authSt');st.classList.remove('err');
+  const uname=($('#authUser').value||'').trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'');
+  const pwd=$('#authPass').value||'';
+  if(uname.length<3){st.textContent='Usuário precisa ter pelo menos 3 caracteres.';st.classList.add('err');return}
+  if(pwd.length<4){st.textContent='Senha precisa ter pelo menos 4 caracteres.';st.classList.add('err');return}
+  await ensureAdminAccount();
+  if(authMode==='login'){
+    const u=authUsers.find(x=>x.u===uname);
+    if(!u){st.textContent='Usuário não encontrado. Clique em "Criar conta" acima.';st.classList.add('err');return}
+    const h=await hashPwd(u.salt,pwd);
+    if(h!==u.hash){st.textContent='Senha incorreta.';st.classList.add('err');return}
+    authSession={u:u.u,at:Date.now()};saveAuthSession();adminSimPlan='';
+    if(u.role==='admin')applyAdminUnlockAll(false);
+    else{v5.profile.name=u.name;saveV5();toast(`Bem-vindo(a), ${u.name}! 🎀`)}
+    $('#authOv').hidden=true;paintAuthBtn();renderView();
+  }else{
+    const pwd2=$('#authPass2').value||'';
+    if(pwd!==pwd2){st.textContent='As senhas não conferem.';st.classList.add('err');return}
+    if(authUsers.some(x=>x.u===uname)){st.textContent='Esse nome de usuário já existe. Escolha outro ou faça login.';st.classList.add('err');return}
+    const salt='dkf_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+    const hash=await hashPwd(salt,pwd);
+    const disp=($('#authDisp').value||'').trim()||uname;
+    const nu={u:uname,name:disp,av:authPickAv||'🎀',role:'user',plus:false,salt,hash,created:new Date().toISOString()};
+    authUsers.push(nu);saveAuthUsers();
+    authSession={u:nu.u,at:Date.now()};saveAuthSession();adminSimPlan='';
+    v5.profile.name=nu.name;saveV5();
+    $('#authOv').hidden=true;paintAuthBtn();renderView();
+    toast(`Conta @${nu.u} criada com sucesso! 🎀`);
+  }
+};
+document.addEventListener('click',async e=>{
+  const el=e.target;
+  if(el.closest('#accLogoutBtn')){
+    const wasAdm=isRealAdmin();
+    authSession=null;adminSimPlan='';saveAuthSession();
+    if(wasAdm){restorePreAdminSnap();if(document.documentElement.dataset.theme==='gold')setTheme('dark')}
+    $('#accOv').hidden=true;paintAuthBtn();renderView();toast('Você saiu da conta.');return;
+  }
+  if(el.closest('#accUseGoldBtn')){setTheme('gold',true);$('#accOv').hidden=true;toast('Tema VIP Plus Gold ✦ ativado!');return}
+  if(el.closest('#accWantPlusBtn')){toast('✦ Você entrou na lista VIP do DokiFy Plus! Em breve disponível.');return}
+  if(el.closest('#admUnlockAll')&&isRealAdmin()){applyAdminUnlockAll(false);openAccountModal();renderView();return}
+  if(el.closest('#admGoClub')&&isRealAdmin()){$('#accOv').hidden=true;goTab('club');return}
+  if(el.closest('#admForceOta')&&isRealAdmin()){otaCheck(false);toast('Checando atualização OTA…');return}
+  if(el.closest('#admAnnounce')&&isRealAdmin()){
+    const msg=prompt('Digite o aviso do Clube para testar na tela:','👑 Aviso Admin: DokiFy Plus chegando em breve!');
+    if(msg&&msg.trim()){vnSay('Admin 👑',msg.trim());toast(msg.trim())}
+    return;
+  }
+  if(el.closest('#admSimCycle')&&isRealAdmin()){
+    adminSimPlan=adminSimPlan===''?'plus':adminSimPlan==='plus'?'free':'';
+    paintAuthBtn();openAccountModal();renderView();
+    toast('Simulando plano: '+(adminSimPlan||'Admin (Tudo)'));return;
+  }
+  if(el.closest('#admTestCloud')&&isRealAdmin()){
+    const out=$('#admOut');if(out){out.hidden=false;out.textContent='Testando Cloudflare Worker + GitHub OTA…'}
+    const t0=Date.now();
+    const lines=[];
+    try{
+      const r=await fetch(YT_PROXY_URL+'/');const j=await r.json();
+      lines.push(`☁️ Worker: HTTP ${r.status} (${Date.now()-t0}ms) · KV=${j.kv?'ON':'OFF'} · Cache=${j.searchCacheDays||'?'}d`);
+    }catch(ex){lines.push('☁️ Worker erro: '+ex.message)}
+    try{
+      const r2=await fetch(getOtaUrl()+'?t='+Date.now(),{cache:'no-store'});const j2=await r2.json();
+      lines.push(`🔄 OTA GitHub: v${j2.version} (Local: v${APP_VERSION})`);
+    }catch(ex){lines.push('🔄 OTA erro: '+ex.message)}
+    lines.push(`🏆 Conquistas: ${Object.keys(clubAch).length}/${ACH_DEF.length} · XP: ${v5.xp}`);
+    if(out)out.textContent=lines.join('\n');
+    return;
+  }
+  const ap=el.closest('[data-adm-plus]');
+  if(ap&&isRealAdmin()){
+    const u=authUsers.find(x=>x.u===ap.dataset.admPlus);
+    if(u){u.plus=!u.plus;saveAuthUsers();openAccountModal();toast(`@${u.u}: ${u.plus?'Plus ativado ✦':'Plus removido'}`)}
+    return;
+  }
+  const ad=el.closest('[data-adm-del]');
+  if(ad&&isRealAdmin()){
+    if(confirm(`Apagar conta @${ad.dataset.admDel}?`)){
+      authUsers=authUsers.filter(x=>x.u!==ad.dataset.admDel);saveAuthUsers();openAccountModal();toast('Conta removida');
+    }
+    return;
+  }
+});
+
 /* ===== SISTEMA DE ATUALIZAÇÃO OTA 100% AUTOMÁTICO (Android + Windows + Linux Bazzite) ===== */
-const APP_VERSION='6.2.3';
+const APP_VERSION='6.3.0';
 // Servidor oficial de atualizações automáticas (GitHub Pages do Arthur):
 const DEFAULT_OTA_URL='https://arthurlalaista123-hub.github.io/dokify/version.json';
 const getOtaUrl=()=>LS.rawGet('dokify_ota_url').trim()||DEFAULT_OTA_URL;
@@ -4484,6 +4849,11 @@ document.addEventListener('click',e=>{
 
 applyV5Prefs();
 setTheme(LS.get('dokify_theme_v3','dark'));
+ensureAdminAccount().then(()=>{
+  if(isRealAdmin())applyAdminUnlockAll(true);
+  paintAuthBtn();
+  if(navState.page==='club')renderView();
+});
 renderSidebarPls();
 renderView();
 loadHome();

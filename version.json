@@ -1,5 +1,5 @@
 {
-  "version": "6.2.3",
-  "notes": "Limpa automaticamente chave antiga salva em ⚙ para celulares/PCs usarem imediatamente o Cloudflare Worker + chave nova dokify-2.",
+  "version": "6.3.0",
+  "notes": "Sistema opcional de Login/Cadastro + vitrine DokiFy Plus ✦ (com tema VIP Gold) + conta de testes admin/admin123 com 100% das conquistas e Painel Admin.",
   "url": "https://arthurlalaista123-hub.github.io/dokify/index.html"
 }
