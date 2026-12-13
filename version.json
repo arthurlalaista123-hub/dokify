@@ -1,5 +1,5 @@
 {
-  "version": "6.2.2",
-  "notes": "Chave nova do projeto dokify-2 ativa no Cloudflare Worker + fallback local (buscas e cache global de 7 dias 100% operacionais!).",
+  "version": "6.2.3",
+  "notes": "Limpa automaticamente chave antiga salva em ⚙ para celulares/PCs usarem imediatamente o Cloudflare Worker + chave nova dokify-2.",
   "url": "https://arthurlalaista123-hub.github.io/dokify/index.html"
 }
