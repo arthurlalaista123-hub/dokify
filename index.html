@@ -97,7 +97,8 @@ body.mode-open .sw-chev{transform:rotate(180deg);color:var(--accent)}
 .back-btn[hidden]{display:none}
 .search-wrap{flex:1;position:relative;display:flex;align-items:center;min-width:0}
 .search-wrap svg.s-ic{position:absolute;left:12px;color:var(--muted);pointer-events:none}
-.search-wrap input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 34px 8px 38px;font-size:14px;transition:border-color .15s,background .15s}
+.search-wrap input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 34px 8px 38px;font-size:14px;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
+.search-wrap input::-webkit-search-cancel-button,.dt-sbar input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .search-wrap input:focus{border-color:var(--accent);background:var(--elev)}
 .search-wrap input::placeholder{color:var(--dim)}
 .search-clr{position:absolute;right:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
@@ -132,6 +133,30 @@ body.mode-open .sw-chev{transform:rotate(180deg);color:var(--accent)}
 .role-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--elev);border:1px solid var(--line);color:var(--muted);margin-left:6px}
 .role-pill.plus{background:rgba(255,209,102,.18);border-color:#FFD166;color:#FFD166}
 .role-pill.admin{background:linear-gradient(135deg,#FFD166,#FF9F1C);border-color:transparent;color:#140B02}
+
+/* ===== UPDATE LOG VISUAL (TIMELINE BONITINHA) ===== */
+.updt-pill{position:relative;display:flex;align-items:center;gap:6px;width:100%;padding:9px 12px;margin-top:4px;border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text);font-size:12.5px;font-weight:700;text-align:left;transition:background .15s,border-color .15s}
+.updt-pill:hover{border-color:var(--accent);background:var(--card-h)}
+.updt-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);margin-left:auto;animation:dtPulse 1.4s infinite}
+.updt-dot[hidden]{display:none}
+.updt-hero{padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,var(--card)),color-mix(in srgb,var(--accent2) 14%,var(--card)));border:1.5px solid color-mix(in srgb,var(--accent) 44%,transparent);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.updt-hero b{font-size:16px;display:block}
+.updt-hero small{font-size:12px;color:var(--muted)}
+.updt-tl{position:relative;padding-left:20px;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.updt-tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--accent),var(--line))}
+.updt-item{position:relative;padding:12px 13px;border-radius:13px;background:var(--card);border:1px solid var(--line)}
+.updt-item.latest{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card))}
+.updt-item::before{content:"";position:absolute;left:-19px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--elev);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 65%,transparent)}
+.updt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.updt-ver{font-size:14px;font-weight:800;color:var(--text)}
+.updt-date{font-size:11px;color:var(--dim);font-weight:600}
+.updt-ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.updt-ul li{display:flex;align-items:flex-start;gap:6px}
+.utag{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;margin-top:1px;text-transform:uppercase}
+.utag.new{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+.utag.fix{background:rgba(57,255,136,.18);color:#39FF88}
+.utag.vip{background:rgba(255,209,102,.2);color:#FFD166}
+.utag.cloud{background:rgba(0,229,255,.18);color:#00E5FF}
 
 .page{padding:16px}
 .hero-greet{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
@@ -229,10 +254,9 @@ body.mode-open .sw-chev{transform:rotate(180deg);color:var(--accent)}
 .mini-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rail)}
 .mini-prog i{display:block;height:100%;width:0%;background:var(--accent);transition:width .2s linear}
 
-.ytbox{position:fixed;right:0;bottom:0;width:200px;aspect-ratio:16/9;z-index:0;opacity:.01;pointer-events:none;border-radius:12px;overflow:hidden;background:#000}
-.ytbox[hidden]{display:none}
+.ytbox{position:fixed;right:0;top:64px;width:240px;height:200px;z-index:5;opacity:.012;pointer-events:none;border-radius:12px;overflow:hidden;background:#000}
 .ytbox iframe{width:100%;height:100%;border:0;display:block}
-.ytbox.in-np{right:auto;left:50%;top:74px;bottom:auto;transform:translateX(-50%);width:min(360px,88vw);z-index:65;opacity:1;pointer-events:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ytbox.in-np{right:auto;left:50%;top:74px;bottom:auto;transform:translateX(-50%);width:min(360px,88vw);height:auto;aspect-ratio:16/9;z-index:65;opacity:1;pointer-events:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
 
 .bnav{display:none;position:fixed;left:0;right:0;bottom:0;height:var(--nav-h);z-index:30;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);grid-template-columns:repeat(5,1fr);align-items:center}
 .bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;font-weight:700;height:100%}
@@ -587,6 +611,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
     <button class="snav" data-tab="tube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2l5.2 2.8L10 14.8z" fill="currentColor" stroke="none"/></svg>DokiTube</button>
     <button class="snav" data-tab="library"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4.5"/><path d="M9 19.5V4.5"/><path d="M14 5l6 14.5"/></svg>Biblioteca</button>
     <button class="snav" data-tab="club"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z"/></svg>Clube</button>
+    <button class="updt-pill" id="sbUpdtLogBtn" type="button"><span>✨ Novidades · <b id="sbVerLb">v6.4</b></span><i class="updt-dot" id="updtDot" hidden></i></button>
     <div class="ssec"><span>Suas Playlists</span><button id="sb-newpl" title="Nova playlist" aria-label="Nova playlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <div class="spl-list" id="sb-pls"></div>
   </aside>
@@ -597,7 +622,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
       <button class="m-brand" id="mBrand" type="button" title="Alternar modo do DokiFy" aria-label="Trocar aplicativo"><div class="brand-ic" style="width:30px;height:30px;border-radius:8px"><img src="data:image/jpeg;base64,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" alt="DokiFy"></div><span class="brand-nm">DokiFy</span><svg class="sw-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="search-wrap">
         <svg class="s-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input id="q" type="search" placeholder="Buscar música ou colar link do YouTube..." aria-label="Buscar música ou colar link do YouTube" autocomplete="off">
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar música ou colar link do YouTube..." aria-label="Buscar música ou colar link do YouTube" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="search-clr" id="qClr" hidden aria-label="Limpar busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <button class="top-ic" id="cfgBtn" title="Configurações do YouTube" aria-label="Configurações"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
@@ -617,7 +642,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
 
 <input type="file" id="fileIn" accept="audio/*" multiple hidden>
 
-<div class="ytbox" id="ytBox" hidden><div id="ytp"></div></div>
+<div class="ytbox" id="ytBox"><div id="ytp"></div></div>
 
 <div class="dt-pip" id="dtPip" hidden>
   <div class="dt-pip-bar">
@@ -706,6 +731,15 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
     </div>
   </div>
 </section>
+
+<!-- Update Log / Novidades Sheet -->
+<div class="ov" id="updtOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Update Log do DokiFy">
+    <div class="sheet-bar"></div>
+    <div class="sheet-head"><h3>✨ Update Log · DokiFy</h3><button class="ic-btn" id="updtClose" aria-label="Fechar"></button></div>
+    <div class="sheet-body" id="updtBody"></div>
+  </div>
+</div>
 
 <!-- Auth Login / Sign-Up Sheet (Optional, required only for Plus / Account) -->
 <div class="ov" id="authOv" hidden>
@@ -1242,7 +1276,8 @@ async function fetchYtOembed(vid){
 /* ===== AUDIO + OFFICIAL YOUTUBE IFRAME ENGINE ===== */
 const ap=new Audio();
 ap.preload='auto';
-let ytp=null,ytReady=false,ytCmd=0,ytLoadedId='',ytPend=null;
+let ytp=null,ytReady=false,ytCmd=0,ytLoadedId='',ytPend=null,ytKick1=null,ytKick2=null,ytKick3=null,ytBuffering=false;
+function clearYtKick(){clearTimeout(ytKick1);clearTimeout(ytKick2);clearTimeout(ytKick3);ytKick1=ytKick2=ytKick3=null}
 let AC,master,rev,nz,bus,sch,base=0,nextStep=0,eqLow,eqMid,eqHigh,analyser,speed=1,sleepTimer=0,sleepEndAt=0,sleepOnEnd=false;
 let queue=[],qi=-1,cur=null,playing=false,pos=0,shuf=false,rep=0,vol=0.85,muted=false,drag=false,playCtx='Tocando agora',activeMode='';
 const trackReg=new Map();
@@ -1327,10 +1362,13 @@ function ytEnsure(cb){
   document.head.appendChild(sc);
 }
 function makeYtp(){
-  const pv={playsinline:1,rel:0,modestbranding:1,enablejsapi:1};
+  const pv={autoplay:1,playsinline:1,rel:0,modestbranding:1,enablejsapi:1,iv_load_policy:3};
   if(location.protocol.indexOf('http')===0)pv.origin=location.origin;
   ytp=new YT.Player('ytp',{width:'100%',height:'100%',playerVars:pv,events:{
-    onReady:()=>{ytReady=true;applyVol();const f=ytPend;ytPend=null;if(f)f()},
+    onReady:()=>{
+      try{const ifr=ytp.getIframe&&ytp.getIframe();if(ifr)ifr.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen')}catch(e){}
+      ytReady=true;applyVol();const f=ytPend;ytPend=null;if(f)f();
+    },
     onStateChange:ytState,onError:ytErr
   }});
 }
@@ -1338,6 +1376,7 @@ function ytState(e){
   if(!cur||activeMode!=='yt')return;
   const st=e.data;
   if(st===1){
+    ytBuffering=false;clearYtKick();
     // Only cache video ID after playback is confirmed working (never cache blocked videos).
     if(cur.vid&&cur.title)LS.rawSet(trackCacheKey(cur),cur.vid);
     if(ytp.getVideoData){
@@ -1347,19 +1386,25 @@ function ytState(e){
           cur.title=vd.title;cur.artist=vd.author||'YouTube';
           const sv=ytSaved.find(x=>x.vid===cur.vid);
           if(sv){sv.title=cur.title;sv.artist=cur.artist;saveYtSaved()}
-          paintPlayer();
         }
       }catch(ex){}
     }
+    paintPlayer();
+  }else if(st===3){
+    ytBuffering=true;paintPlayer();
+  }else if(st===5&&playing){
+    ytCmd=Date.now();try{ytp.playVideo()}catch(ex){}
+    return;
   }
-  if(st===0){nextTrack(true);return}
+  if(st===0){ytBuffering=false;clearYtKick();nextTrack(true);return}
   if(Date.now()-ytCmd<800)return;
   if(st===1&&!playing){playing=true;startYtPoll();paintPlayer()}
-  else if(st===2&&playing){playing=false;clearInterval(sch);sch=null;paintPlayer()}
+  else if(st===2&&playing){playing=false;ytBuffering=false;clearInterval(sch);sch=null;paintPlayer()}
 }
 async function ytErr(e){
   if(!cur||activeMode!=='yt')return;
   const c=cur,gen=playGen,code=e.data;
+  clearYtKick();ytBuffering=false;
   ytLoadedId='';clearInterval(sch);sch=null;
   c._badVids=c._badVids||new Set();
   if(c.vid){
@@ -1403,12 +1448,13 @@ function startYtPoll(){
 }
 function syncYtBox(){
   const show=activeMode==='yt'&&!!cur;
-  $('#ytBox').hidden=!show;
+  // Never toggle display:none on #ytBox so Chromium/WebView keeps the YouTube iframe warm & unthrottled.
   $('#ytBox').classList.toggle('in-np',show&&$('#npSheet').classList.contains('open'));
   $('#npArt').classList.toggle('yt-on',show);
 }
 
 function stopAudio(){
+  clearYtKick();ytBuffering=false;
   clearInterval(sch);sch=null;
   if(!ap.paused)ap.pause();
   if(ytReady&&ytp&&ytp.pauseVideo){ytCmd=Date.now();try{ytp.pauseVideo()}catch(e){}}
@@ -1439,13 +1485,29 @@ async function playDzPreview(track,p,gen){
 }
 
 function playYtVid(vid,p,gen){
-  activeMode='yt';syncYtBox();paintPlayer();
+  clearYtKick();
+  activeMode='yt';ytBuffering=true;syncYtBox();paintPlayer();
   ytEnsure(()=>{
     if(gen!==playGen)return;
     applyVol();ytCmd=Date.now();
     if(ytLoadedId===vid){ytp.seekTo(p,true);ytp.playVideo()}
-    else{ytLoadedId=vid;ytp.loadVideoById({videoId:vid,startSeconds:p})}
+    else{ytLoadedId=vid;ytp.loadVideoById({videoId:vid,startSeconds:p});try{ytp.playVideo()}catch(e){}}
     applySpeed();startYtPoll();updateMediaSession();
+    const kick=()=>{
+      if(gen!==playGen||!playing||activeMode!=='yt'||!ytReady||!ytp||!ytp.getPlayerState)return;
+      const st=ytp.getPlayerState();
+      if(st===-1||st===5||st===2){ytCmd=Date.now();try{ytp.playVideo()}catch(e){}}
+    };
+    ytKick1=setTimeout(kick,850);
+    ytKick2=setTimeout(kick,2300);
+    ytKick3=setTimeout(()=>{
+      if(gen!==playGen||!playing||activeMode!=='yt'||!ytReady||!ytp||!ytp.getPlayerState)return;
+      const st=ytp.getPlayerState();
+      if(st===-1||st===5||st===2){
+        ytBuffering=false;playing=false;clearInterval(sch);sch=null;paintPlayer();
+        toast('Toque em ▶ para liberar o áudio do YouTube.');
+      }
+    },4600);
   });
 }
 
@@ -1512,14 +1574,15 @@ async function startAt(p,allowPreview=false){
     cur.vid=cachedVid;playYtVid(cachedVid,p,gen);return;
   }
   if(getYtKey()){
-    activeMode='yt';syncYtBox();paintPlayer();
+    activeMode='yt';ytBuffering=true;syncYtBox();paintPlayer();
+    ytEnsure(()=>{});
     try{
       const vid=await ytResolveTrack(cur);
       if(gen!==playGen)return;
       if(vid){cur.vid=vid;playYtVid(vid,p,gen);return}
     }catch(e){
       if(gen!==playGen)return;
-      playing=false;activeMode='';syncYtBox();paintPlayer();
+      ytBuffering=false;playing=false;activeMode='';syncYtBox();paintPlayer();
       const msg=e&&e.message?e.message:'Erro na busca do YouTube.';
       toast(msg);
       openLinkModal({bindTrack:cur});return;
@@ -1547,6 +1610,10 @@ function playList(tracks,idx=0,ctx='Tocando agora'){
 function togglePlay(){
   if(!cur)return;
   if(playing){
+    if(activeMode==='yt'&&ytReady&&ytp&&ytp.getPlayerState){
+      const st=ytp.getPlayerState();
+      if(st===-1||st===5||st===2){ytCmd=Date.now();try{ytp.playVideo()}catch(e){};return}
+    }
     pos=activeMode==='yt'?((ytReady&&ytp&&ytp.getCurrentTime())||0):activeMode==='synth'?Math.max(0,(AC?AC.currentTime:0)-base):(ap.currentTime||0);
     stopAudio();playing=false;paintPlayer();
   }else startAt(pos,activeMode==='dz');
@@ -1736,7 +1803,9 @@ function setNav(next,push=true){
   $('#backBtn').hidden=navStack.length===0;
   $('#mBrand').style.display=navStack.length===0?'':'none';
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===navState.tab));
-  $('#main').scrollTop=0;
+  // Never force-scroll #main while a search input has focus (prevents Android WebView IME backspace freeze).
+  const ae=document.activeElement;
+  if(!ae||(ae.tagName!=='INPUT'&&ae.tagName!=='TEXTAREA'))$('#main').scrollTop=0;
   renderView();
 }
 function goTab(tab){navStack=[];setNav({tab,page:tab,data:null},false)}
@@ -2075,10 +2144,11 @@ function paintPlayer(){
   if(!cur)return;
   $('#mini').hidden=false;
   $('#mCv').innerHTML=coverHTML(cur);$('#mCv').style.cssText=grad(cur.h||330,cur.a||135);
-  $('#mTitle').textContent=cur.title;$('#mSub').textContent=cur.artist;
+  const subTxt=(playing&&activeMode==='yt'&&ytBuffering)?('Carregando áudio… · '+(cur.artist||'')):cur.artist;
+  $('#mTitle').textContent=cur.title;$('#mSub').textContent=subTxt;
   $('#mPP').innerHTML=playing?IC.pause:IC.play;
   $('#npArt').innerHTML=coverHTML(cur,true);$('#npArt').style.cssText=grad(cur.h||330,cur.a||135);
-  $('#npTitle').textContent=cur.title;$('#npArtist').textContent=cur.artist;
+  $('#npTitle').textContent=cur.title;$('#npArtist').textContent=subTxt;
   $('#npAlbum').textContent=cur.album||'';$('#npCtx').textContent=playCtx;
   $('#npBadge').textContent=activeMode==='audius'?'Música inteira · Audius ♾️':activeMode==='yt'?'Música inteira · YouTube':activeMode==='synth'?'DokiFy Original · Offline':activeMode==='local'?'Arquivo do Celular · Offline':'Trecho 30 s';
   $('#ppBtn').innerHTML=playing?IC.pause:IC.play;
@@ -2207,10 +2277,12 @@ $('#q').addEventListener('input',e=>{
   const val=e.target.value;$('#qClr').hidden=!val;
   if(extractYtId(val)){clearTimeout(qTimer);runSearch(val);return}
   if(navState.page!=='search')goTab('search');
-  clearTimeout(qTimer);qTimer=setTimeout(()=>runSearch(val),380);
+  clearTimeout(qTimer);qTimer=setTimeout(()=>runSearch(val),450);
 });
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qTimer);runSearch($('#q').value)}});
-$('#qClr').onclick=()=>{$('#q').value='';$('#qClr').hidden=true;runSearch('');$('#q').focus()};
+$('#q').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){clearTimeout(qTimer);runSearch($('#q').value)}
+});
+$('#qClr').onclick=()=>{$('#q').value='';$('#qClr').hidden=true;clearTimeout(qTimer);runSearch('');$('#q').focus()};
 $('#fileIn').onchange=e=>{importFiles(e.target.files);e.target.value=''};
 
 $('#mini').onclick=e=>{if(e.target.closest('button'))return;$('#npSheet').classList.add('open');syncYtBox()};
@@ -2309,6 +2381,7 @@ window.__dokifyCtl=cmd=>{
 };
 
 window.__dokifyBack=()=>{
+  if(!$('#updtOv').hidden){$('#updtOv').hidden=true;return true}
   if(!$('#authOv').hidden){$('#authOv').hidden=true;return true}
   if(!$('#accOv').hidden){$('#accOv').hidden=true;return true}
   if(!$('#modeOv').hidden){closeModeSwitcher();return true}
@@ -3670,8 +3743,9 @@ renderClub=function(v){
       <div id="otaSt" class="cfg-st" style="margin-top:6px"></div>
     </div>
     <div class="club-card">
-      <h3>📋 Changelog DokiFy (v1.0 → v5.1)</h3>
-      <p class="sub" style="line-height:1.6">• v1–v2: APK WebView + motor Web Audio<br>• v3: Visual Pro + Playlists + Busca + Links YT + Segundo Plano + Ícone Foto<br>• v4: 20 novidades DDLC + Chave YouTube padrão + Windows & Bazzite GNOME<br>• v5.0: Super Estúdio com 100 recursos criativos<br>• v5.1: Sistema de Atualização OTA dentro do app (Android + Windows + Linux) com rollback seguro!</p>
+      <h3>✨ Update Log & Histórico de Versões <small style="color:var(--accent)">v${APP_VERSION}</small></h3>
+      <p class="sub" style="line-height:1.55">Veja todas as novidades, correções e melhorias do DokiFy desde a v1.0 até a v${APP_VERSION}.</p>
+      <button class="btn-play" id="openUpdtFromClub" style="padding:8px 16px;font-size:12px">📋 Abrir Update Log</button>
     </div>`;
   }
   else if(clubTab==='all100'){
@@ -4221,7 +4295,7 @@ function renderDokiTube(v){
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-play" id="dtGoShortsBtn" style="padding:7px 14px;font-size:12px">⚡ Shorts</button><button class="btn-ghost" id="dtRandBtn" style="padding:7px 12px;font-size:12px">🎲 Aleatório</button><button class="btn-ghost" id="dtThemeToggle" style="padding:7px 12px;font-size:12px">🎨 Temas</button></div>
     </div>
     ${dtState.showThemes?dtThemeBarHTML():''}
-    <form class="dt-sbar" id="dtSearchForm"><input id="dtSearchIn" type="search" value="${esc(dtState.q)}" placeholder="Buscar vídeos, criadores, lives ou colar link do YouTube..." autocomplete="off">${dtState.q?`<button type="button" class="dt-clr" id="dtSearchClr" aria-label="Limpar">✕</button>`:''}<button type="button" class="dt-clr" id="dtFilterToggle" title="Filtros">🎛</button><button type="submit">Buscar</button></form>
+    <form class="dt-sbar" id="dtSearchForm"><input id="dtSearchIn" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(dtState.q)}" placeholder="Buscar vídeos, criadores, lives ou colar link do YouTube...">${dtState.q?`<button type="button" class="dt-clr" id="dtSearchClr" aria-label="Limpar">✕</button>`:''}<button type="button" class="dt-clr" id="dtFilterToggle" title="Filtros">🎛</button><button type="submit">Buscar</button></form>
     ${dtState.showFilters||dtState.q?`<div class="dt-filters"><span style="color:var(--muted);font-weight:700">Filtros:</span><select id="dtDurSel"><option value="any"${dtState.durFilter==='any'?' selected':''}>⏱ Qualquer duração</option><option value="short"${dtState.durFilter==='short'?' selected':''}>⚡ Curtos (&lt; 4 min)</option><option value="medium"${dtState.durFilter==='medium'?' selected':''}>🎬 Médios (4–20 min)</option><option value="long"${dtState.durFilter==='long'?' selected':''}>🍿 Longos (&gt; 20 min)</option></select><select id="dtOrdSel"><option value="relevance"${dtState.orderFilter==='relevance'?' selected':''}>✨ Mais relevantes</option><option value="date"${dtState.orderFilter==='date'?' selected':''}>🆕 Mais recentes</option><option value="viewCount"${dtState.orderFilter==='viewCount'?' selected':''}>🔥 Mais vistos</option></select></div>`:''}
     <div class="gchips">${DT_CATS.map(c=>`<button class="gchip${!dtState.q&&dtState.cat===c.id?' on':''}" data-dt-cat="${c.id}">${c.label}</button>`).join('')}</div>
     ${dtState.q?`<div class="sec-head"><h2>Resultados para "${esc(dtState.q)}"</h2><button id="dtBackFeed">Voltar ao feed</button></div>`:''}
@@ -4420,7 +4494,9 @@ function openModeSwitcher(){
     {id:'shorts',pick:'shorts',name:'DokiShorts ⚡',sub:'Vídeos curtos verticais 9:16 (swipe & rolagem)',
       ic:'<span style="font-size:22px">⚡</span>'},
     {id:'club',pick:'club',name:'Clube Doki ✨',sub:'100+ extras: minigames, piano, poemas, temas e OTA',
-      ic:'<span style="font-size:22px">🎀</span>'}
+      ic:'<span style="font-size:22px">🎀</span>'},
+    {id:'updt',pick:'updt',name:'Update Log 📋',sub:`Novidades da v${APP_VERSION} e histórico completo`,
+      ic:'<span style="font-size:22px">✨</span>'}
   ];
   $('#modeBody').innerHTML=opts.map(o=>`<button class="mode-opt${curMode===o.id?' on':''}" data-mode-pick="${o.pick}">
     <div class="mode-opt-l">
@@ -4449,6 +4525,7 @@ document.addEventListener('click',e=>{
     closeModeSwitcher();
     if(pick==='audius'){openAudiusPage();toast('Modo Audius Sem Limite ♾️');return}
     if(pick==='shorts'){dtLoadShorts(dtState.shortTopic,true,0);toast('Abrindo DokiShorts ⚡');return}
+    if(pick==='updt'){openUpdtLog();return}
     goTab(pick);
     toast(pick==='tube'?'Alternado para DokiTube 🎀':pick==='club'?'Bem-vindo ao Clube Doki ✨':'DokiFy Músicas 🎵');
   }
@@ -4740,8 +4817,75 @@ document.addEventListener('click',async e=>{
   }
 });
 
+/* ===== UPDATE LOG VISUAL BONITINHO ===== */
+const UPDT_LOG=[
+  {ver:'6.4.1',date:'Hoje · Mais recente',latest:true,items:[
+    ['fix','Músicas do YouTube agora dão play direto e bem mais rápido, sem precisar abrir a tela do vídeo'],
+    ['fix','Player do YouTube pré-aquecido na abertura do app + liberação automática de autoplay no Windows']
+  ]},
+  {ver:'6.4.0',date:'Teclado & Log',items:[
+    ['fix','Corrigido bug do teclado no celular onde não dava para apagar (Backspace) nos campos de busca'],
+    ['new','Novo Update Log visual bonitinho com timeline das versões (no menu DokiFy ▾, barra lateral e Clube)']
+  ]},
+  {ver:'6.3.0',date:'Contas & Plus',items:[
+    ['new','Sistema opcional de Login & Cadastro com senhas protegidas por SHA-256 + salt'],
+    ['vip','Vitrine DokiFy Plus ✦ + Tema exclusivo Plus Gold'],
+    ['vip','Conta de testes admin com 100% conquistas, Nível 100 e Painel Admin 🛠️']
+  ]},
+  {ver:'6.2.0 – 6.2.3',date:'Cloudflare Global',items:[
+    ['cloud','Servidor Cloudflare Workers + KV Cache global de 7 dias para economizar cota entre todos os amigos'],
+    ['fix','Nova chave do projeto dokify-2 com rotação automática e limpeza de chaves antigas salvas em ⚙']
+  ]},
+  {ver:'6.0.0 – 6.1.0',date:'Motor Híbrido',items:[
+    ['new','Novo motor Audius Sem Limite ♾️ — músicas inteiras grátis, zero cota e segundo plano'],
+    ['cloud','Suporte ao cache compartilhado songs.json no GitHub Pages']
+  ]},
+  {ver:'5.4.0 – 5.6.1',date:'DokiTube & OTA Auto',items:[
+    ['new','DokiTube completo com 9 temas, Canais, Inscrições, Lives, Comentários e Mini-Player flutuante'],
+    ['new','DokiShorts ⚡ 9:16 com swipe no celular, rolagem no mouse e botões grandes sem gastar cota de busca'],
+    ['cloud','Atualização OTA 100% automática pelo GitHub Pages (sem precisar clicar em nada!)']
+  ]},
+  {ver:'5.0.0 – 5.3.0',date:'Clube 100+ & Originais',items:[
+    ['new','Clube Doki com 100 recursos criativos: Piano, Drum Pad, Beat Maker, Poemas, Quiz, Pomodoro e Wrapped'],
+    ['fix','Prioridade para versões originais das músicas (filtrando slowed/remix/shorts) + correção no Bazzite GNOME']
+  ]},
+  {ver:'1.0.0 – 4.0.0',date:'Origens do DokiFy',items:[
+    ['new','Apps nativos para Android (APK com segundo plano), Windows (EXE + ZIP) e Linux Bazzite GNOME'],
+    ['new','Catálogo Deezer + YouTube inteiro, playlists personalizadas, MP3 locais e ícone da Natsuki']
+  ]}
+];
+function syncUpdtBadge(){
+  const unseen=LS.rawGet('dokify_seen_ver')!==APP_VERSION;
+  const dot=$('#updtDot');if(dot)dot.hidden=!unseen;
+  const lb=$('#sbVerLb');if(lb)lb.textContent='v'+APP_VERSION;
+}
+function openUpdtLog(){
+  LS.rawSet('dokify_seen_ver',APP_VERSION);
+  syncUpdtBadge();
+  $('#updtClose').innerHTML=IC.x;
+  const tagMap={new:['NOVO','new'],fix:['CORRIGIDO','fix'],vip:['PLUS/VIP','vip'],cloud:['CLOUD','cloud']};
+  $('#updtBody').innerHTML=`
+    <div class="updt-hero">
+      <div><b>🎀 DokiFy v${APP_VERSION}</b><small>Sempre atualizado automaticamente via OTA</small></div>
+      <span class="role-pill admin" style="margin:0">ATUAL</span>
+    </div>
+    <div class="updt-tl">${UPDT_LOG.map(u=>`
+      <div class="updt-item${u.latest?' latest':''}">
+        <div class="updt-top"><span class="updt-ver">v${esc(u.ver)}</span><span class="updt-date">${esc(u.date)}</span></div>
+        <ul class="updt-ul">${u.items.map(([k,txt])=>{const [lb,cls]=tagMap[k]||['INFO','new'];return `<li><span class="utag ${cls}">${lb}</span><span>${esc(txt)}</span></li>`}).join('')}</ul>
+      </div>`).join('')}
+    </div>`;
+  $('#updtOv').hidden=false;
+}
+$('#updtClose').onclick=()=>$('#updtOv').hidden=true;
+$('#updtOv').onclick=e=>{if(e.target===$('#updtOv'))$('#updtOv').hidden=true};
+$('#sbUpdtLogBtn').onclick=openUpdtLog;
+document.addEventListener('click',e=>{
+  if(e.target.closest('#openUpdtFromClub')){openUpdtLog();return}
+});
+
 /* ===== SISTEMA DE ATUALIZAÇÃO OTA 100% AUTOMÁTICO (Android + Windows + Linux Bazzite) ===== */
-const APP_VERSION='6.3.0';
+const APP_VERSION='6.4.1';
 // Servidor oficial de atualizações automáticas (GitHub Pages do Arthur):
 const DEFAULT_OTA_URL='https://arthurlalaista123-hub.github.io/dokify/version.json';
 const getOtaUrl=()=>LS.rawGet('dokify_ota_url').trim()||DEFAULT_OTA_URL;
@@ -4849,6 +4993,7 @@ document.addEventListener('click',e=>{
 
 applyV5Prefs();
 setTheme(LS.get('dokify_theme_v3','dark'));
+syncUpdtBadge();
 ensureAdminAccount().then(()=>{
   if(isRealAdmin())applyAdminUnlockAll(true);
   paintAuthBtn();
@@ -4857,6 +5002,8 @@ ensureAdminAccount().then(()=>{
 renderSidebarPls();
 renderView();
 loadHome();
+loadSharedSongMap();
+setTimeout(()=>{try{ytEnsure(()=>{})}catch(e){}},400);
 // Auto-check & auto-apply updates on startup, every 60s, and whenever returning to the app.
 setTimeout(()=>otaCheck(true),700);
 setInterval(()=>otaCheck(true),60000);
