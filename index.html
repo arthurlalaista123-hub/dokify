@@ -423,15 +423,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
 /* ===== DOKITUBE (YouTube com Tema Doki Doki) ===== */
 .dt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--accent) 36%,transparent)}
 .dt-brand{display:flex;align-items:center;gap:10px}
-.dt-logo{position:relative;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 42%,transparent);flex:none;overflow:visible;border:2px solid var(--accent)}
-.dt-logo img,.dt-ch-ic img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
-.dt-logo .dt-mini-b,.dt-ch-ic .dt-mini-b{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid var(--bg2);box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.dt-ch-ic{position:relative;width:38px;height:38px;border-radius:11px;flex:none;border:2px solid #B975FF;box-shadow:0 4px 14px rgba(185,117,255,.35)}
-.nav-char{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid var(--accent);flex:none}
-.btn-char{width:18px;height:18px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.7);flex:none}
-.mode-opt-ic{position:relative;overflow:visible}
-.mode-opt-ic img{border-radius:11px}
-.mode-opt-ic .dt-mini-b{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid var(--elev)}
+.dt-logo{position:relative;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 42%,transparent);flex:none}
 .dt-brand h1{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .dt-brand small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .dt-sbar{display:flex;gap:8px;width:100%;margin-bottom:14px}
@@ -496,11 +488,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
 .dt-rel-item .dt-thumb{border-radius:9px}
 .dt-rel-item b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3}
 .dt-rel-item small{display:block;font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:960px){
-  .dt-watch-grid{grid-template-columns:1fr}
-}
-
-/* ===== DOKITUBE TEMAS EXCLUSIVOS + SHORTS + LIVES + MINI-PLAYER ===== */
+@media (max-width:960px){.dt-watch-grid{grid-template-columns:1fr}}
 :root[data-dt-theme="natsuki"]{--bg:#190913;--bg2:#240D1B;--card:#301225;--card-h:#3E1830;--elev:#36152A;--text:#FFF1F8;--muted:#D9A3C0;--dim:#9E6B86;--accent:#FF4DA6;--accent2:#FF9AD5;--ink:#1D0512;--line:rgba(255,77,166,.24)}
 :root[data-dt-theme="monika"]{--bg:#040A06;--bg2:#09140D;--card:#0F2117;--card-h:#173022;--elev:#13291D;--text:#E9FFF2;--muted:#88BFA0;--dim:#54876A;--accent:#39FF88;--accent2:#00E5FF;--ink:#031208;--line:rgba(57,255,136,.24)}
 :root[data-dt-theme="monika"] .dt-brand h1,:root[data-dt-theme="monika"] .dt-wtitle{font-family:'VT323',monospace;font-weight:400;font-size:28px;letter-spacing:.02em}
@@ -549,11 +537,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
 .dt-pip-vid{width:100%;aspect-ratio:16/9;background:#000}
 .dt-pip-vid iframe{width:100%;height:100%;border:0;display:block}
 .dt-list-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-@media (max-width:640px){
-  .dt-shorts-stage{flex-direction:column;gap:10px}
-  .dt-short-rail{flex-direction:row;flex-wrap:wrap;justify-content:center}
-  .dt-pip{bottom:calc(var(--nav-h) + 74px);right:8px;width:230px}
-}
+@media (max-width:640px){.dt-shorts-stage{flex-direction:column;gap:10px}.dt-short-rail{flex-direction:row;flex-wrap:wrap;justify-content:center}.dt-pip{bottom:calc(var(--nav-h) + 74px);right:8px;width:230px}}
 
 @media (max-width:820px){
   .shell{grid-template-columns:1fr}
@@ -570,7 +554,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
 <body class="paused">
 <div class="shell">
   <aside class="sidebar" aria-label="Navegação">
-    <button class="brand" id="brandSwitch" type="button" title="Trocar entre DokiFy e DokiTube" aria-label="Trocar aplicativo"><div class="brand-ic"><img src="data:image/jpeg;base64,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" alt="DokiFy"></div><span class="brand-nm">DokiFy</span><svg class="sw-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="brand" id="brandSwitch" type="button" title="Alternar modo do DokiFy" aria-label="Trocar aplicativo"><div class="brand-ic"><img src="data:image/jpeg;base64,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" alt="DokiFy"></div><span class="brand-nm">DokiFy</span><svg class="sw-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <button class="snav on" data-tab="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>Início</button>
     <button class="snav" data-tab="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>Buscar</button>
     <button class="snav" data-tab="tube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2l5.2 2.8L10 14.8z" fill="currentColor" stroke="none"/></svg>DokiTube</button>
@@ -583,7 +567,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
   <main class="main" id="main">
     <header class="topbar">
       <button class="back-btn" id="backBtn" hidden aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button class="m-brand" id="mBrand" type="button" title="Trocar entre DokiFy e DokiTube" aria-label="Trocar aplicativo"><div class="brand-ic" style="width:30px;height:30px;border-radius:8px"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCACAAIADASIAAhEBAxEB/8QAHAABAAMBAQEBAQAAAAAAAAAAAAYHCAUEAgED/8QAOxAAAQMDAwIEAwUGBQUAAAAAAQIDBAAFEQYSITFBBxNRYSIycQgUQoGRFSNDobHBFlJictEzkqLh8P/EABoBAAIDAQEAAAAAAAAAAAAAAAADAgQFBgH/xAAtEQACAgEDAwEGBwEAAAAAAAABAgADEQQhMQUSQVETImFxgbEUIzJCodHh8P/aAAwDAQACEQMRAD8A39SlKIRSlKIRSlKIRSlKIRSlKIRSlKIRSlKIRSlKIRSlKIRSlc+8XiNZISpUlRCchKUj5lqPQD3onqqWOBzOhSqUOo9T6lelT4l3Vbo7QUqM000lSFgEDKgRlQ98jPYCuSz4xXLVk6Zp8obtEu2hLc5fngKeUehaxk7D17EdM153Caa9I1DHbHx+Hz/yXdP1BbrapSH5SA6P4SPiX/2jmoVd/E52Qt6Hpy3KlTW/nXIIShsdztzk/wAqr66TWoFvWIbza5bqktIAQVZUo4yST25Ofao5f7mNIWKTcYywmQgAJKu6j8KM+vxHdjvtrzuJO006OjVqMtufHpLms3iLcGxi+2h1CNufvEFPmpB9FJBJH1Gak0DXOnbmlRj3iGVIGVIW4ELT9UqwR+lZL0hovUmsGv2rcNU3u3sOnLbrMlQcd9VBOcAe5B+lXTb7FAjQGYry3JzjQ2mTKKVvr/3LwDQWxtF6npdQfY4+X+/3LVZ1PZZCtrV2grV0wH0/811UqCgCCCDyCO9UBqfRzN6hBqDcJ1seaO5pcV3hKu2Un5hU68HNR3G8acegXlG272h9cN87CgOBJ+FaR6KTgj60BszN1mhFCh1ORLGpSlSmdFKUohFKUohPxRABJIAHrVDeIWpXLi7Mn5WYUVlSYyE853KCN+PVWTj2x71auvZyoOl5pQopW9tYBBwRvIB/lmqX1ZGErT01tt5EbywjLqhw2lC0qJx7AE4qDnGBN3o1C5N7+Nv7nIv2sEaOs6S+2JVxdjEtQkrIaZTj5lkdcH9ewHWoF4csut+I91mahd+9v3i3tyC4UYS2lK/gASn5QEqH9zXrEWdf9UzpV9Si3RIstEZthxwYYjpQpeXFdN3Qq7AqI7V0PDVxGodRXnUCCsWxiGzb4m5JBeTjK3QOu07QE+oGe4qLgAbTpazWKyzDdhn+pM5bcd7U0CLGUS0zHXLWPMKk5J2I7+6zUY1RZ3NY33T9p8tX7O89UuRg43IRlKE/n8aj7D3r5anN2m460mIWhRjMttoWkdTtO388q7V0bBckRrlKkzVeUzboCFKz+EqA4+uAB9a93AzAoVG0sTHkobZabCUgBIAGAlI4GP6CvpuShTZUwguAHaNozk5/571DoV+m3GGwjzXGJV1BeWE8qjRuiQP9RHA91E9qkcO8voOGlIbgx07SdoCEgD5U+vufy9aVgykyOPEk9ttTqvI80pS0r4lKJHPtXuY1DBt9wjPJO1DoU2pfQHHPP5dD7e9UbO1W5q3U8cNSizZrUr728+ThPw/iJ7A9APqa9OpdVMOw4694Q04EubVcHy1BYGfTKefzFSUEERNvTWtOLDz6eJqRp1D7aHG1BSFjKVDoRX3VPeAWt3L9YFWaeT+0rckKClfxGT0V9c8Grhp85fU0Np7WqfkRSlKIiKUpRCQrxWjuu6JuDzOSuIUSSAOqUKyr/wAcn8qqNu5tSoCZWwSIjrYEhsDcSn/OB3HqP+K0c80h9pbTiAttYKVJUMgg8EGsy6t0fI8LEXCS3NUizpc3wA6CUq3HhgKHKFjnGeFJ78EVFlzOg6Nqqwp078k7fXbEhbdjf1TrZxF1U07YA+qYGUHLc51WVAr9UowPhPUnmrFjRE2qQ4Y6N6Pnc29Vg4CvzBGcehxVZsXxF8vEaOiyPGW8Soux1hCFADJK/wAJwO45qwmb25b2QyITYLYAQhlwOHHv0pTZzidLYhXAEr7e3Lvr8Bvlm43FLiuPwIKjj+Qrga8v0i3XR5oQ5jse5ydiS2jCHCg8JCjwT6AVOITEP9oOSymLGcC1KU486H1Nbjz8KcNp+hKj7V8axNn1LYZdsSh6StxOEz3ztLBHIWj0x6AAV6zNj3Y+u1RYCy5HmVjB8UHLNq68XWZKe/ZBcbYft0ja3LQ0EgFSEdgkjlIOcHn1qwtU69YvMBuNaFhUBwAI8o8Og8gf3x27+lZzteoLEt6/nVMeTepn3sIeeiRPNKwlO0LC8gE8Z4I9TWwvA7RmjJOmmJVjs90hrLYWh67o/fFKxuC0DJQpJzwQSAe1L7HrGSCftK2s6nplYN28DG3w9fWU0i1XaShFsAUhh93znkKTjzDjgqHoB6+o9a9TzL8yWpchanG1SW2irPC8AEn+grROr7Hp/RdiuWobi2t6FEbB+7oQVKeOeEHHK1KUfUDnngVnTSmoNWa6mWqa5aLQxpl+7SWXFw3Ctxl1CA4ncr5SnaoD4e+fSpobGUt4ETX1auxhhTv95bHhQ8q163tq0KCUSEuQ3Bn5hyU/zArTg6VmTw0jC433Tk9jcpp1514cdiVbT+iTWmh0pqznOulTqQR6T9pSlSmLFKV8LebQtCFOJStfypJwVfQd6IT8kPtxmXHnlpQ02kqUpRwAB3rNeotXI8UNXBSEFWmLMyp9tp1OA+5nAcUn04OAew96ufxTZuUrQN8j2dBXcZDPktAEA/EoA8nj5Saz7bYLNvueprdEWQGmW2GjtwohDZByPXcDn3NRY+Jv9EqT3rjyOPhxv/P3nTv1iXKZtq2JbkVTag2PL4SncCCcfyqI37SF8QgrMtqaF/ClClLGT24JxU+kyfvdpUphQUrykut+5ACh/SvK5PTJZbwctvoEiMv/ADAjJT9Rnp6UpDidRWzDiUfYZU+7PNxXC1F2OlhQSnCWVBQTyTkgZI6Vb9m8OYD8wQrtKfkkON5Q2stoKFcE8cn8Qzmq+1Va3oWqprkNBU3dmRJbQn1yCf0Ukfkam1pvMm4otMyOtSJ8VZYIX1UDj92sdiFAdfWpWEkZEZqO50yhxtOvefs96YaYiRrdblvQoja/KjNOIYU46rOS851WD8OT1G33Iq7dKWljT2lrLZI4wzbIjcZPOeEpA/TiubbQm6xWZTSyUr5KTwpBHVJHYg8YqQNbY7Y8xaU5OMqOOaQdRa47HOwnG3nICk5xP5XeA1dbdIhPDLbyCk//AHp7dxxVHeKFpd0poGNBsQYQ6/NWFfdmNg3PJIJQkEhOEpwOtX2pSCnkjB/nVV+NGo7ZpLTUfzXGUSX3g3GZPVRwUkgeg3ZJoRm/T4jNAxW5cDO89Pgna2GtjO7Y5aojKfIPZTjY+IewSMfUqq6hUR0vpVuDbLTJUCxc2mQFuIOSpCjuLauxSP5HpUuq2OJl6y0W3M48xSlK9laK4eobUmYlqUPnj5J9dvXIPYjGRXcpUWUMMGSVipyJw40kXSE7CeWC6pvKXAeHEnose/TP/uqc1VpyXC1VadTwYqnkFXl3CM1ytWzheE9/hB6c/DVpyWF2mcllvahp1RchqV8qXOqmj7Hkj2z6Vxp95YS3cZIBbUylE7yyMqbWk4Wn3PwH6596QzYIJ5Ev6Sx6mJr3BEoG5yZeh9RiA+l1yC0jDToBw5GKstOD6A4P0r4t94ix3H7TdCGrU++XLfOSrCUFR3BJV+E5Jx+lW546a40rZNOx5Mm3s3i9rJTAhElC1bh8RVxnywD8Q78Ac81jSW9ep7bEppglSCohLaVFhxtXVCkHr065zx604geJ0Oj6mLa/zBgj+ZeN9t077swgKH7VtjpeiOEbUyUHqgHoCRxj1x2NfxmXKNd47U6JmJdlEIUojalZH4XU/kQD1BxzXG8L03i/WyVADcoQ2XAjh8LDBIyE7Vc7fQ445FSCT4d6khvFyA1FksAbgNhS6T3SrnasH14NNOlc194MkOtaZbTUx39fEuXS2tCzb2mNQtCFPztL5A8p30JWMgK9c4qaea1JaCxscZUMgjCkn+1VTY2/vVibGFlLSfLU28P3jf8AoWD1I6Z7jBqtpK71a/Epq1WGdNhJLPnPMsqIaQglKtxT8vTgcdV1l6cPdcKfMztTRUtb3oeN8fWaNvF0gWKA9cJDY2x0KWkJA3HAJIHpwDz2GazhcbVL8RtS2S63kqXMvExtqJBRyiPGSQr+nJPvmretjTl20HONzU5c78+65ECXtqEJHmfCSAAkICdqlE9dvOelTjSmgYFhTCnSCJFxjoVh3PwN7gAdo9gMZ9z61arQKxXIJHOJX02vTTozge8dhJokAAY6V+1427pDdWlCJLSlK4ACuv09a9lNR1fdTmYpBHMUpSpzyKGlKISvL7c2blKmOyW40iFAWUKZS4Q+ypJ/6ie270xg+h7VV0XUFtkalecuMtthDiUuLfcVtMhoH4R6FXY/Q1LPFfSCIkxu/R3nIzL6wiQ6joy4SNqyO6VHgg9CQe9QnTdh+76uiyLw5FkQ0BSmW20kNpJI5wfU846A9KxtUze1w067plFH4ZrFO+PqD6fWS3U8aF4oaXnPshAdgqW5BS40dw2jkqGQcKGcDj8Jql7FBVZ23bcZK30pPnNrX1IV16e/9a05f75AsVkmXNflnajCQMAuLIwlP64rNMtxuK/CkuKCUJX5LivRK+AfoFBNX6MkbzJfH7RgSRadu69L3hFzjxm3+Nj8dXAfb9P9w6pPrx0JrQ1p1ZZpkNmZFbAaeTlKm0ZPuPYg8Ee1ZMvGoGrYhQG1TgHA9642iPFSVo27urmlyRaJrm+S0nktqP8AEQPX1Hce9Xa2XPa3Eq3aZ3XvXmaqvl4tk2ctCmmYyF/u/PWgtl323HGTnBqotV69kaH12q0sW2Kv/ELrLMufIJ3NMnclttAHf4Sok9zXt1n4zWjSzDLrKo9yhSWQ+FJO74lfIlAAypSsH4eMYOcVlKfqPX3i9qaa80+W/IdMmNG+BGVIzhIJGNwBUBnuDzVN9HcHsDfuBCn0zwZZ0/a9YxsBjI33xyJtG168vbGnJba2LYZLZKGEoeKUbTnGRsOMDoOc85r6Vra6taMBU2y643I+MJyG9uwKI9du5Q49wOlVP4C6aY8V7ZcET70/G1DZXSzIZcjbH2kLHwnaVYzncM4IzWnFeGOn3NORrGuKVx46CEPKV+9CjjKye5OB149qwl6CyNaAxH6gN+RgY9cDPOd5WOoKFQQCTjO3Bzv/ABx4kEvXiLMFjb220B5fDiHVfA0MgZyB37Y6Vaekp79y0/CkSQRIKShwK6hSVFJz78VWED7O9ri3FLz90kvRUKylkAjj05UQPyH0xVvWy1xLPDbhwWEMRm87W0dBk5NT6D023SF3u7snbcg/b08fMw1tlZ7UpwRyTgg/96/SeylKV0coxSlKISFeJ2kJ+tbDGt8CRGaLctqQ63KCvLfQg5LatvODUBheCmoYDmwX6PIiNn90HgvfjsCQOavOlKtoS0YcS7pOoX6TPsjz8Mylj4RaimT4S593grgxVlwsISs+YcEAHIxg5wfbtUXuf2ddQTLSqC1ebakKSE7lJc4Iwcjj1rSNKlXWta9i8SN2uuuf2jnf5TIT32U9bOKK16nsr6if4rTqT+oH9q/VfZL1O63hy+2cKPUBLpH9K15Spdonn4y31mMIf2P9ZwJz81rUGnnHvKW2wh5p5SWSoY3jj5vepfoH7Ll20mw596vUB6QFtqQWkLwoJSQoKyPxbl89sitQUpq2soAB4nj6qx+7PnnAlAXbwQ1Nate2LVuirra4MmEhTExuYHCJzKiCWllI5GBkE8pOCKv5OcDdjPtX7Sou5du5uZWzsB6RSlKjCKUpRCf/2Q==" alt="DokiFy"></div><span class="brand-nm">DokiFy</span><svg class="sw-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="m-brand" id="mBrand" type="button" title="Alternar modo do DokiFy" aria-label="Trocar aplicativo"><div class="brand-ic" style="width:30px;height:30px;border-radius:8px"><img src="data:image/jpeg;base64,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" alt="DokiFy"></div><span class="brand-nm">DokiFy</span><svg class="sw-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="search-wrap">
         <svg class="s-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
         <input id="q" type="search" placeholder="Buscar música ou colar link do YouTube..." aria-label="Buscar música ou colar link do YouTube" autocomplete="off">
@@ -615,6 +599,7 @@ body.act2-corrupt .tmeta b,body.act2-corrupt h1,body.act2-corrupt h2{letter-spac
   </div>
   <div class="dt-pip-vid" id="dtPipVid"></div>
 </div>
+
 
 <div class="mini" id="mini" hidden>
   <div class="mini-info">
@@ -865,8 +850,14 @@ const saveLikes=()=>LS.set('dokify_liked_v3',likedMap);
 const savePls=()=>LS.set('dokify_pls_v3',userPls);
 const saveYtSaved=()=>LS.set('dokify_yt_saved_v1',ytSaved);
 const saveLocalMeta=()=>LS.set('dokify_local_meta_v4',localTracks);
-const DEFAULT_YT_KEY='AIzaSyA2a8kp3ls-PdfGdyOfwM2uunAX9jquiMM';
-const getYtKey=()=>{const k=LS.rawGet('dokify-ykey').trim();return /^AIza.{25,}$/.test(k)?k:DEFAULT_YT_KEY};
+const DEFAULT_YT_KEYS=['AIzaSyBKyywG1hFMaY-La2uvwAfZMXwIBRMQ5vI','AIzaSyA2a8kp3ls-PdfGdyOfwM2uunAX9jquiMM'];
+const DEFAULT_YT_KEY=DEFAULT_YT_KEYS[0];
+const getYtKeyPool=()=>{
+  const custom=LS.rawGet('dokify-ykey').split(/[\s,;]+/).map(s=>s.trim()).filter(k=>/^AIza.{25,}$/.test(k));
+  const all=[...custom,...DEFAULT_YT_KEYS];
+  return [...new Set(all)];
+};
+const getYtKey=()=>getYtKeyPool()[0]||DEFAULT_YT_KEY;
 const trackCacheKey=t=>'dokify-r:'+((t.artist||'')+'|'+t.title).toLowerCase();
 
 const LDB={
@@ -1001,8 +992,23 @@ const DZAPI={
   }
 };
 
+const YT_PROXY_URL='https://dokify-yt.dokify-arthur.workers.dev';
 async function ytApi(path,overrideKey){
-  const key=(overrideKey!==undefined?overrideKey:getYtKey()).trim()||DEFAULT_YT_KEY;
+  const customKeys=overrideKey!==undefined?[overrideKey.trim()]:LS.rawGet('dokify-ykey').split(/[\s,;]+/).map(s=>s.trim()).filter(k=>/^AIza.{25,}$/.test(k));
+  // Use Cloudflare global KV cache proxy by default (shares cache across all friends -> ~95% quota saved!).
+  if(overrideKey===undefined&&!customKeys.length&&YT_PROXY_URL){
+    try{
+      const pr=await fetch(YT_PROXY_URL+'/'+path.replace(/^\/+/,''));
+      const pj=await pr.json().catch(()=>({}));
+      if(pr.ok)return pj;
+      const pmsg=(pj.error&&pj.error.message)||String(pr.status);
+      if(pr.status===429||/quota/i.test(pmsg))throw new Error('Cota diária de buscas do YouTube atingida (reseta às 05h). Use Audius ♾️ grátis ou cole sua chave em ⚙.');
+    }catch(pe){
+      if(pe&&/Cota diária/.test(pe.message||''))throw pe;
+      // Network/proxy error -> fall back transparently to direct YouTube API below.
+    }
+  }
+  const pool=customKeys.length?customKeys:getYtKeyPool();
   const run=async k=>{
     const url='https://www.googleapis.com/youtube/v3/'+path+(path.includes('?')?'&':'?')+'key='+encodeURIComponent(k);
     let r,j;
@@ -1010,18 +1016,17 @@ async function ytApi(path,overrideKey){
     catch(e){j=await jsonp(url,true);r={ok:!j.error,status:(j.error&&j.error.code)||200}}
     return {r,j};
   };
-  let {r,j}=await run(key);
-  // If a saved custom key is invalid/blocked, auto-recover back to DEFAULT_YT_KEY.
-  if(!r.ok&&overrideKey===undefined&&key!==DEFAULT_YT_KEY&&(r.status===400||r.status===403)){
-    LS.rawSet('dokify-ykey','');
-    ({r,j}=await run(DEFAULT_YT_KEY));
+  let lastR={ok:false,status:0},lastJ={};
+  for(let i=0;i<pool.length;i++){
+    const {r,j}=await run(pool[i]);
+    if(r.ok)return j;
+    lastR=r;lastJ=j;
+    const msg=(j.error&&j.error.message)||'';
+    if(!(r.status===400||r.status===403||r.status===429||/quota/i.test(msg)))break;
   }
-  if(!r.ok){
-    const msg=(j.error&&j.error.message)||String(r.status);
-    if(r.status===429||/quota/i.test(msg))throw new Error('Cota diária de buscas do YouTube atingida (feeds Em Alta, Canais e Shorts continuam ativos; ou cole sua chave grátis em ⚙).');
-    throw new Error('YouTube: '+msg);
-  }
-  return j;
+  const msg=(lastJ.error&&lastJ.error.message)||String(lastR.status);
+  if(lastR.status===429||/quota/i.test(msg))throw new Error('Cota diária de buscas do YouTube atingida (reseta às 05h). Use Audius ♾️ grátis ou adicione outra chave em ⚙.');
+  throw new Error('YouTube: '+msg);
 }
 const ALT_VER_RE=/\b(slowed|sped\s*up|speed\s*up|nightcore|remix|cover|karaoke|8d|reverb|mashup|tiktok|shorts|reaction|pitched|chipmunk|alvin|bass\s*boosted)\b/i;
 async function ytFindCandidates(query,skipSet,wantTitle=''){
@@ -1045,14 +1050,80 @@ async function ytFindCandidates(query,skipSet,wantTitle=''){
   clean.sort((a,b)=>score(b)-score(a));
   return clean.map(x=>x.id);
 }
+const SHARED_SONGS_URL='https://arthurlalaista123-hub.github.io/dokify/songs.json';
+let sharedSongMap={};
+async function loadSharedSongMap(){
+  try{
+    const r=await fetch(SHARED_SONGS_URL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const j=await r.json();
+    if(j&&typeof j==='object'){
+      Object.entries(j).forEach(([k,v])=>{
+        if(typeof v==='string'&&/^[A-Za-z0-9_-]{11}$/.test(v)){
+          sharedSongMap[k.toLowerCase().trim()]=v;
+        }
+      });
+    }
+  }catch(e){}
+}
+function lookupSharedVid(t){
+  const raw=((t.artist||'')+'|'+t.title).toLowerCase().trim();
+  return sharedSongMap[raw]||sharedSongMap['dokify-r:'+raw]||'';
+}
 async function ytResolveTrack(t){
   const k=trackCacheKey(t);
-  let vid=LS.rawGet(k);
+  let vid=LS.rawGet(k)||lookupSharedVid(t);
   if(vid&&!(t._badVids&&t._badVids.has(vid)))return vid;
   const cands=await ytFindCandidates((t.artist||'')+' '+t.title,t._badVids,t.title);
   t._cands=cands.slice(1);
   return cands[0]||'';
 }
+
+/* ===== AUDIUS API (MÚSICAS INTEIRAS GRÁTIS · ZERO COTA · SEM CHAVE) ===== */
+const AUDIUS_BASE='https://api.audius.co/v1';
+const AU_GENRES=[
+  {id:'',name:'Em Alta 🔥'},
+  {id:'Electronic',name:'Eletrônica ⚡'},
+  {id:'Lo-Fi',name:'Lo-Fi ☕'},
+  {id:'Hip-Hop/Rap',name:'Hip-Hop / Rap 🎤'},
+  {id:'Pop',name:'Pop ✨'},
+  {id:'Rock',name:'Rock 🎸'},
+  {id:'Anime',name:'Anime / OST 🌸',q:'anime ost phonk'},
+  {id:'Phonk',name:'Phonk 💀',q:'phonk drift'}
+];
+function normAuTrack(x){
+  if(!x||!x.id)return null;
+  const art=x.artwork||{};
+  const img=art['480x480']||art['150x150']||art['1000x1000']||'';
+  const imgBig=art['1000x1000']||art['480x480']||img;
+  const dur=Math.round(+x.duration||0);
+  return {
+    id:'au_'+x.id,auId:String(x.id),src:'audius',
+    title:x.title||'Faixa Audius',
+    artist:(x.user&&(x.user.name||x.user.handle))||'Artista Audius',
+    album:x.genre||'Audius · Grátis',
+    dur,fullDur:dur,img,imgBig,h:hashH(x.id)
+  };
+}
+const AUDIUS={
+  async req(ep){
+    const sep=ep.includes('?')?'&':'?';
+    const r=await fetch(`${AUDIUS_BASE}/${ep}${sep}app_name=DokiFy`);
+    if(!r.ok)throw new Error('Audius HTTP '+r.status);
+    const j=await r.json();
+    return (j&&j.data)||[];
+  },
+  async trending(genre=''){
+    const q=genre?`tracks/trending?genre=${encodeURIComponent(genre)}&limit=30`:'tracks/trending?limit=30';
+    return (await this.req(q)).map(normAuTrack).filter(Boolean);
+  },
+  async search(q){
+    return (await this.req(`tracks/search?query=${encodeURIComponent(q)}&limit=24`)).map(normAuTrack).filter(Boolean);
+  },
+  streamUrl(auId){
+    return `${AUDIUS_BASE}/tracks/${encodeURIComponent(auId)}/stream?app_name=DokiFy`;
+  }
+};
 async function ytSearchDirect(q){
   const j=await ytApi('search?part=snippet&type=video&videoEmbeddable=true&maxResults=20&videoCategoryId=10&q='+encodeURIComponent(q));
   const items=(j.items||[]).filter(x=>x.id&&x.id.videoId).map(x=>{
@@ -1331,11 +1402,27 @@ async function startAt(p,allowPreview=false){
     },200);
     updateMediaSession();return;
   }
+  if(cur.src==='audius'&&cur.auId){
+    activeMode='audius';syncYtBox();paintPlayer();
+    const url=AUDIUS.streamUrl(cur.auId);
+    applyVol();applySpeed();
+    if(ap.dataset.u!==url){ap.src=url;ap.dataset.u=url}
+    try{if(p>0)ap.currentTime=p}catch(e){}
+    try{await ap.play()}catch(e){if(gen===playGen){playing=false;paintPlayer();toast('Toque em ▶ para tocar.')};return}
+    if(gen!==playGen)return;
+    sch=setInterval(()=>{
+      if(!cur||activeMode!=='audius')return;
+      pos=ap.currentTime||0;
+      if(ap.duration&&isFinite(ap.duration)&&Math.abs(ap.duration-cur.dur)>1){cur.dur=ap.duration;cur.fullDur=ap.duration;$('#seek').max=cur.dur;$('#td').textContent=fmt(cur.dur)}
+      paintTime();
+    },200);
+    updateMediaSession();return;
+  }
   if(cur.src==='yt'&&cur.vid){
     playYtVid(cur.vid,p,gen);return;
   }
   // Check if this song is already linked to a YouTube video ID (works even without API key!)
-  const cachedVid=cur.vid||LS.rawGet(trackCacheKey(cur));
+  const cachedVid=cur.vid||LS.rawGet(trackCacheKey(cur))||lookupSharedVid(cur);
   if(cachedVid){
     cur.vid=cachedVid;playYtVid(cachedVid,p,gen);return;
   }
@@ -1348,7 +1435,9 @@ async function startAt(p,allowPreview=false){
     }catch(e){
       if(gen!==playGen)return;
       playing=false;activeMode='';syncYtBox();paintPlayer();
-      toast('Erro na chave do YouTube. Verifique em ⚙.');return;
+      const msg=e&&e.message?e.message:'Erro na busca do YouTube.';
+      toast(msg);
+      openLinkModal({bindTrack:cur});return;
     }
   }
   if(allowPreview){playDzPreview(cur,p,gen);return}
@@ -1534,7 +1623,7 @@ function plCoverHTML(pl){
 function trackRowHTML(t,i,opts={}){
   const on=cur&&cur.id===t.id;
   const lk=isLiked(t.id);
-  const full=t.src==='yt'||t.src==='local'||t.src==='synth'||!!getYtKey()||!!t.vid||!!LS.rawGet(trackCacheKey(t));
+  const full=t.src==='audius'||t.src==='yt'||t.src==='local'||t.src==='synth'||!!getYtKey()||!!t.vid||!!LS.rawGet(trackCacheKey(t))||!!lookupSharedVid(t);
   return `<div class="trow${on?' now':''}" data-play="${i}" data-tid="${esc(t.id)}">
     <div class="tcv" style="${grad(t.h||330,t.a||135)}">${coverHTML(t)}<div class="eq-ov"><s></s><s></s><s></s></div></div>
     <div class="tmeta"><b>${esc(t.title)}</b><small>${esc(t.artist)}${t.album?' · '+esc(t.album):''}${full?'':' · vincular YouTube'}</small></div>
@@ -1552,7 +1641,8 @@ function skelRows(n=6){return Array.from({length:n},()=>`<div class="skel" style
 
 /* ===== APP STATE & NAVIGATION ===== */
 const homeCache={loaded:false,loading:false,err:'',genre:0,tracks:[],artists:[],playlists:[],genreCache:{}};
-const searchState={q:'',run:0,loading:false,err:'',tracks:[],ytTracks:[],artists:[],local:[]};
+const searchState={q:'',run:0,loading:false,err:'',tracks:[],ytTracks:[],auTracks:[],artists:[],local:[]};
+const auCache={genre:'',loading:false,err:'',tracks:[],byGenre:{}};
 let navStack=[],navState={tab:'home',page:'home',data:null},currentList=[],currentCtx='Tocando agora';
 
 function setNav(next,push=true){
@@ -1598,18 +1688,17 @@ async function runSearch(q){
     $('#q').value='';$('#qClr').hidden=true;
     handleYtLinkSubmit(q,{});return;
   }
-  if(q.length<2){searchState.tracks=[];searchState.ytTracks=[];searchState.artists=[];searchState.local=[];searchState.err='';searchState.loading=false;renderView();return}
+  if(q.length<2){searchState.tracks=[];searchState.ytTracks=[];searchState.auTracks=[];searchState.artists=[];searchState.local=[];searchState.err='';searchState.loading=false;renderView();return}
   const run=++searchState.run;
   searchState.loading=true;searchState.err='';
   const ql=q.toLowerCase();
   searchState.local=[...ytSaved,...localTracks,...SYNTH_T].filter(t=>(t.title+' '+t.artist+' '+t.album).toLowerCase().includes(ql));
   renderView();
   try{
-    const jobs=[DZAPI.searchTracks(q).catch(()=>[]),DZAPI.searchArtists(q).catch(()=>[])];
-    if(getYtKey())jobs.push(ytSearchDirect(q).catch(()=>[]));
-    const [tr,ar,yt]=await Promise.all(jobs);
+    // Unlimited free search: Deezer catalog + Audius full-length tracks (zero YouTube API quota spent while searching!).
+    const [tr,ar,au]=await Promise.all([DZAPI.searchTracks(q).catch(()=>[]),DZAPI.searchArtists(q).catch(()=>[]),AUDIUS.search(q).catch(()=>[])]);
     if(run!==searchState.run)return;
-    searchState.tracks=regTracks(tr);searchState.artists=ar;searchState.ytTracks=regTracks(yt||[]);
+    searchState.tracks=regTracks(tr);searchState.artists=ar;searchState.auTracks=regTracks(au||[]);searchState.ytTracks=[];
   }catch(e){if(run===searchState.run)searchState.err=e.message}
   if(run===searchState.run){searchState.loading=false;renderView()}
 }
@@ -1639,6 +1728,7 @@ function renderView(){
   if(typeof syncBrandSwitcher==='function')syncBrandSwitcher();
   if(navState.page==='home')return renderHome(v);
   if(navState.page==='search')return renderSearch(v);
+  if(navState.page==='audius')return renderAudius(v);
   if(navState.page==='tube')return renderDokiTube(v);
   if(navState.page==='dt_watch')return renderDtWatch(v);
   if(navState.page==='dt_channel')return renderDtChannel(v);
@@ -1671,8 +1761,8 @@ function renderHome(v){
       <div><b>${getYtKey()?'YouTube inteiro ativado ✓':'Tocar músicas inteiras do YouTube'}</b>
       <small>${getYtKey()?'Busque qualquer música ou cole um link do YouTube para ouvir inteira.':'Cole links do YouTube sem chave ou adicione sua chave grátis em ⚙ para busca automática.'}</small></div>
       <div class="cta-btns">
-        <button class="cta-p" id="addYtLinkHome">+ Link YouTube</button>
-        ${!getYtKey()?`<button class="cta-g" id="openCfgBanner">Chave ⚙</button>`:''}
+        <button class="cta-p" id="openAudiusHome">♾️ Audius Grátis</button>
+        <button class="cta-g" id="addYtLinkHome">+ Link YouTube</button>
       </div>
     </div>
     <div class="qgrid">${qCards.slice(0,4).join('')}</div>
@@ -1715,14 +1805,18 @@ function renderSearch(v){
     return;
   }
   // When YouTube key is active, show full YouTube tracks FIRST!
-  const all=[...searchState.ytTracks,...searchState.tracks,...searchState.local];
+  const mainList=[...searchState.local,...searchState.tracks];
+  const auList=searchState.auTracks||[];
+  const all=[...mainList,...auList];
   currentList=all;currentCtx=`Busca: ${q}`;
   v.innerHTML=`<div class="page">
     ${searchState.loading?`<div class="sec-head" style="margin-top:4px"><h2>Buscando "${esc(q)}"…</h2></div>${skelRows(6)}`
     :searchState.err?`<div class="empty"><b>${esc(searchState.err)}</b><button class="btn-ghost" id="retrySearch">Tentar de novo</button></div>`
-    :`${all.length?`<div class="sec-head" style="margin-top:4px"><h2>Músicas (${all.length})</h2><button id="playAllSearch">Tocar resultados</button></div>
-        <div class="tlist">${all.map((t,i)=>trackRowHTML(t,i)).join('')}</div>`
-      :`<div class="empty"><b>Nenhuma música encontrada</b><span>Você também pode colar o link direto do YouTube aqui na barra.</span></div>`}
+    :`${mainList.length?`<div class="sec-head" style="margin-top:4px"><h2>Catálogo Principal (${mainList.length})</h2><button id="playAllSearch">Tocar tudo</button></div>
+        <div class="tlist">${mainList.map((t,i)=>trackRowHTML(t,i)).join('')}</div>`:''}
+      ${auList.length?`<div class="sec-head"><h2>♾️ Audius — Inteiras Sem Limite (${auList.length})</h2></div>
+        <div class="tlist">${auList.map((t,i)=>trackRowHTML(t,mainList.length+i)).join('')}</div>`:''}
+      ${!all.length?`<div class="empty"><b>Nenhuma música encontrada</b><span>Você também pode colar o link direto do YouTube aqui na barra.</span></div>`:''}
       ${searchState.artists.length?`<div class="sec-head"><h2>Artistas</h2></div>
         <div class="hscroll">${searchState.artists.map((a,i)=>`<button class="card-art" data-sar="${i}"><div class="av" style="${grad(hashH(a.id))}">${a.img?`<img src="${esc(a.img)}" alt="" loading="lazy">`:IC.music}</div><b>${esc(a.name)}</b><small>Ver músicas</small></button>`).join('')}</div>`:''}`}
   </div>`;
@@ -1747,6 +1841,11 @@ function renderLibrary(v){
       <div class="trow" data-go="ytsaved">
         <div class="tcv" style="background:linear-gradient(135deg,#FF0033,#8B001C)">${IC.yt}</div>
         <div class="tmeta"><b>Músicas do YouTube</b><small>Faixas inteiras salvas · ${ytSaved.length} música(s)</small></div>
+        <div class="tacts"></div>
+      </div>
+      <div class="trow" data-go="audius">
+        <div class="tcv" style="background:linear-gradient(135deg,#CC0FE0,#7E1BCC)">♾️</div>
+        <div class="tmeta"><b>Audius Sem Limite</b><small>Músicas inteiras grátis · zero cota de API</small></div>
         <div class="tacts"></div>
       </div>
       <div class="trow" data-go="local">
@@ -1867,6 +1966,7 @@ function renderOffPl(v){
 function renderSidebarPls(){
   $('#sb-pls').innerHTML=`<button class="spl-item" data-go="liked"><div class="mini-cv" style="${grad(336)}">${IC.heartF}</div><span>Curtidas</span></button>`+
     `<button class="spl-item" data-go="ytsaved"><div class="mini-cv" style="background:linear-gradient(135deg,#FF0033,#8B001C)">${IC.yt}</div><span>YouTube</span></button>`+
+    `<button class="spl-item" data-go="audius"><div class="mini-cv" style="background:linear-gradient(135deg,#CC0FE0,#7E1BCC)">♾️</div><span>Audius Grátis</span></button>`+
     `<button class="spl-item" data-go="local"><div class="mini-cv" style="${grad(210)}">${IC.upload}</div><span>Do Celular</span></button>`+
     userPls.map(pl=>`<button class="spl-item" data-open-upl="${esc(pl.id)}"><div class="mini-cv">${plCoverHTML(pl)}</div><span>${esc(pl.name)}</span></button>`).join('');
 }
@@ -1895,7 +1995,7 @@ function paintPlayer(){
   $('#npArt').innerHTML=coverHTML(cur,true);$('#npArt').style.cssText=grad(cur.h||330,cur.a||135);
   $('#npTitle').textContent=cur.title;$('#npArtist').textContent=cur.artist;
   $('#npAlbum').textContent=cur.album||'';$('#npCtx').textContent=playCtx;
-  $('#npBadge').textContent=activeMode==='yt'?'Música inteira · YouTube':activeMode==='synth'?'DokiFy Original · Offline':activeMode==='local'?'Arquivo do Celular · Offline':'Trecho 30 s';
+  $('#npBadge').textContent=activeMode==='audius'?'Música inteira · Audius ♾️':activeMode==='yt'?'Música inteira · YouTube':activeMode==='synth'?'DokiFy Original · Offline':activeMode==='local'?'Arquivo do Celular · Offline':'Trecho 30 s';
   $('#ppBtn').innerHTML=playing?IC.pause:IC.play;
   $('#td').textContent=fmt(cur.dur||0);
   if(window.AndroidPlayer&&window.AndroidPlayer.updateState){
@@ -1937,10 +2037,10 @@ function openQueue(){
 }
 function openCfg(){
   const custom=LS.rawGet('dokify-ykey').trim();
-  $('#ykey').value=/^AIza.{25,}$/.test(custom)?custom:'';
-  $('#cfgSt').textContent=/^AIza.{25,}$/.test(custom)
-    ?'Usando sua chave personalizada ✓'
-    :'Chave padrão do DokiFy ativa automaticamente para todos ✓ (opcional: cole sua própria chave grátis acima para ter cota exclusiva de buscas)';
+  $('#ykey').value=custom;
+  $('#cfgSt').textContent=custom
+    ?'Usando chave(s) personalizada(s) com rotação automática ✓'
+    :'Chave padrão do DokiFy ativa para todos ✓ (dica: você pode colar 1 ou mais chaves grátis separadas por vírgula para multiplicar a cota de buscas)';
   $('#cfgSt').classList.remove('err');
   $('#cfgOv').hidden=false;
 }
@@ -2110,7 +2210,8 @@ document.addEventListener('click',e=>{
   if(el.closest('#shufBanner')){shuf=true;$('#shBtn').classList.add('on');playList(currentList,Math.random()*currentList.length|0,currentCtx);return}
   if(el.closest('#goAddSongs')){goTab('search');setTimeout(()=>$('#q').focus(),60);return}
   if(el.closest('#delPlBtn')){if(confirm('Apagar esta playlist?'))deletePlaylist(navState.data);return}
-  if(el.closest('#retryHome')||el.closest('#retryHome2')){loadHome();return}
+  if(el.closest('#retryHome')||el.closest('#retryHome2')){loadHome();
+loadSharedSongMap();return}
   if(el.closest('#retrySearch')){runSearch($('#q').value);return}
 });
 
@@ -3699,7 +3800,7 @@ document.addEventListener('click',e=>{
   }
 });
 
-/* ===== DOKITUBE (YOUTUBE COM TEMA DOKI DOKI) ===== */
+/* ===== DOKITUBE (YOUTUBE COM TEMA DOKI DOKI + SHORTS ZERO-COTA) ===== */
 let dtSubs=LS.get('dokitube_subs_v1',[]);
 let dtWatchLater=LS.get('dokitube_wl_v1',[]);
 let dtHistory=LS.get('dokitube_hist_v1',[]);
@@ -3759,19 +3860,15 @@ function applyDtTheme(){
   else delete document.documentElement.dataset.dtTheme;
 }
 function setDtTheme(id){
-  dtTheme=id||'auto';
-  LS.rawSet('dokitube_theme_v1',dtTheme);
-  applyDtTheme();
-  const t=DT_THEMES.find(x=>x.id===dtTheme);
-  if(t)toast('Tema DokiTube: '+t.label);
+  dtTheme=id||'auto';LS.rawSet('dokitube_theme_v1',dtTheme);applyDtTheme();
+  const t=DT_THEMES.find(x=>x.id===dtTheme);if(t)toast('Tema DokiTube: '+t.label);
   if(navState.page==='tube'||navState.page==='dt_shorts')renderView();
 }
 function dtReg(list){(list||[]).forEach(v=>{if(v&&v.vid)dtVideoReg.set(v.vid,v)});return list||[]}
 dtReg(dtWatchLater);dtReg(dtHistory);dtLists.forEach(l=>dtReg(l.videos));
 
 function fmtViews(n){
-  n=+n||0;
-  if(!n)return '';
+  n=+n||0;if(!n)return '';
   if(n>=1e9)return (n/1e9).toFixed(1).replace('.',',')+' bi';
   if(n>=1e6)return (n/1e6).toFixed(1).replace('.',',')+' mi';
   if(n>=1e3)return Math.round(n/1e3)+' mil';
@@ -3789,66 +3886,49 @@ function fmtAgo(iso){
 function normDtItem(x){
   const vid=(typeof x.id==='string')?x.id:(x.id&&x.id.videoId)||x.vid||'';
   if(!vid)return null;
-  const sn=x.snippet||{};
-  const th=sn.thumbnails||{};
+  const sn=x.snippet||{},th=sn.thumbnails||{},st=x.statistics||{},cd=x.contentDetails||{};
   const img=(th.maxres||th.standard||th.high||th.medium||th.default||{}).url||`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
-  const st=x.statistics||{};
-  const cd=x.contentDetails||{};
-  return {
-    vid,
-    title:dec(sn.title||x.title||'Vídeo'),
-    channel:dec(sn.channelTitle||x.channel||'Criador'),
-    channelId:sn.channelId||x.channelId||'',
-    thumb:img,
-    dur:cd.duration?isoDur(cd.duration):(x.dur||0),
-    views:+(st.viewCount||x.views||0),
-    likes:+(st.likeCount||x.likes||0),
-    published:sn.publishedAt||x.published||'',
-    desc:sn.description||x.desc||'',
-    isLive:sn.liveBroadcastContent==='live'||!!x.isLive,
-    emb:!x.status||x.status.embeddable!==false
-  };
+  return {vid,title:dec(sn.title||x.title||'Vídeo'),channel:dec(sn.channelTitle||x.channel||'Criador'),channelId:sn.channelId||x.channelId||'',thumb:img,dur:cd.duration?isoDur(cd.duration):(x.dur||0),views:+(st.viewCount||x.views||0),likes:+(st.likeCount||x.likes||0),published:sn.publishedAt||x.published||'',desc:sn.description||x.desc||'',isLive:sn.liveBroadcastContent==='live'||!!x.isLive,emb:!x.status||x.status.embeddable!==false};
 }
 async function dtEnrichVideos(items){
   if(!items||!items.length)return [];
   const ids=items.map(v=>v.vid).filter(Boolean).slice(0,25);
   try{
     const d=await ytApi('videos?part=contentDetails,statistics,status,snippet&id='+ids.join(','));
-    const map={};
-    (d.items||[]).forEach(x=>{const n=normDtItem(x);if(n)map[n.vid]=n});
+    const map={};(d.items||[]).forEach(x=>{const n=normDtItem(x);if(n)map[n.vid]=n});
     return items.map(v=>map[v.vid]?{...v,...map[v.vid],isLive:v.isLive||map[v.vid].isLive}:v).filter(v=>v.emb!==false);
   }catch(e){return items}
 }
+async function dtChannelUploads(channelId,max=16){
+  if(!channelId||!channelId.startsWith('UC'))return [];
+  const plId='UU'+channelId.slice(2);
+  const j=await ytApi(`playlistItems?part=snippet,contentDetails&playlistId=${encodeURIComponent(plId)}&maxResults=${max}`);
+  const raw=(j.items||[]).map(x=>{
+    const sn=x.snippet||{};const vid=(sn.resourceId&&sn.resourceId.videoId)||(x.contentDetails&&x.contentDetails.videoId)||'';
+    if(!vid)return null;const th=sn.thumbnails||{};
+    return {vid,title:dec(sn.title||'Vídeo'),channel:dec(sn.videoOwnerChannelTitle||sn.channelTitle||'Criador'),channelId:sn.videoOwnerChannelId||sn.channelId||channelId,thumb:(th.high||th.medium||th.default||{}).url||`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,dur:0,views:0,likes:0,published:sn.publishedAt||'',desc:sn.description||'',emb:true};
+  }).filter(Boolean);
+  return dtEnrichVideos(raw);
+}
 function dtDokiReaction(v){
-  const t=((v&&v.title)||'').toLowerCase();
-  const pick=hashH((v&&v.vid)||'doki')%4;
-  if(t.includes('doki')||t.includes('monika')||t.includes('ddlc'))
-    return {who:'Monika 💚',line:'Ei! Olha só você assistindo conteúdo do nosso Clube de Literatura… Eu sabia que você não ia conseguir ficar longe de mim! ✨'};
-  if(t.includes('anime')||t.includes('mangá')||t.includes('manga')||t.includes('natsuki'))
-    return {who:'Natsuki 🎀',line:'Hmph! Mangá e anime SÃO literatura, tá?! Até que você tem bom gosto pra escolher vídeos… baka!'};
-  if(t.includes('game')||t.includes('gameplay')||t.includes('minecraft')||t.includes('valorant')||t.includes('roblox'))
-    return {who:'Sayori ☀️',line:'Ebaaa, hora de gameplay!! Pega um cupcake e aproveita o vídeo, eu fico aqui torcendo junto!'};
-  const pool=[
+  const t=((v&&v.title)||'').toLowerCase(),pick=hashH((v&&v.vid)||'doki')%4;
+  if(t.includes('doki')||t.includes('monika')||t.includes('ddlc'))return {who:'Monika 💚',line:'Ei! Olha só você assistindo conteúdo do nosso Clube de Literatura… Eu sabia que você não ia conseguir ficar longe de mim! ✨'};
+  if(t.includes('anime')||t.includes('mangá')||t.includes('manga')||t.includes('natsuki'))return {who:'Natsuki 🎀',line:'Hmph! Mangá e anime SÃO literatura, tá?! Até que você tem bom gosto pra escolher vídeos… baka!'};
+  if(t.includes('game')||t.includes('gameplay')||t.includes('minecraft')||t.includes('valorant')||t.includes('roblox'))return {who:'Sayori ☀️',line:'Ebaaa, hora de gameplay!! Pega um cupcake e aproveita o vídeo, eu fico aqui torcendo junto!'};
+  return [
     {who:'Natsuki 🎀',line:'Não é como se eu quisesse assistir esse vídeo com você nem nada… mas até que parece legal!'},
     {who:'Sayori ☀️',line:'Esse criador parece super divertido! Se curtir, clica em Inscrever-se pra nunca perder os vídeos novos!'},
     {who:'Yuri 💜',line:'Um vídeo interessante para relaxar com uma xícara de chá quente… pode colocar no Modo Cinema se quiser focar melhor.'},
     {who:'Monika 💚',line:'Adorei sua escolha! Se quiser só escutar o áudio com a tela apagada, toque em "Ouvir no DokiFy" ali em cima.'}
-  ];
-  return pool[pick];
+  ][pick];
 }
 function isDtSub(chId){return !!chId&&dtSubs.some(c=>c.id===chId)}
 function toggleDtSub(chId,chName,avatar){
   if(!chId){toast('Canal indisponível para inscrição.');return}
   const idx=dtSubs.findIndex(c=>c.id===chId);
-  if(idx>=0){
-    dtSubs.splice(idx,1);saveDtSubs();toast(`Inscrição removida de ${chName||'canal'}`);
-  }else{
-    dtSubs.unshift({id:chId,name:chName||'Criador',avatar:avatar||''});saveDtSubs();
-    toast(`Inscrito em ${chName||'canal'} ⭐`);
-    vnSay('Sayori',`Ebaaa! Agora você acompanha ${chName||'esse criador'} direto no DokiTube!`);
-  }
-  if(navState.page==='dt_watch')dtPatchWatchMeta(navState.data);
-  else renderView();
+  if(idx>=0){dtSubs.splice(idx,1);saveDtSubs();toast(`Inscrição removida de ${chName||'canal'}`)}
+  else{dtSubs.unshift({id:chId,name:chName||'Criador',avatar:avatar||''});saveDtSubs();toast(`Inscrito em ${chName||'canal'} ⭐`);vnSay('Sayori',`Ebaaa! Agora você acompanha ${chName||'esse criador'} direto no DokiTube!`)}
+  if(navState.page==='dt_watch')dtPatchWatchMeta(navState.data);else renderView();
 }
 function isDtWl(vid){return dtWatchLater.some(x=>x.vid===vid)}
 function toggleDtWl(v){
@@ -3856,9 +3936,7 @@ function toggleDtWl(v){
   const i=dtWatchLater.findIndex(x=>x.vid===v.vid);
   if(i>=0){dtWatchLater.splice(i,1);toast('Removido de Assistir Depois')}
   else{dtWatchLater.unshift({...v,desc:''});dtWatchLater=dtWatchLater.slice(0,60);toast('Salvo em Assistir Depois 📌')}
-  saveDtWl();
-  if(navState.page==='dt_watch')dtPatchWatchMeta(navState.data);
-  else renderView();
+  saveDtWl();if(navState.page==='dt_watch')dtPatchWatchMeta(navState.data);else renderView();
 }
 function openDtPip(v){
   if(!v||!v.vid)return;
@@ -3868,43 +3946,15 @@ function openDtPip(v){
   const url=`https://www.youtube.com/embed/${encodeURIComponent(v.vid)}?autoplay=1&rel=0&playsinline=1&modestbranding=1${originParam}`;
   $('#dtPipTitle').textContent=v.title||'DokiTube';
   $('#dtPipVid').innerHTML=`<iframe src="${url}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-  $('#dtPip').hidden=false;
-  goTab('tube');
-  toast('Mini-Player ativo 🪟 Continue navegando!');
+  $('#dtPip').hidden=false;goTab('tube');toast('Mini-Player ativo 🪟 Continue navegando!');
 }
-function closeDtPip(){
-  dtState.pipVideo=null;
-  $('#dtPip').hidden=true;
-  $('#dtPipVid').innerHTML='';
-}
+function closeDtPip(){dtState.pipVideo=null;$('#dtPip').hidden=true;$('#dtPipVid').innerHTML=''}
 $('#dtPipClose').onclick=closeDtPip;
 $('#dtPipExpand').onclick=()=>{const v=dtState.pipVideo;closeDtPip();if(v)openDtWatch(v)};
-
-// Fetch creator's uploads via playlistItems (1 unit out of 10,000/day — avoids search.list 100/day cap!).
-async function dtChannelUploads(channelId,max=16){
-  if(!channelId||!channelId.startsWith('UC'))return [];
-  const plId='UU'+channelId.slice(2);
-  const j=await ytApi(`playlistItems?part=snippet,contentDetails&playlistId=${encodeURIComponent(plId)}&maxResults=${max}`);
-  const raw=(j.items||[]).map(x=>{
-    const sn=x.snippet||{};
-    const vid=(sn.resourceId&&sn.resourceId.videoId)||(x.contentDetails&&x.contentDetails.videoId)||'';
-    if(!vid)return null;
-    const th=sn.thumbnails||{};
-    return {
-      vid,title:dec(sn.title||'Vídeo'),channel:dec(sn.videoOwnerChannelTitle||sn.channelTitle||'Criador'),
-      channelId:sn.videoOwnerChannelId||sn.channelId||channelId,
-      thumb:(th.high||th.medium||th.default||{}).url||`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
-      dur:0,views:0,likes:0,published:sn.publishedAt||'',desc:sn.description||'',emb:true
-    };
-  }).filter(Boolean);
-  return dtEnrichVideos(raw);
-}
 function dtStepShort(delta){
   if(!dtState.shorts.length)return;
   dtState.shortIdx=(dtState.shortIdx+delta+dtState.shorts.length)%dtState.shorts.length;
-  renderView();
-  const main=$('#main');if(main)main.scrollTop=0;
-  try{window.focus()}catch(e){}
+  renderView();const main=$('#main');if(main)main.scrollTop=0;try{window.focus()}catch(e){}
 }
 async function dtLoadShorts(topicId='hot',openPage=false,startIdx=0){
   dtState.shortTopic=topicId;
@@ -3912,20 +3962,14 @@ async function dtLoadShorts(topicId='hot',openPage=false,startIdx=0){
   const ck='sh:'+tp.id;
   if(openPage)setNav({tab:'tube',page:'dt_shorts',data:null});
   if(dtMemCache[ck]&&dtMemCache[ck].length){
-    dtState.shorts=dtReg(dtMemCache[ck]);
-    dtState.shortIdx=Math.max(0,Math.min(startIdx,dtState.shorts.length-1));
-    dtState.shortLoading=false;
-    if(navState.page==='dt_shorts'||navState.page==='tube')renderView();
-    return;
+    dtState.shorts=dtReg(dtMemCache[ck]);dtState.shortIdx=Math.max(0,Math.min(startIdx,dtState.shorts.length-1));dtState.shortLoading=false;
+    if(navState.page==='dt_shorts'||navState.page==='tube')renderView();return;
   }
-  dtState.shortLoading=true;
-  if(navState.page==='dt_shorts')renderView();
+  dtState.shortLoading=true;if(navState.page==='dt_shorts')renderView();
   try{
-    // Use videos.list mostPopular (10,000/day quota, zero search.list calls!) and prioritize true short clips (<=90s).
     const fetchPop=async(reg,cat)=>{
       const p=`videos?part=snippet,contentDetails,statistics,status&chart=mostPopular&regionCode=${reg}&maxResults=50${cat?'&videoCategoryId='+cat:''}`;
-      const j=await ytApi(p);
-      return (j.items||[]).map(normDtItem).filter(v=>v&&v.emb!==false&&!v.isLive);
+      const j=await ytApi(p);return (j.items||[]).map(normDtItem).filter(v=>v&&v.emb!==false&&!v.isLive);
     };
     let all=await fetchPop(tp.reg||'BR',tp.cat||'');
     let shorts=all.filter(v=>v.dur>0&&v.dur<=90);
@@ -3935,57 +3979,34 @@ async function dtLoadShorts(topicId='hot',openPage=false,startIdx=0){
       extra.filter(v=>v.dur>0&&v.dur<=90&&!seen.has(v.vid)).forEach(v=>{seen.add(v.vid);shorts.push(v)});
     }
     if(shorts.length<5){
-      // Fallback: shortest popular videos available so DokiShorts is never empty.
       const seen=new Set(shorts.map(x=>x.vid));
       [...all].sort((a,b)=>(a.dur||9999)-(b.dur||9999)).forEach(v=>{if(!seen.has(v.vid)&&shorts.length<15){seen.add(v.vid);shorts.push(v)}});
     }
     shorts.sort((a,b)=>((a.dur||999)<=65?0:1)-((b.dur||999)<=65?0:1));
-    dtMemCache[ck]=dtReg(shorts);dtState.shorts=shorts;
-    dtState.shortIdx=Math.max(0,Math.min(startIdx,Math.max(0,shorts.length-1)));
+    dtMemCache[ck]=dtReg(shorts);dtState.shorts=shorts;dtState.shortIdx=Math.max(0,Math.min(startIdx,Math.max(0,shorts.length-1)));
   }catch(e){toast('Erro ao carregar DokiShorts: '+(e.message||''))}
-  dtState.shortLoading=false;
-  if(navState.page==='dt_shorts'||navState.page==='tube')renderView();
+  dtState.shortLoading=false;if(navState.page==='dt_shorts'||navState.page==='tube')renderView();
 }
 function dtAddToListPrompt(v){
   if(!v||!v.vid)return;
   const existing=dtLists.map((l,i)=>`${i+1}. ${l.name} (${l.videos.length})`).join('\n');
   const ans=prompt((existing?`Suas listas:\n${existing}\n\nDigite o número ou um nome novo:` : 'Digite o nome da nova lista de vídeos:'),'Favoritos DokiTube');
   if(!ans||!ans.trim())return;
-  const t=ans.trim();
-  const num=parseInt(t,10);
-  let target=null;
+  const t=ans.trim(),num=parseInt(t,10);let target=null;
   if(!isNaN(num)&&num>=1&&num<=dtLists.length)target=dtLists[num-1];
-  else{
-    target=dtLists.find(l=>l.name.toLowerCase()===t.toLowerCase());
-    if(!target){target={id:'dl_'+Date.now(),name:t,videos:[]};dtLists.unshift(target)}
-  }
+  else{target=dtLists.find(l=>l.name.toLowerCase()===t.toLowerCase());if(!target){target={id:'dl_'+Date.now(),name:t,videos:[]};dtLists.unshift(target)}}
   if(!target.videos.some(x=>x.vid===v.vid))target.videos.unshift({...v,desc:''});
-  saveDtLists();
-  toast(`Salvo na lista "${target.name}" 📋`);
+  saveDtLists();toast(`Salvo na lista "${target.name}" 📋`);
 }
 function dtVideoCardHTML(v){
   const ini=(v.channel||'D').trim()[0].toUpperCase();
   const meta=[v.views?fmtViews(v.views)+' views':'',fmtAgo(v.published)].filter(Boolean).join(' · ');
   return `<article class="dt-card" data-dt-open="${esc(v.vid)}">
-    <div class="dt-thumb">
-      <img src="${esc(v.thumb)}" alt="" loading="lazy">
-      ${v.isLive?`<span class="dt-live-badge">AO VIVO</span>`:''}
-      ${!v.isLive&&v.dur?`<span class="dt-dur">${fmt(v.dur)}</span>`:''}
-      <div class="dt-playov"><span>${IC.play}</span></div>
-    </div>
-    <div class="dt-card-b">
-      <div class="dt-av" style="${grad(hashH(v.channelId||v.channel))}" data-dt-ch="${esc(v.channelId)}" data-dt-chn="${esc(v.channel)}">${esc(ini)}</div>
-      <div class="dt-meta">
-        <b>${esc(v.title)}</b>
-        <span class="dt-chlink" data-dt-ch="${esc(v.channelId)}" data-dt-chn="${esc(v.channel)}">${esc(v.channel)}</span>
-        ${meta?`<span class="dt-stats">${esc(meta)}</span>`:''}
-      </div>
-    </div>
+    <div class="dt-thumb"><img src="${esc(v.thumb)}" alt="" loading="lazy">${v.isLive?`<span class="dt-live-badge">AO VIVO</span>`:''}${!v.isLive&&v.dur?`<span class="dt-dur">${fmt(v.dur)}</span>`:''}<div class="dt-playov"><span>${IC.play}</span></div></div>
+    <div class="dt-card-b"><div class="dt-av" style="${grad(hashH(v.channelId||v.channel))}" data-dt-ch="${esc(v.channelId)}" data-dt-chn="${esc(v.channel)}">${esc(ini)}</div><div class="dt-meta"><b>${esc(v.title)}</b><span class="dt-chlink" data-dt-ch="${esc(v.channelId)}" data-dt-chn="${esc(v.channel)}">${esc(v.channel)}</span>${meta?`<span class="dt-stats">${esc(meta)}</span>`:''}</div></div>
   </article>`;
 }
-function dtSkelGrid(n=6){
-  return `<div class="dt-grid">${Array.from({length:n},()=>`<div class="dt-card"><div class="skel" style="aspect-ratio:16/9;border-radius:0"></div><div style="padding:12px;display:flex;gap:10px"><div class="skel" style="width:36px;height:36px;border-radius:50%;flex:none"></div><div style="flex:1"><div class="skel" style="height:13px;width:88%;margin-bottom:7px"></div><div class="skel" style="height:11px;width:54%"></div></div></div></div>`).join('')}</div>`;
-}
+function dtSkelGrid(n=6){return `<div class="dt-grid">${Array.from({length:n},()=>`<div class="dt-card"><div class="skel" style="aspect-ratio:16/9;border-radius:0"></div><div style="padding:12px;display:flex;gap:10px"><div class="skel" style="width:36px;height:36px;border-radius:50%;flex:none"></div><div style="flex:1"><div class="skel" style="height:13px;width:88%;margin-bottom:7px"></div><div class="skel" style="height:11px;width:54%"></div></div></div></div>`).join('')}</div>`}
 async function dtLoadCat(catId,force=false){
   if(catId==='shorts'){dtLoadShorts(dtState.shortTopic,true,0);return}
   dtState.cat=catId;dtState.q='';dtState.err='';
@@ -3999,12 +4020,9 @@ async function dtLoadCat(catId,force=false){
     if(!force&&dtMemCache[ck]){dtState.videos=dtReg(dtMemCache[ck]);dtState.loading=false;renderView();return}
     dtState.loading=true;renderView();
     try{
-      const jobs=dtSubs.slice(0,5).map(c=>dtChannelUploads(c.id,6).catch(()=>[]));
-      const res=await Promise.all(jobs);
-      let raw=[];res.forEach(list=>raw.push(...list));
-      raw.sort((a,b)=>new Date(b.published||0)-new Date(a.published||0));
-      const enriched=dtReg(raw.slice(0,24));
-      dtMemCache[ck]=enriched;dtState.videos=enriched;
+      const res=await Promise.all(dtSubs.slice(0,5).map(c=>dtChannelUploads(c.id,6).catch(()=>[])));
+      let raw=[];res.forEach(list=>raw.push(...list));raw.sort((a,b)=>new Date(b.published||0)-new Date(a.published||0));
+      dtMemCache[ck]=dtReg(raw.slice(0,24));dtState.videos=dtMemCache[ck];
     }catch(e){dtState.err=e.message||'Não consegui carregar suas inscrições.'}
     dtState.loading=false;if(navState.page==='tube')renderView();return;
   }
@@ -4014,13 +4032,9 @@ async function dtLoadCat(catId,force=false){
   try{
     let items=[];
     if(cat.mode==='pop'){
-      const p=`videos?part=snippet,contentDetails,statistics,status&chart=mostPopular&regionCode=BR&maxResults=35${cat.cat?'&videoCategoryId='+cat.cat:''}`;
-      const j=await ytApi(p);
+      const j=await ytApi(`videos?part=snippet,contentDetails,statistics,status&chart=mostPopular&regionCode=BR&maxResults=35${cat.cat?'&videoCategoryId='+cat.cat:''}`);
       items=(j.items||[]).map(normDtItem).filter(v=>v&&v.emb!==false);
-      if(catId==='trending'&&!dtState.shorts.length){
-        const sh=items.filter(v=>v.dur>0&&v.dur<=90);
-        if(sh.length){dtState.shorts=dtReg(sh);dtMemCache['sh:hot']=sh}
-      }
+      if(catId==='trending'&&!dtState.shorts.length){const sh=items.filter(v=>v.dur>0&&v.dur<=90);if(sh.length){dtState.shorts=dtReg(sh);dtMemCache['sh:hot']=sh}}
     }else if(cat.mode==='live'){
       const j=await ytApi(`search?part=snippet&type=video&eventType=live&videoEmbeddable=true&regionCode=BR&maxResults=16&q=${encodeURIComponent('ao vivo brasil games musica')}`);
       items=await dtEnrichVideos((j.items||[]).map(x=>{const n=normDtItem(x);if(n)n.isLive=true;return n}).filter(Boolean));
@@ -4030,20 +4044,14 @@ async function dtLoadCat(catId,force=false){
     }
     dtMemCache[ck]=dtReg(items);dtState.videos=items;
   }catch(e){dtState.err=e.message||'Sem conexão ou cota do YouTube esgotada.'}
-  dtState.loading=false;
-  if(navState.page==='tube')renderView();
+  dtState.loading=false;if(navState.page==='tube')renderView();
 }
 async function dtSearch(q){
   q=(q||'').trim();
   const directVid=extractYtId(q);
-  if(directVid){
-    openDtWatch({vid:directVid,title:'Vídeo do YouTube',channel:'YouTube',channelId:'',thumb:`https://i.ytimg.com/vi/${directVid}/hqdefault.jpg`});
-    return;
-  }
-  dtState.q=q;dtState.err='';
-  if(!q){dtLoadCat(dtState.cat);return}
-  const dur=dtState.durFilter||'any',ord=dtState.orderFilter||'relevance';
-  const ck=`q:${q.toLowerCase()}|${dur}|${ord}`;
+  if(directVid){openDtWatch({vid:directVid,title:'Vídeo do YouTube',channel:'YouTube',channelId:'',thumb:`https://i.ytimg.com/vi/${directVid}/hqdefault.jpg`});return}
+  dtState.q=q;dtState.err='';if(!q){dtLoadCat(dtState.cat);return}
+  const dur=dtState.durFilter||'any',ord=dtState.orderFilter||'relevance',ck=`q:${q.toLowerCase()}|${dur}|${ord}`;
   if(dtMemCache[ck]){dtState.videos=dtReg(dtMemCache[ck]);dtState.loading=false;renderView();return}
   dtState.loading=true;renderView();
   try{
@@ -4053,63 +4061,44 @@ async function dtSearch(q){
     const items=dtReg(await dtEnrichVideos((j.items||[]).map(normDtItem).filter(Boolean)));
     dtMemCache[ck]=items;dtState.videos=items;
   }catch(e){dtState.err=e.message||'Erro ao buscar vídeos no YouTube.'}
-  dtState.loading=false;
-  if(navState.page==='tube')renderView();
+  dtState.loading=false;if(navState.page==='tube')renderView();
 }
 async function openDtWatch(v){
   if(!v||!v.vid)return;
   if(playing){stopAudio();playing=false;paintPlayer()}
   if(!$('#dtPip').hidden)closeDtPip();
-  const entry={...v};
-  dtVideoReg.set(entry.vid,entry);
-  dtHistory=[{...entry,desc:''},...dtHistory.filter(x=>x.vid!==entry.vid)].slice(0,40);
-  saveDtHist();
+  const entry={...v};dtVideoReg.set(entry.vid,entry);
+  dtHistory=[{...entry,desc:''},...dtHistory.filter(x=>x.vid!==entry.vid)].slice(0,40);saveDtHist();
   dtState.descOpen=false;
   const watchData={video:entry,channelInfo:null,comments:null,related:null,loadingMeta:true};
   setNav({tab:'tube',page:'dt_watch',data:watchData});
   try{if(typeof addXp==='function'){addXp(10,'sayori')}}catch(e){}
   try{
-    const jobs=[
+    const [vd,cm]=await Promise.all([
       ytApi(`videos?part=snippet,contentDetails,statistics,status&id=${encodeURIComponent(entry.vid)}`).catch(()=>null),
       ytApi(`commentThreads?part=snippet&order=relevance&maxResults=10&videoId=${encodeURIComponent(entry.vid)}`).catch(()=>null)
-    ];
-    const [vd,cm]=await Promise.all(jobs);
+    ]);
     if(navState.page!=='dt_watch'||navState.data!==watchData)return;
     if(vd&&vd.items&&vd.items[0]){
       const full=normDtItem(vd.items[0]);
-      if(full){
-        watchData.video={...watchData.video,...full};
-        dtVideoReg.set(full.vid,watchData.video);
-        const hi=dtHistory.find(x=>x.vid===full.vid);
-        if(hi){hi.title=full.title;hi.channel=full.channel;hi.channelId=full.channelId;hi.dur=full.dur;hi.views=full.views;saveDtHist()}
-      }
+      if(full){watchData.video={...watchData.video,...full};dtVideoReg.set(full.vid,watchData.video);const hi=dtHistory.find(x=>x.vid===full.vid);if(hi){hi.title=full.title;hi.channel=full.channel;hi.channelId=full.channelId;hi.dur=full.dur;hi.views=full.views;saveDtHist()}}
     }
-    watchData.comments=(cm&&cm.items||[]).map(x=>{
-      const sn=x.snippet&&x.snippet.topLevelComment&&x.snippet.topLevelComment.snippet;
-      return sn?{who:sn.authorDisplayName||'Usuário',avatar:sn.authorProfileImageUrl||'',text:sn.textOriginal||sn.textDisplay||'',likes:+sn.likeCount||0,at:sn.publishedAt||''}:null;
-    }).filter(Boolean);
+    watchData.comments=(cm&&cm.items||[]).map(x=>{const sn=x.snippet&&x.snippet.topLevelComment&&x.snippet.topLevelComment.snippet;return sn?{who:sn.authorDisplayName||'Usuário',avatar:sn.authorProfileImageUrl||'',text:sn.textOriginal||sn.textDisplay||'',likes:+sn.likeCount||0,at:sn.publishedAt||''}:null}).filter(Boolean);
     const chId=watchData.video.channelId;
-    const relJobs=[];
-    if(chId)relJobs.push(ytApi(`channels?part=snippet,statistics&id=${encodeURIComponent(chId)}`).catch(()=>null));
-    else relJobs.push(Promise.resolve(null));
-    relJobs.push(chId?dtChannelUploads(chId,10).catch(()=>[]):Promise.resolve([]));
-    const [chRes,relList]=await Promise.all(relJobs);
+    const [chRes,relList]=await Promise.all([
+      chId?ytApi(`channels?part=snippet,statistics&id=${encodeURIComponent(chId)}`).catch(()=>null):Promise.resolve(null),
+      chId?dtChannelUploads(chId,10).catch(()=>[]):Promise.resolve([])
+    ]);
     if(navState.page!=='dt_watch'||navState.data!==watchData)return;
     if(chRes&&chRes.items&&chRes.items[0]){
       const ci=chRes.items[0];
-      watchData.channelInfo={
-        id:ci.id,name:dec(ci.snippet&&ci.snippet.title||watchData.video.channel),
-        avatar:(ci.snippet&&ci.snippet.thumbnails&&(ci.snippet.thumbnails.default||ci.snippet.thumbnails.medium)||{}).url||'',
-        subs:+(ci.statistics&&ci.statistics.subscriberCount||0),
-        videos:+(ci.statistics&&ci.statistics.videoCount||0)
-      };
+      watchData.channelInfo={id:ci.id,name:dec(ci.snippet&&ci.snippet.title||watchData.video.channel),avatar:(ci.snippet&&ci.snippet.thumbnails&&(ci.snippet.thumbnails.default||ci.snippet.thumbnails.medium)||{}).url||'',subs:+(ci.statistics&&ci.statistics.subscriberCount||0),videos:+(ci.statistics&&ci.statistics.videoCount||0)};
     }
     let relRaw=(relList||[]).filter(x=>x&&x.vid!==watchData.video.vid);
     if(!relRaw.length)relRaw=(dtState.videos||[]).filter(x=>x&&x.vid!==watchData.video.vid);
     watchData.related=dtReg(relRaw.slice(0,8));
   }catch(e){}
-  watchData.loadingMeta=false;
-  if(navState.page==='dt_watch'&&navState.data===watchData)dtPatchWatchMeta(watchData);
+  watchData.loadingMeta=false;if(navState.page==='dt_watch'&&navState.data===watchData)dtPatchWatchMeta(watchData);
 }
 async function openDtChannel(channelId,channelName){
   if(!channelId){toast('Canal não identificado neste vídeo.');return}
@@ -4118,252 +4107,95 @@ async function openDtChannel(channelId,channelName){
   const ck='ch:'+channelId;
   if(dtMemCache[ck]){Object.assign(chData,dtMemCache[ck],{loading:false});renderView();return}
   try{
-    const [ci,vs]=await Promise.all([
-      ytApi(`channels?part=snippet,statistics&id=${encodeURIComponent(channelId)}`).catch(()=>null),
-      dtChannelUploads(channelId,18)
-    ]);
+    const [ci,vs]=await Promise.all([ytApi(`channels?part=snippet,statistics&id=${encodeURIComponent(channelId)}`).catch(()=>null),dtChannelUploads(channelId,18)]);
     if(ci&&ci.items&&ci.items[0]){
-      const x=ci.items[0];
-      chData.name=dec(x.snippet&&x.snippet.title||chData.name);
-      chData.desc=x.snippet&&x.snippet.description||'';
+      const x=ci.items[0];chData.name=dec(x.snippet&&x.snippet.title||chData.name);chData.desc=x.snippet&&x.snippet.description||'';
       chData.avatar=(x.snippet&&x.snippet.thumbnails&&(x.snippet.thumbnails.medium||x.snippet.thumbnails.default)||{}).url||'';
-      chData.subs=+(x.statistics&&x.statistics.subscriberCount||0);
-      chData.vcount=+(x.statistics&&x.statistics.videoCount||0);
-      const s=dtSubs.find(z=>z.id===channelId);
-      if(s&&chData.avatar){s.avatar=chData.avatar;s.name=chData.name;saveDtSubs()}
+      chData.subs=+(x.statistics&&x.statistics.subscriberCount||0);chData.vcount=+(x.statistics&&x.statistics.videoCount||0);
+      const s=dtSubs.find(z=>z.id===channelId);if(s&&chData.avatar){s.avatar=chData.avatar;s.name=chData.name;saveDtSubs()}
     }
     chData.videos=dtReg(vs||[]);
     dtMemCache[ck]={name:chData.name,avatar:chData.avatar,desc:chData.desc,subs:chData.subs,vcount:chData.vcount,videos:chData.videos};
   }catch(e){chData.err=e.message||'Não consegui carregar os vídeos deste canal.'}
-  chData.loading=false;
-  if(navState.page==='dt_channel'&&navState.data===chData)renderView();
+  chData.loading=false;if(navState.page==='dt_channel'&&navState.data===chData)renderView();
 }
-function dtThemeBarHTML(){
-  return `<div class="dt-tbar">${DT_THEMES.map(t=>`<button class="dt-tchip${dtTheme===t.id?' on':''}" data-dt-theme="${t.id}"><i style="background:${t.dot}"></i>${t.label}</button>`).join('')}</div>`;
-}
+function dtThemeBarHTML(){return `<div class="dt-tbar">${DT_THEMES.map(t=>`<button class="dt-tchip${dtTheme===t.id?' on':''}" data-dt-theme="${t.id}"><i style="background:${t.dot}"></i>${t.label}</button>`).join('')}</div>`}
 function renderDokiTube(v){
-  if(!dtState.videos.length&&!dtState.loading&&!dtState.err&&!dtState.q&&dtState.cat==='trending'){
-    dtLoadCat('trending');return;
-  }
+  if(!dtState.videos.length&&!dtState.loading&&!dtState.err&&!dtState.q&&dtState.cat==='trending'){dtLoadCat('trending');return}
   const subStrip=dtSubs.length&&dtState.cat==='subs'?`<div class="dt-substrip">${dtSubs.map(c=>`<div class="dt-subpill" data-dt-ch="${esc(c.id)}" data-dt-chn="${esc(c.name)}"><div class="dt-av" style="${grad(hashH(c.id))}">${c.avatar?`<img src="${esc(c.avatar)}" alt="">`:esc((c.name||'C')[0].toUpperCase())}</div><span>${esc(c.name)}</span></div>`).join('')}</div>`:'';
-  const shortsShelf=!dtState.q&&dtState.cat==='trending'&&dtState.shorts.length?`
-    <div class="sec-head" style="margin-top:16px"><h2>⚡ DokiShorts</h2><button id="dtOpenShortsAll">Abrir feed vertical →</button></div>
-    <div class="dt-sh-shelf">${dtState.shorts.slice(0,10).map((s,i)=>`<div class="dt-sh-card" data-dt-shidx="${i}">
-      <div class="dt-sh-th"><img src="${esc(s.thumb)}" alt="" loading="lazy"><span class="dt-sh-tag">⚡ SHORT</span></div>
-      <div class="dt-sh-card-b"><b>${esc(s.title)}</b><small>${esc(s.channel)}</small></div>
-    </div>`).join('')}</div>`:'';
-  const listsView=dtState.cat==='lists'&&!dtState.q?`
-    <div class="sec-head"><h2>📋 Suas Listas de Vídeos (${dtLists.length})</h2><button id="dtNewListBtn">+ Nova lista</button></div>
-    ${dtLists.length?`<div style="display:flex;flex-direction:column;gap:14px">${dtLists.map(l=>`<div class="dt-list-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <b>📋 ${esc(l.name)} <small style="color:var(--muted)">(${l.videos.length} vídeo(s))</small></b>
-        <button class="btn-ghost btn-danger" style="padding:5px 10px;font-size:11px" data-dt-dellist="${esc(l.id)}">Apagar</button>
-      </div>
-      ${l.videos.length?`<div class="dt-grid" style="margin-top:4px">${l.videos.map(dtVideoCardHTML).join('')}</div>`:'<small style="color:var(--muted)">Lista vazia — abra um vídeo e clique em "📋 Lista" para salvar aqui.</small>'}
-    </div>`).join('')}</div>`
-    :`<div class="empty"><b>Nenhuma lista criada</b><span>Crie listas como "Favoritos", "Pra ver comendo" ou "Tutoriais" e salve vídeos nelas!</span><button class="btn-play" id="dtNewListBtn2">+ Criar primeira lista</button></div>`}`:'';
-  const emptyMsg=dtState.cat==='subs'?'Você ainda não se inscreveu em nenhum canal. Abra qualquer vídeo e clique em "Inscrever-se ⭐"!'
-    :dtState.cat==='wl'?'Nenhum vídeo em Assistir Depois ainda.'
-    :dtState.cat==='hist'?'Seu histórico do DokiTube está vazio.'
-    :'Nenhum vídeo encontrado para essa busca.';
+  const shortsShelf=!dtState.q&&dtState.cat==='trending'&&dtState.shorts.length?`<div class="sec-head" style="margin-top:16px"><h2>⚡ DokiShorts</h2><button id="dtOpenShortsAll">Abrir feed vertical →</button></div><div class="dt-sh-shelf">${dtState.shorts.slice(0,10).map((s,i)=>`<div class="dt-sh-card" data-dt-shidx="${i}"><div class="dt-sh-th"><img src="${esc(s.thumb)}" alt="" loading="lazy"><span class="dt-sh-tag">⚡ SHORT</span></div><div class="dt-sh-card-b"><b>${esc(s.title)}</b><small>${esc(s.channel)}</small></div></div>`).join('')}</div>`:'';
+  const listsView=dtState.cat==='lists'&&!dtState.q?`<div class="sec-head"><h2>📋 Suas Listas de Vídeos (${dtLists.length})</h2><button id="dtNewListBtn">+ Nova lista</button></div>${dtLists.length?`<div style="display:flex;flex-direction:column;gap:14px">${dtLists.map(l=>`<div class="dt-list-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>📋 ${esc(l.name)} <small style="color:var(--muted)">(${l.videos.length} vídeo(s))</small></b><button class="btn-ghost btn-danger" style="padding:5px 10px;font-size:11px" data-dt-dellist="${esc(l.id)}">Apagar</button></div>${l.videos.length?`<div class="dt-grid" style="margin-top:4px">${l.videos.map(dtVideoCardHTML).join('')}</div>`:'<small style="color:var(--muted)">Lista vazia — abra um vídeo e clique em "📋 Lista".</small>'}</div>`).join('')}</div>`:`<div class="empty"><b>Nenhuma lista criada</b><span>Crie listas e salve vídeos nelas!</span><button class="btn-play" id="dtNewListBtn2">+ Criar primeira lista</button></div>`}`:'';
+  const emptyMsg=dtState.cat==='subs'?'Você ainda não se inscreveu em nenhum canal.':dtState.cat==='wl'?'Nenhum vídeo em Assistir Depois ainda.':dtState.cat==='hist'?'Seu histórico do DokiTube está vazio.':'Nenhum vídeo encontrado.';
   v.innerHTML=`<div class="page">
     <div class="dt-head">
-      <div class="dt-brand">
-        <div class="dt-logo">${IC.play}</div>
-        <div><h1>DokiTube <span style="color:var(--accent);font-size:13px;font-weight:800">🎀 Clube</span></h1><small>${dtHistory.length} assistidos · ${dtSubs.length} inscrições · Shorts, Lives e 9 temas</small></div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn-play" id="dtGoShortsBtn" style="padding:7px 14px;font-size:12px">⚡ Shorts</button>
-        <button class="btn-ghost" id="dtRandBtn" style="padding:7px 12px;font-size:12px">🎲 Aleatório</button>
-        <button class="btn-ghost" id="dtThemeToggle" style="padding:7px 12px;font-size:12px">🎨 Temas</button>
-      </div>
+      <div class="dt-brand"><div class="dt-logo">${IC.play}</div><div><h1>DokiTube <span style="color:var(--accent);font-size:13px;font-weight:800">🎀 Clube</span></h1><small>${dtHistory.length} assistidos · ${dtSubs.length} inscrições · Shorts, Lives e 9 temas</small></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-play" id="dtGoShortsBtn" style="padding:7px 14px;font-size:12px">⚡ Shorts</button><button class="btn-ghost" id="dtRandBtn" style="padding:7px 12px;font-size:12px">🎲 Aleatório</button><button class="btn-ghost" id="dtThemeToggle" style="padding:7px 12px;font-size:12px">🎨 Temas</button></div>
     </div>
     ${dtState.showThemes?dtThemeBarHTML():''}
-    <form class="dt-sbar" id="dtSearchForm">
-      <input id="dtSearchIn" type="search" value="${esc(dtState.q)}" placeholder="Buscar vídeos, criadores, lives ou colar link do YouTube..." autocomplete="off">
-      ${dtState.q?`<button type="button" class="dt-clr" id="dtSearchClr" aria-label="Limpar">✕</button>`:''}
-      <button type="button" class="dt-clr" id="dtFilterToggle" title="Filtros">🎛</button>
-      <button type="submit">Buscar</button>
-    </form>
-    ${dtState.showFilters||dtState.q?`<div class="dt-filters">
-      <span style="color:var(--muted);font-weight:700">Filtros:</span>
-      <select id="dtDurSel" aria-label="Duração">
-        <option value="any"${dtState.durFilter==='any'?' selected':''}>⏱ Qualquer duração</option>
-        <option value="short"${dtState.durFilter==='short'?' selected':''}>⚡ Curtos (&lt; 4 min)</option>
-        <option value="medium"${dtState.durFilter==='medium'?' selected':''}>🎬 Médios (4–20 min)</option>
-        <option value="long"${dtState.durFilter==='long'?' selected':''}>🍿 Longos (&gt; 20 min)</option>
-      </select>
-      <select id="dtOrdSel" aria-label="Ordenar por">
-        <option value="relevance"${dtState.orderFilter==='relevance'?' selected':''}>✨ Mais relevantes</option>
-        <option value="date"${dtState.orderFilter==='date'?' selected':''}>🆕 Mais recentes</option>
-        <option value="viewCount"${dtState.orderFilter==='viewCount'?' selected':''}>🔥 Mais vistos</option>
-      </select>
-    </div>`:''}
+    <form class="dt-sbar" id="dtSearchForm"><input id="dtSearchIn" type="search" value="${esc(dtState.q)}" placeholder="Buscar vídeos, criadores, lives ou colar link do YouTube..." autocomplete="off">${dtState.q?`<button type="button" class="dt-clr" id="dtSearchClr" aria-label="Limpar">✕</button>`:''}<button type="button" class="dt-clr" id="dtFilterToggle" title="Filtros">🎛</button><button type="submit">Buscar</button></form>
+    ${dtState.showFilters||dtState.q?`<div class="dt-filters"><span style="color:var(--muted);font-weight:700">Filtros:</span><select id="dtDurSel"><option value="any"${dtState.durFilter==='any'?' selected':''}>⏱ Qualquer duração</option><option value="short"${dtState.durFilter==='short'?' selected':''}>⚡ Curtos (&lt; 4 min)</option><option value="medium"${dtState.durFilter==='medium'?' selected':''}>🎬 Médios (4–20 min)</option><option value="long"${dtState.durFilter==='long'?' selected':''}>🍿 Longos (&gt; 20 min)</option></select><select id="dtOrdSel"><option value="relevance"${dtState.orderFilter==='relevance'?' selected':''}>✨ Mais relevantes</option><option value="date"${dtState.orderFilter==='date'?' selected':''}>🆕 Mais recentes</option><option value="viewCount"${dtState.orderFilter==='viewCount'?' selected':''}>🔥 Mais vistos</option></select></div>`:''}
     <div class="gchips">${DT_CATS.map(c=>`<button class="gchip${!dtState.q&&dtState.cat===c.id?' on':''}" data-dt-cat="${c.id}">${c.label}</button>`).join('')}</div>
     ${dtState.q?`<div class="sec-head"><h2>Resultados para "${esc(dtState.q)}"</h2><button id="dtBackFeed">Voltar ao feed</button></div>`:''}
-    ${subStrip}
-    ${shortsShelf}
-    ${listsView||(dtState.loading?dtSkelGrid(6)
-      :dtState.err?`<div class="empty"><b>${esc(dtState.err)}</b><span>Verifique sua conexão ou tente outra categoria.</span><button class="btn-ghost" id="dtRetry">Tentar novamente</button></div>`
-      :dtState.videos.length?`<div class="dt-grid">${dtState.videos.map(dtVideoCardHTML).join('')}</div>`
-      :`<div class="empty"><b>Nada por aqui ainda</b><span>${esc(emptyMsg)}</span></div>`)}
+    ${subStrip}${shortsShelf}
+    ${listsView||(dtState.loading?dtSkelGrid(6):dtState.err?`<div class="empty"><b>${esc(dtState.err)}</b><button class="btn-ghost" id="dtRetry">Tentar novamente</button></div>`:dtState.videos.length?`<div class="dt-grid">${dtState.videos.map(dtVideoCardHTML).join('')}</div>`:`<div class="empty"><b>Nada por aqui ainda</b><span>${esc(emptyMsg)}</span></div>`)}
   </div>`;
 }
 function renderDtShorts(v){
   if(playing){stopAudio();playing=false;paintPlayer()}
-  const list=dtState.shorts||[];
-  const curS=list[dtState.shortIdx]||null;
+  const list=dtState.shorts||[],curS=list[dtState.shortIdx]||null;
   const originParam=location.protocol.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'';
-  const lkOn=curS&&!!dtLikes[curS.vid];
-  const wlOn=curS&&isDtWl(curS.vid);
-  const subOn=curS&&isDtSub(curS.channelId);
+  const lkOn=curS&&!!dtLikes[curS.vid],wlOn=curS&&isDtWl(curS.vid),subOn=curS&&isDtSub(curS.channelId);
   v.innerHTML=`<div class="page" id="dtShortsWrap">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       <div style="display:flex;align-items:center;gap:8px"><span class="dt-sh-tag" style="position:static;font-size:12px;padding:4px 10px">⚡ DokiShorts</span><small style="color:var(--muted)">Arraste ↑/↓, role o mouse ou clique abaixo</small></div>
-      <div style="display:flex;gap:6px">
-        <button class="btn-ghost" id="dtThemeToggle" style="padding:6px 11px;font-size:12px">🎨 Temas</button>
-        <button class="btn-ghost" id="dtShBackTube" style="padding:6px 11px;font-size:12px">← DokiTube</button>
-      </div>
+      <div style="display:flex;gap:6px"><button class="btn-ghost" id="dtThemeToggle" style="padding:6px 11px;font-size:12px">🎨 Temas</button><button class="btn-ghost" id="dtShBackTube" style="padding:6px 11px;font-size:12px">← DokiTube</button></div>
     </div>
     ${dtState.showThemes?dtThemeBarHTML():''}
     <div class="gchips">${DT_SHORT_TOPICS.map(t=>`<button class="gchip${dtState.shortTopic===t.id?' on':''}" data-dt-shtopic="${t.id}">${t.label}</button>`).join('')}</div>
-    ${dtState.shortLoading?`<div class="empty" style="padding:60px 20px"><b>Carregando DokiShorts ⚡…</b></div>`
-      :!curS?`<div class="empty"><b>Nenhum Short disponível agora</b><button class="btn-ghost" data-dt-shtopic="${esc(dtState.shortTopic)}">Recarregar</button></div>`
-      :`<div class="dt-shorts-stage">
-        <div class="dt-short-frame">
-          <iframe id="dtFrame" src="https://www.youtube.com/embed/${encodeURIComponent(curS.vid)}?autoplay=1&loop=1&playlist=${encodeURIComponent(curS.vid)}&rel=0&playsinline=1&modestbranding=1&enablejsapi=1${originParam}" title="${esc(curS.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div class="dt-short-rail">
-          <button class="dt-srail-btn" id="dtShPrev" title="Short anterior (↑)">⬆️</button>
-          <button class="dt-srail-btn${lkOn?' on':''}" id="dtShLike" title="Curtir">${lkOn?'💖':'🤍'}</button>
-          <button class="dt-srail-btn" id="dtShOpenFull" title="Comentários e vídeo completo">💬</button>
-          <button class="dt-srail-btn${wlOn?' on':''}" id="dtShWl" title="Salvar">📌</button>
-          <button class="dt-srail-btn" id="dtShAudio" title="Ouvir no DokiFy">🎵</button>
-          <button class="dt-srail-btn" id="dtShNext" title="Próximo Short (↓)">⬇️</button>
-        </div>
+    ${dtState.shortLoading?`<div class="empty" style="padding:60px 20px"><b>Carregando DokiShorts ⚡…</b></div>`:!curS?`<div class="empty"><b>Nenhum Short disponível agora</b><button class="btn-ghost" data-dt-shtopic="${esc(dtState.shortTopic)}">Recarregar</button></div>`:`<div class="dt-shorts-stage">
+      <div class="dt-short-frame"><iframe id="dtFrame" src="https://www.youtube.com/embed/${encodeURIComponent(curS.vid)}?autoplay=1&loop=1&playlist=${encodeURIComponent(curS.vid)}&rel=0&playsinline=1&modestbranding=1&enablejsapi=1${originParam}" title="${esc(curS.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="dt-short-rail">
+        <button class="dt-srail-btn" id="dtShPrev" title="Short anterior (↑)">⬆️</button>
+        <button class="dt-srail-btn${lkOn?' on':''}" id="dtShLike" title="Curtir">${lkOn?'💖':'🤍'}</button>
+        <button class="dt-srail-btn" id="dtShOpenFull" title="Comentários e vídeo completo">💬</button>
+        <button class="dt-srail-btn${wlOn?' on':''}" id="dtShWl" title="Salvar">📌</button>
+        <button class="dt-srail-btn" id="dtShAudio" title="Ouvir no DokiFy">🎵</button>
+        <button class="dt-srail-btn" id="dtShNext" title="Próximo Short (↓)">⬇️</button>
       </div>
-      <div class="dt-sh-nav">
-        <button class="dt-sh-prev-big" id="dtShPrev2">⬆️ Anterior</button>
-        <button class="dt-sh-next-big" id="dtShNext2">⬇️ Próximo Short</button>
-      </div>
-      <div class="dt-short-info">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <div class="dt-chbar-l" data-dt-ch="${esc(curS.channelId)}" data-dt-chn="${esc(curS.channel)}">
-            <div class="dt-av" style="${grad(hashH(curS.channelId||curS.channel))}">${esc((curS.channel||'D')[0].toUpperCase())}</div>
-            <div><b>${esc(curS.channel)}</b><small>Short ${dtState.shortIdx+1} de ${list.length}${curS.views?' · '+fmtViews(curS.views)+' views':''}${curS.dur?' · '+fmt(curS.dur):''}</small></div>
-          </div>
-          <button class="dt-subbtn${subOn?' on':''}" id="dtShSub">${subOn?'✓ Inscrito':'⭐ Inscrever'}</button>
-        </div>
-        <p style="font-size:13px;font-weight:700;margin-top:8px;line-height:1.35">${esc(curS.title)}</p>
-      </div>
-      <div class="sec-head" style="max-width:520px;margin:16px auto 8px"><h2>Próximos Shorts ⚡</h2></div>
-      <div class="dt-sh-shelf" style="max-width:520px;margin:0 auto">${list.map((s,i)=>`<div class="dt-sh-card" data-dt-shidx="${i}" style="${i===dtState.shortIdx?'border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)':''}">
-        <div class="dt-sh-th"><img src="${esc(s.thumb)}" alt="" loading="lazy"><span class="dt-sh-tag">${i===dtState.shortIdx?'▶ AGORA':'#'+(i+1)}</span></div>
-        <div class="dt-sh-card-b"><b>${esc(s.title)}</b><small>${esc(s.channel)}</small></div>
-      </div>`).join('')}</div>`}
+    </div>
+    <div class="dt-sh-nav"><button class="dt-sh-prev-big" id="dtShPrev2">⬆️ Anterior</button><button class="dt-sh-next-big" id="dtShNext2">⬇️ Próximo Short</button></div>
+    <div class="dt-short-info"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="dt-chbar-l" data-dt-ch="${esc(curS.channelId)}" data-dt-chn="${esc(curS.channel)}"><div class="dt-av" style="${grad(hashH(curS.channelId||curS.channel))}">${esc((curS.channel||'D')[0].toUpperCase())}</div><div><b>${esc(curS.channel)}</b><small>Short ${dtState.shortIdx+1} de ${list.length}${curS.views?' · '+fmtViews(curS.views)+' views':''}${curS.dur?' · '+fmt(curS.dur):''}</small></div></div><button class="dt-subbtn${subOn?' on':''}" id="dtShSub">${subOn?'✓ Inscrito':'⭐ Inscrever'}</button></div><p style="font-size:13px;font-weight:700;margin-top:8px;line-height:1.35">${esc(curS.title)}</p></div>
+    <div class="sec-head" style="max-width:520px;margin:16px auto 8px"><h2>Próximos Shorts ⚡</h2></div>
+    <div class="dt-sh-shelf" style="max-width:520px;margin:0 auto">${list.map((s,i)=>`<div class="dt-sh-card" data-dt-shidx="${i}" style="${i===dtState.shortIdx?'border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)':''}"><div class="dt-sh-th"><img src="${esc(s.thumb)}" alt="" loading="lazy"><span class="dt-sh-tag">${i===dtState.shortIdx?'▶ AGORA':'#'+(i+1)}</span></div><div class="dt-sh-card-b"><b>${esc(s.title)}</b><small>${esc(s.channel)}</small></div></div>`).join('')}</div>`}
   </div>`;
 }
 function dtWatchMetaHTML(wd){
-  const v=wd.video,ci=wd.channelInfo;
-  const subOn=isDtSub(v.channelId),wlOn=isDtWl(v.vid),lkOn=!!dtLikes[v.vid];
-  const doki=dtDokiReaction(v);
-  const myCmts=dtLocalCmts[v.vid]||[];
-  const ytCmts=wd.comments||[];
+  const v=wd.video,ci=wd.channelInfo,subOn=isDtSub(v.channelId),wlOn=isDtWl(v.vid),lkOn=!!dtLikes[v.vid],doki=dtDokiReaction(v),myCmts=dtLocalCmts[v.vid]||[],ytCmts=wd.comments||[];
   const chAv=ci&&ci.avatar?`<img src="${esc(ci.avatar)}" alt="">`:esc((v.channel||'D')[0].toUpperCase());
-  const subTxt=ci&&ci.subs?fmtViews(ci.subs)+' inscritos':'Ver canal do criador';
-  const lkNum=v.likes?(v.likes+(lkOn?1:0)):(lkOn?1:0);
+  const subTxt=ci&&ci.subs?fmtViews(ci.subs)+' inscritos':'Ver canal do criador',lkNum=v.likes?(v.likes+(lkOn?1:0)):(lkOn?1:0);
   return `<h1 class="dt-wtitle">${esc(v.title)}</h1>
-    <div class="dt-chbar">
-      <div class="dt-chbar-l" data-dt-ch="${esc(v.channelId)}" data-dt-chn="${esc(v.channel)}">
-        <div class="dt-av" style="${grad(hashH(v.channelId||v.channel))}">${chAv}</div>
-        <div><b>${esc(v.channel)}</b><small>${esc(subTxt)}</small></div>
-      </div>
-      <button class="dt-subbtn${subOn?' on':''}" id="dtSubToggle">${subOn?'✓ Inscrito':'⭐ Inscrever-se'}</button>
-    </div>
-    <div class="dt-acts">
-      <button class="dt-act${lkOn?' on':''}" id="dtLikeBtn">${lkOn?'💖':'🤍'} ${lkNum?fmtViews(lkNum):'Curtir'}</button>
-      <button class="dt-act${wlOn?' on':''}" id="dtWlBtn">📌 ${wlOn?'Salvo':'Assistir depois'}</button>
-      <button class="dt-act" id="dtSaveListBtn">📋 Lista</button>
-      <button class="dt-act" id="dtPipBtn">🪟 Mini-Player</button>
-      <button class="dt-act" id="dtToMusicBtn">🎵 Ouvir no DokiFy</button>
-      <button class="dt-act${dtState.theater?' on':''}" id="dtTheaterBtn">🖥️ Cinema</button>
-      <button class="dt-act" id="dtCopyBtn">🔗 Link</button>
-      <a class="dt-act" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.vid)}" target="_blank" rel="noopener">↗ YouTube</a>
-    </div>
-    <div class="dt-desc${dtState.descOpen?'':' clamp'}" id="dtDescBox">
-      <b>${[v.views?fmtViews(v.views)+' visualizações':'',fmtAgo(v.published)].filter(Boolean).join(' · ')||'Sobre este vídeo'}</b>
-      <div class="dt-desc-txt">${esc(v.desc||'Toque para ver detalhes ou clique no nome do criador para explorar mais vídeos do canal.')}</div>
-    </div>
-    <div class="dt-doki-cmt">
-      <div class="dt-av" style="${grad(hashH(doki.who))}">🎀</div>
-      <div><b>${esc(doki.who)} · Clube DokiTube</b><p>${esc(doki.line)}</p></div>
-    </div>
-    <div class="dt-cmts">
-      <div class="sec-head" style="margin-top:14px"><h2>Comentários (${myCmts.length+ytCmts.length})</h2></div>
-      <form class="in-row" id="dtCmtForm" style="margin-bottom:10px">
-        <input id="dtCmtIn" placeholder="Deixe um comentário no Clube sobre este vídeo..." autocomplete="off">
-        <button type="submit">Enviar</button>
-      </form>
-      ${myCmts.map(c=>`<div class="dt-cmt-item"><div class="dt-av" style="${grad(330)}">★</div><div class="dt-cmt-b"><b>${esc(c.who)}</b><small>${esc(fmtAgo(c.at))} · Clube</small><p>${esc(c.text)}</p></div></div>`).join('')}
-      ${wd.loadingMeta?'<p style="color:var(--muted);font-size:12px;padding:8px 0">Carregando comentários do YouTube…</p>'
-        :ytCmts.length?ytCmts.map(c=>`<div class="dt-cmt-item"><div class="dt-av" style="${grad(hashH(c.who))}">${c.avatar?`<img src="${esc(c.avatar)}" alt="" loading="lazy">`:esc((c.who||'U')[0].toUpperCase())}</div><div class="dt-cmt-b"><b>${esc(c.who)}</b><small>${esc(fmtAgo(c.at))}${c.likes?' · 👍 '+fmtViews(c.likes):''}</small><p>${esc(c.text)}</p></div></div>`).join('')
-        :'<p style="color:var(--muted);font-size:12px;padding:6px 0">Sem comentários públicos carregados para este vídeo.</p>'}
-    </div>`;
+    <div class="dt-chbar"><div class="dt-chbar-l" data-dt-ch="${esc(v.channelId)}" data-dt-chn="${esc(v.channel)}"><div class="dt-av" style="${grad(hashH(v.channelId||v.channel))}">${chAv}</div><div><b>${esc(v.channel)}</b><small>${esc(subTxt)}</small></div></div><button class="dt-subbtn${subOn?' on':''}" id="dtSubToggle">${subOn?'✓ Inscrito':'⭐ Inscrever-se'}</button></div>
+    <div class="dt-acts"><button class="dt-act${lkOn?' on':''}" id="dtLikeBtn">${lkOn?'💖':'🤍'} ${lkNum?fmtViews(lkNum):'Curtir'}</button><button class="dt-act${wlOn?' on':''}" id="dtWlBtn">📌 ${wlOn?'Salvo':'Assistir depois'}</button><button class="dt-act" id="dtSaveListBtn">📋 Lista</button><button class="dt-act" id="dtPipBtn">🪟 Mini-Player</button><button class="dt-act" id="dtToMusicBtn">🎵 Ouvir no DokiFy</button><button class="dt-act${dtState.theater?' on':''}" id="dtTheaterBtn">🖥️ Cinema</button><button class="dt-act" id="dtCopyBtn">🔗 Link</button><a class="dt-act" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.vid)}" target="_blank" rel="noopener">↗ YouTube</a></div>
+    <div class="dt-desc${dtState.descOpen?'':' clamp'}" id="dtDescBox"><b>${[v.views?fmtViews(v.views)+' visualizações':'',fmtAgo(v.published)].filter(Boolean).join(' · ')||'Sobre este vídeo'}</b><div class="dt-desc-txt">${esc(v.desc||'Toque para ver detalhes ou clique no nome do criador.')}</div></div>
+    <div class="dt-doki-cmt"><div class="dt-av" style="${grad(hashH(doki.who))}">🎀</div><div><b>${esc(doki.who)} · Clube DokiTube</b><p>${esc(doki.line)}</p></div></div>
+    <div class="dt-cmts"><div class="sec-head" style="margin-top:14px"><h2>Comentários (${myCmts.length+ytCmts.length})</h2></div><form class="in-row" id="dtCmtForm" style="margin-bottom:10px"><input id="dtCmtIn" placeholder="Deixe um comentário no Clube sobre este vídeo..." autocomplete="off"><button type="submit">Enviar</button></form>${myCmts.map(c=>`<div class="dt-cmt-item"><div class="dt-av" style="${grad(330)}">★</div><div class="dt-cmt-b"><b>${esc(c.who)}</b><small>${esc(fmtAgo(c.at))} · Clube</small><p>${esc(c.text)}</p></div></div>`).join('')}${wd.loadingMeta?'<p style="color:var(--muted);font-size:12px;padding:8px 0">Carregando comentários do YouTube…</p>':ytCmts.length?ytCmts.map(c=>`<div class="dt-cmt-item"><div class="dt-av" style="${grad(hashH(c.who))}">${c.avatar?`<img src="${esc(c.avatar)}" alt="" loading="lazy">`:esc((c.who||'U')[0].toUpperCase())}</div><div class="dt-cmt-b"><b>${esc(c.who)}</b><small>${esc(fmtAgo(c.at))}${c.likes?' · 👍 '+fmtViews(c.likes):''}</small><p>${esc(c.text)}</p></div></div>`).join(''):'<p style="color:var(--muted);font-size:12px;padding:6px 0">Sem comentários públicos carregados.</p>'}</div>`;
 }
 function dtRelHTML(wd){
   const list=wd.related||[];
   if(wd.loadingMeta&&!list.length)return '<p style="color:var(--muted);font-size:12px">Carregando próximos vídeos…</p>';
   if(!list.length)return '<p style="color:var(--muted);font-size:12px">Use a busca do DokiTube para explorar mais criadores.</p>';
-  return `<div class="dt-rel-list">${list.map(r=>`<div class="dt-rel-item" data-dt-open="${esc(r.vid)}">
-    <div class="dt-thumb"><img src="${esc(r.thumb)}" alt="" loading="lazy">${r.dur?`<span class="dt-dur">${fmt(r.dur)}</span>`:''}</div>
-    <div><b>${esc(r.title)}</b><small>${esc(r.channel)}</small><small>${esc(fmtAgo(r.published))}</small></div>
-  </div>`).join('')}</div>`;
+  return `<div class="dt-rel-list">${list.map(r=>`<div class="dt-rel-item" data-dt-open="${esc(r.vid)}"><div class="dt-thumb"><img src="${esc(r.thumb)}" alt="" loading="lazy">${r.dur?`<span class="dt-dur">${fmt(r.dur)}</span>`:''}</div><div><b>${esc(r.title)}</b><small>${esc(r.channel)}</small><small>${esc(fmtAgo(r.published))}</small></div></div>`).join('')}</div>`;
 }
-function dtPatchWatchMeta(wd){
-  const m=$('#dtWatchMeta'),r=$('#dtWatchRel');
-  if(m)m.innerHTML=dtWatchMetaHTML(wd);
-  if(r)r.innerHTML=dtRelHTML(wd);
-}
+function dtPatchWatchMeta(wd){const m=$('#dtWatchMeta'),r=$('#dtWatchRel');if(m)m.innerHTML=dtWatchMetaHTML(wd);if(r)r.innerHTML=dtRelHTML(wd)}
 function renderDtWatch(v){
-  const wd=navState.data;const vid=wd.video.vid;
-  const originParam=location.protocol.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'';
+  const wd=navState.data,vid=wd.video.vid,originParam=location.protocol.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'';
   const embedUrl=`https://www.youtube.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1${originParam}`;
-  v.innerHTML=`<div class="page">
-    <div class="dt-watch-grid${dtState.theater?' theater':''}" id="dtWatchGrid">
-      <div>
-        <div class="dt-player">
-          <iframe id="dtFrame" src="${embedUrl}" title="${esc(wd.video.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div id="dtWatchMeta">${dtWatchMetaHTML(wd)}</div>
-      </div>
-      <aside>
-        <div class="sec-head" style="margin-top:0"><h2>A seguir no DokiTube 🎀</h2></div>
-        <div id="dtWatchRel">${dtRelHTML(wd)}</div>
-      </aside>
-    </div>
-  </div>`;
+  v.innerHTML=`<div class="page"><div class="dt-watch-grid${dtState.theater?' theater':''}" id="dtWatchGrid"><div><div class="dt-player"><iframe id="dtFrame" src="${embedUrl}" title="${esc(wd.video.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div><div id="dtWatchMeta">${dtWatchMetaHTML(wd)}</div></div><aside><div class="sec-head" style="margin-top:0"><h2>A seguir no DokiTube 🎀</h2></div><div id="dtWatchRel">${dtRelHTML(wd)}</div></aside></div></div>`;
 }
 function renderDtChannel(v){
-  const ch=navState.data;
-  const subOn=isDtSub(ch.id);
-  v.innerHTML=`<div class="banner">
-    <div class="banner-cv round" style="${grad(hashH(ch.id))}">${ch.avatar?`<img src="${esc(ch.avatar)}" alt="">`:`<span style="font-size:44px;font-weight:800">${esc((ch.name||'C')[0].toUpperCase())}</span>`}</div>
-    <div class="banner-info">
-      <div class="banner-tag">Canal · DokiTube 🎀</div>
-      <h1>${esc(ch.name)}</h1>
-      <p>${[ch.subs?fmtViews(ch.subs)+' inscritos':'',ch.vcount?ch.vcount+' vídeos':''].filter(Boolean).join(' · ')||'Criador no DokiTube'}</p>
-    </div>
-  </div>
-  <div class="b-acts">
-    <button class="dt-subbtn${subOn?' on':''}" id="dtChSubBtn">${subOn?'✓ Inscrito':'⭐ Inscrever-se'}</button>
-    <a class="btn-ghost" href="https://www.youtube.com/channel/${encodeURIComponent(ch.id)}" target="_blank" rel="noopener">↗ Abrir no YouTube</a>
-  </div>
-  <div class="page" style="padding-top:6px">
-    ${ch.desc?`<p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;max-width:740px">${esc(ch.desc.slice(0,260))}${ch.desc.length>260?'…':''}</p>`:''}
-    ${ch.loading?dtSkelGrid(6):ch.err?`<div class="empty"><b>${esc(ch.err)}</b></div>`:ch.videos.length?`<div class="dt-grid">${ch.videos.map(dtVideoCardHTML).join('')}</div>`:'<div class="empty"><b>Nenhum vídeo incorporável encontrado</b></div>'}
-  </div>`;
+  const ch=navState.data,subOn=isDtSub(ch.id);
+  v.innerHTML=`<div class="banner"><div class="banner-cv round" style="${grad(hashH(ch.id))}">${ch.avatar?`<img src="${esc(ch.avatar)}" alt="">`:`<span style="font-size:44px;font-weight:800">${esc((ch.name||'C')[0].toUpperCase())}</span>`}</div><div class="banner-info"><div class="banner-tag">Canal · DokiTube 🎀</div><h1>${esc(ch.name)}</h1><p>${[ch.subs?fmtViews(ch.subs)+' inscritos':'',ch.vcount?ch.vcount+' vídeos':''].filter(Boolean).join(' · ')||'Criador no DokiTube'}</p></div></div><div class="b-acts"><button class="dt-subbtn${subOn?' on':''}" id="dtChSubBtn">${subOn?'✓ Inscrito':'⭐ Inscrever-se'}</button><a class="btn-ghost" href="https://www.youtube.com/channel/${encodeURIComponent(ch.id)}" target="_blank" rel="noopener">↗ Abrir no YouTube</a></div><div class="page" style="padding-top:6px">${ch.desc?`<p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;max-width:740px">${esc(ch.desc.slice(0,260))}${ch.desc.length>260?'…':''}</p>`:''}${ch.loading?dtSkelGrid(6):ch.err?`<div class="empty"><b>${esc(ch.err)}</b></div>`:ch.videos.length?`<div class="dt-grid">${ch.videos.map(dtVideoCardHTML).join('')}</div>`:'<div class="empty"><b>Nenhum vídeo incorporável encontrado</b></div>'}</div>`;
 }
-
 document.addEventListener('change',e=>{
   if(e.target&&e.target.id==='dtDurSel'){dtState.durFilter=e.target.value;if(dtState.q)dtSearch(dtState.q);return}
   if(e.target&&e.target.id==='dtOrdSel'){dtState.orderFilter=e.target.value;if(dtState.q)dtSearch(dtState.q);return}
@@ -4371,83 +4203,52 @@ document.addEventListener('change',e=>{
 document.addEventListener('keydown',e=>{
   if(navState.page!=='dt_shorts'||!dtState.shorts.length)return;
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-  if(e.key==='ArrowDown'){e.preventDefault();dtStepShort(1)}
-  else if(e.key==='ArrowUp'){e.preventDefault();dtStepShort(-1)}
+  if(e.key==='ArrowDown'){e.preventDefault();dtStepShort(1)}else if(e.key==='ArrowUp'){e.preventDefault();dtStepShort(-1)}
 });
 let dtWheelTs=0,dtTouchY=0;
 document.addEventListener('wheel',e=>{
   if(navState.page!=='dt_shorts'||!dtState.shorts.length)return;
   if(e.target&&e.target.closest('.dt-sh-shelf,.gchips'))return;
   if(Math.abs(e.deltaY)<28||Date.now()-dtWheelTs<450)return;
-  dtWheelTs=Date.now();
-  dtStepShort(e.deltaY>0?1:-1);
+  dtWheelTs=Date.now();dtStepShort(e.deltaY>0?1:-1);
 },{passive:true});
-document.addEventListener('touchstart',e=>{
-  if(navState.page!=='dt_shorts'||!e.touches||!e.touches[0])return;
-  dtTouchY=e.touches[0].clientY;
-},{passive:true});
+document.addEventListener('touchstart',e=>{if(navState.page!=='dt_shorts'||!e.touches||!e.touches[0])return;dtTouchY=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{
   if(navState.page!=='dt_shorts'||!dtState.shorts.length||!dtTouchY||!e.changedTouches||!e.changedTouches[0])return;
-  const dy=dtTouchY-e.changedTouches[0].clientY;dtTouchY=0;
-  if(Math.abs(dy)>=55)dtStepShort(dy>0?1:-1);
+  const dy=dtTouchY-e.changedTouches[0].clientY;dtTouchY=0;if(Math.abs(dy)>=55)dtStepShort(dy>0?1:-1);
 },{passive:true});
 document.addEventListener('submit',e=>{
-  if(e.target&&e.target.id==='dtSearchForm'){
-    e.preventDefault();dtSearch($('#dtSearchIn').value);return;
-  }
+  if(e.target&&e.target.id==='dtSearchForm'){e.preventDefault();dtSearch($('#dtSearchIn').value);return}
   if(e.target&&e.target.id==='dtCmtForm'){
-    e.preventDefault();
-    if(navState.page!=='dt_watch')return;
-    const inp=$('#dtCmtIn');const txt=(inp.value||'').trim();if(!txt)return;
-    const vid=navState.data.video.vid;
-    dtLocalCmts[vid]=dtLocalCmts[vid]||[];
+    e.preventDefault();if(navState.page!=='dt_watch')return;
+    const inp=$('#dtCmtIn'),txt=(inp.value||'').trim();if(!txt)return;
+    const vid=navState.data.video.vid;dtLocalCmts[vid]=dtLocalCmts[vid]||[];
     dtLocalCmts[vid].unshift({who:'Você',text:txt,at:new Date().toISOString()});
     saveDtCmts();inp.value='';dtPatchWatchMeta(navState.data);toast('Comentário publicado no Clube 🎀');
   }
 });
 document.addEventListener('click',e=>{
   const el=e.target;
-  const thEl=el.closest('[data-dt-theme]');
-  if(thEl){setDtTheme(thEl.dataset.dtTheme);return}
-  const shIdxEl=el.closest('[data-dt-shidx]');
-  if(shIdxEl){dtLoadShorts(dtState.shortTopic,true,+shIdxEl.dataset.dtShidx);return}
-  const shTopEl=el.closest('[data-dt-shtopic]');
-  if(shTopEl){dtLoadShorts(shTopEl.dataset.dtShtopic,true,0);return}
-  const delL=el.closest('[data-dt-dellist]');
-  if(delL){if(confirm('Apagar esta lista de vídeos?')){dtLists=dtLists.filter(l=>l.id!==delL.dataset.dtDellist);saveDtLists();renderView();toast('Lista apagada')}return}
-  const chEl=el.closest('[data-dt-ch]');
-  if(chEl&&chEl.dataset.dtCh){e.stopPropagation();openDtChannel(chEl.dataset.dtCh,chEl.dataset.dtChn||'Criador');return}
-  const openEl=el.closest('[data-dt-open]');
-  if(openEl){const vid=openEl.dataset.dtOpen;const v=dtVideoReg.get(vid)||{vid,title:'Vídeo',channel:'YouTube',channelId:'',thumb:`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`};openDtWatch(v);return}
-  const catEl=el.closest('[data-dt-cat]');
-  if(catEl){dtLoadCat(catEl.dataset.dtCat);return}
+  const thEl=el.closest('[data-dt-theme]');if(thEl){setDtTheme(thEl.dataset.dtTheme);return}
+  const shIdxEl=el.closest('[data-dt-shidx]');if(shIdxEl){dtLoadShorts(dtState.shortTopic,true,+shIdxEl.dataset.dtShidx);return}
+  const shTopEl=el.closest('[data-dt-shtopic]');if(shTopEl){dtLoadShorts(shTopEl.dataset.dtShtopic,true,0);return}
+  const delL=el.closest('[data-dt-dellist]');if(delL){if(confirm('Apagar esta lista de vídeos?')){dtLists=dtLists.filter(l=>l.id!==delL.dataset.dtDellist);saveDtLists();renderView();toast('Lista apagada')}return}
+  const chEl=el.closest('[data-dt-ch]');if(chEl&&chEl.dataset.dtCh){e.stopPropagation();openDtChannel(chEl.dataset.dtCh,chEl.dataset.dtChn||'Criador');return}
+  const openEl=el.closest('[data-dt-open]');if(openEl){const vid=openEl.dataset.dtOpen,v=dtVideoReg.get(vid)||{vid,title:'Vídeo',channel:'YouTube',channelId:'',thumb:`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`};openDtWatch(v);return}
+  const catEl=el.closest('[data-dt-cat]');if(catEl){dtLoadCat(catEl.dataset.dtCat);return}
   if(el.closest('#dtGoShortsBtn')||el.closest('#dtOpenShortsAll')){dtLoadShorts(dtState.shortTopic,true,0);return}
   if(el.closest('#dtShBackTube')){goTab('tube');return}
   if(el.closest('#dtThemeToggle')){dtState.showThemes=!dtState.showThemes;renderView();return}
   if(el.closest('#dtFilterToggle')){dtState.showFilters=!dtState.showFilters;renderView();return}
-  if(el.closest('#dtNewListBtn')||el.closest('#dtNewListBtn2')){
-    const nm=prompt('Nome da nova lista de vídeos:');
-    if(nm&&nm.trim()){dtLists.unshift({id:'dl_'+Date.now(),name:nm.trim(),videos:[]});saveDtLists();renderView();toast('Lista criada 📋')}
-    return;
-  }
-  if(el.closest('#dtRandBtn')){
-    const pool=dtState.videos.length?dtState.videos:dtState.shorts;
-    if(pool.length){const pick=pool[Math.random()*pool.length|0];toast('🎲 Sorteado pelo Clube!');openDtWatch(pick)}
-    else toast('Carregue um feed primeiro!');
-    return;
-  }
+  if(el.closest('#dtNewListBtn')||el.closest('#dtNewListBtn2')){const nm=prompt('Nome da nova lista de vídeos:');if(nm&&nm.trim()){dtLists.unshift({id:'dl_'+Date.now(),name:nm.trim(),videos:[]});saveDtLists();renderView();toast('Lista criada 📋')}return}
+  if(el.closest('#dtRandBtn')){const pool=dtState.videos.length?dtState.videos:dtState.shorts;if(pool.length){openDtWatch(pool[Math.random()*pool.length|0]);toast('🎲 Sorteado pelo Clube!')}else toast('Carregue um feed primeiro!');return}
   if((el.closest('#dtShPrev')||el.closest('#dtShPrev2'))&&dtState.shorts.length){dtStepShort(-1);return}
   if((el.closest('#dtShNext')||el.closest('#dtShNext2'))&&dtState.shorts.length){dtStepShort(1);return}
   if(el.closest('#dtShLike')&&dtState.shorts[dtState.shortIdx]){const vid=dtState.shorts[dtState.shortIdx].vid;dtLikes[vid]=!dtLikes[vid];saveDtLikes();renderView();toast(dtLikes[vid]?'Short curtido 💖':'Curtida removida');return}
   if(el.closest('#dtShWl')&&dtState.shorts[dtState.shortIdx]){toggleDtWl(dtState.shorts[dtState.shortIdx]);return}
   if(el.closest('#dtShSub')&&dtState.shorts[dtState.shortIdx]){const s=dtState.shorts[dtState.shortIdx];toggleDtSub(s.channelId,s.channel,'');return}
   if(el.closest('#dtShOpenFull')&&dtState.shorts[dtState.shortIdx]){openDtWatch(dtState.shorts[dtState.shortIdx]);return}
-  if(el.closest('#dtShAudio')&&dtState.shorts[dtState.shortIdx]){
-    const v=dtState.shorts[dtState.shortIdx];
-    const t={id:'yt_'+v.vid,vid:v.vid,src:'yt',title:v.title,artist:v.channel,album:'DokiShorts',dur:v.dur||0,fullDur:v.dur||0,img:v.thumb,imgBig:v.thumb,h:hashH(v.vid)};
-    if(!ytSaved.some(x=>x.vid===v.vid)){ytSaved.unshift(t);saveYtSaved()}
-    regTracks([t]);playList([t],0,'DokiShorts 🎵');toast('Tocando no DokiFy 🎵');return;
-  }
+  if(el.closest('#dtShAudio')&&dtState.shorts[dtState.shortIdx]){const v=dtState.shorts[dtState.shortIdx],t={id:'yt_'+v.vid,vid:v.vid,src:'yt',title:v.title,artist:v.channel,album:'DokiShorts',dur:v.dur||0,fullDur:v.dur||0,img:v.thumb,imgBig:v.thumb,h:hashH(v.vid)};if(!ytSaved.some(x=>x.vid===v.vid)){ytSaved.unshift(t);saveYtSaved()}regTracks([t]);playList([t],0,'DokiShorts 🎵');toast('Tocando no DokiFy 🎵');return}
   if(el.closest('#dtSearchClr')||el.closest('#dtBackFeed')){dtState.q='';dtLoadCat(dtState.cat);return}
   if(el.closest('#dtRetry')){dtState.q?dtSearch(dtState.q):dtLoadCat(dtState.cat,true);return}
   if(el.closest('#dtSubToggle')&&navState.page==='dt_watch'){const wd=navState.data;toggleDtSub(wd.video.channelId,wd.video.channel,wd.channelInfo&&wd.channelInfo.avatar||'');return}
@@ -4458,50 +4259,88 @@ document.addEventListener('click',e=>{
   if(el.closest('#dtPipBtn')&&navState.page==='dt_watch'){openDtPip(navState.data.video);return}
   if(el.closest('#dtTheaterBtn')&&navState.page==='dt_watch'){dtState.theater=!dtState.theater;const g=$('#dtWatchGrid');if(g)g.classList.toggle('theater',dtState.theater);el.closest('#dtTheaterBtn').classList.toggle('on',dtState.theater);return}
   if(el.closest('#dtDescBox')&&navState.page==='dt_watch'){dtState.descOpen=!dtState.descOpen;el.closest('#dtDescBox').classList.toggle('clamp',!dtState.descOpen);return}
-  if(el.closest('#dtCopyBtn')&&navState.page==='dt_watch'){
-    const u='https://youtu.be/'+navState.data.video.vid;
-    try{navigator.clipboard.writeText(u);toast('Link copiado ✓')}catch(ex){toast(u)}
-    return;
-  }
-  if(el.closest('#dtToMusicBtn')&&navState.page==='dt_watch'){
-    const v=navState.data.video;
-    const t={id:'yt_'+v.vid,vid:v.vid,src:'yt',title:v.title,artist:v.channel,album:'DokiTube',dur:v.dur||0,fullDur:v.dur||0,img:v.thumb,imgBig:v.thumb,h:hashH(v.vid)};
-    if(!ytSaved.some(x=>x.vid===v.vid)){ytSaved.unshift(t);saveYtSaved()}
-    regTracks([t]);playList([t],0,'DokiTube 🎵');toast('Tocando no DokiFy (pode apagar a tela!) 🎵');return;
-  }
+  if(el.closest('#dtCopyBtn')&&navState.page==='dt_watch'){const u='https://youtu.be/'+navState.data.video.vid;try{navigator.clipboard.writeText(u);toast('Link copiado ✓')}catch(ex){toast(u)}return}
+  if(el.closest('#dtToMusicBtn')&&navState.page==='dt_watch'){const v=navState.data.video,t={id:'yt_'+v.vid,vid:v.vid,src:'yt',title:v.title,artist:v.channel,album:'DokiTube',dur:v.dur||0,fullDur:v.dur||0,img:v.thumb,imgBig:v.thumb,h:hashH(v.vid)};if(!ytSaved.some(x=>x.vid===v.vid)){ytSaved.unshift(t);saveYtSaved()}regTracks([t]);playList([t],0,'DokiTube 🎵');toast('Tocando no DokiFy (pode apagar a tela!) 🎵');return}
 });
 
-/* ===== SELETOR ESTILO TIKTOK (CLICAR NO NOME DOKIFY / DOKITUBE) ===== */
+/* ===== AUDIUS PAGE (MÚSICAS INTEIRAS GRÁTIS · SEM LIMITE DE COTA) ===== */
+async function loadAudius(genreId='',force=false){
+  auCache.genre=genreId;auCache.err='';
+  if(!force&&auCache.byGenre[genreId]){auCache.tracks=auCache.byGenre[genreId];auCache.loading=false;if(navState.page==='audius')renderView();return}
+  auCache.loading=true;if(navState.page==='audius')renderView();
+  try{
+    const g=AU_GENRES.find(x=>x.id===genreId);
+    const list=regTracks(g&&g.q?await AUDIUS.search(g.q):await AUDIUS.trending(genreId));
+    auCache.byGenre[genreId]=list;auCache.tracks=list;
+  }catch(e){auCache.err=e.message||'Não consegui conectar ao Audius agora.'}
+  auCache.loading=false;
+  if(navState.page==='audius')renderView();
+}
+function openAudiusPage(){
+  setNav({tab:'home',page:'audius',data:null});
+  if(!auCache.tracks.length&&!auCache.loading)loadAudius(auCache.genre);
+}
+function renderAudius(v){
+  const list=auCache.tracks||[];
+  currentList=list;currentCtx='Audius Sem Limite ♾️';
+  v.innerHTML=`<div class="banner" style="--bc:#CC0FE0">
+    <div class="banner-cv" style="background:linear-gradient(135deg,#CC0FE0,#7E1BCC);font-size:42px">♾️</div>
+    <div class="banner-info">
+      <div class="banner-tag">Motor Livre · Zero Cota</div>
+      <h1>Audius Sem Limite</h1>
+      <p>Músicas inteiras 100% grátis, sem chave, sem limite diário e toca em segundo plano.</p>
+    </div>
+  </div>
+  <div class="b-acts">
+    ${list.length?`<button class="btn-play" id="playBanner">${IC.play} Tocar tudo</button><button class="btn-ghost" id="shufBanner">${IC.shuf} Aleatório</button>`:''}
+    <button class="btn-ghost" id="retryAudius">↻ Atualizar</button>
+  </div>
+  <div class="page" style="padding-top:6px">
+    <div class="gchips" style="margin-bottom:12px">${AU_GENRES.map(g=>`<button class="gchip${auCache.genre===g.id?' on':''}" data-augenre="${esc(g.id)}">${esc(g.name)}</button>`).join('')}</div>
+    ${auCache.loading?skelRows(8):auCache.err?`<div class="empty"><b>${esc(auCache.err)}</b><button class="btn-ghost" id="retryAudius2">Tentar de novo</button></div>`
+      :list.length?`<div class="tlist">${list.map((t,i)=>trackRowHTML(t,i)).join('')}</div>`
+      :'<div class="empty"><b>Nenhuma faixa encontrada neste gênero</b></div>'}
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const el=e.target;
+  if(el.closest('[data-go="audius"]')||el.closest('#openAudiusHome')){openAudiusPage();return}
+  const ag=el.closest('[data-augenre]');
+  if(ag){loadAudius(ag.dataset.augenre);return}
+  if(el.closest('#retryAudius')||el.closest('#retryAudius2')){loadAudius(auCache.genre,true);return}
+});
+
+/* ===== SELETOR ESTILO TIKTOK (CLICAR NO NOME DOKIFY ▾) ===== */
 const BRAND_ICON_SRC=$('#brandSwitch img')?$('#brandSwitch img').src:'';
 function syncBrandSwitcher(){
-  const isShorts=navState.page==='dt_shorts';
-  const isTube=navState.tab==='tube';
-  const label=isShorts?'DokiShorts':isTube?'DokiTube':'DokiFy';
+  const isShorts=navState.page==='dt_shorts',isTube=navState.tab==='tube',isAu=navState.page==='audius';
+  const label=isShorts?'DokiShorts':isTube?'DokiTube':isAu?'Audius ♾️':'DokiFy';
   document.querySelectorAll('.brand-nm').forEach(el=>el.textContent=label);
-  document.querySelectorAll('#brandSwitch img,#mBrand img').forEach(img=>{img.src=BRAND_ICON_SRC});
   document.title=label;
   applyDtTheme();
 }
 function openModeSwitcher(){
-  const curMode=navState.page==='dt_shorts'?'shorts':navState.tab==='tube'?'tube':navState.tab==='club'?'club':'music';
+  const curMode=navState.page==='dt_shorts'?'shorts':navState.tab==='tube'?'tube':navState.page==='audius'?'audius':navState.tab==='club'?'club':'music';
   const opts=[
-    {id:'music',tab:'home',name:'DokiFy',sub:'Músicas inteiras, playlists, offline e letras',
+    {id:'music',pick:'home',name:'DokiFy Músicas',sub:'Catálogo comercial completo (Deezer + YouTube + Playlists)',
       ic:BRAND_ICON_SRC?`<img src="${BRAND_ICON_SRC}" alt="DokiFy">`:IC.music},
-    {id:'tube',tab:'tube',name:'DokiTube',sub:'Vídeos de criadores, Lives, 9 temas e canais',
+    {id:'audius',pick:'audius',name:'Audius Sem Limite ♾️',sub:'Músicas inteiras grátis · zero cota · segundo plano',
+      ic:'<span style="font-size:22px">♾️</span>'},
+    {id:'tube',pick:'tube',name:'DokiTube',sub:'Vídeos de criadores, Lives, 9 temas e canais',
       ic:IC.play},
-    {id:'shorts',tab:'shorts',name:'DokiShorts ⚡',sub:'Vídeos curtos verticais 9:16 estilo Shorts',
+    {id:'shorts',pick:'shorts',name:'DokiShorts ⚡',sub:'Vídeos curtos verticais 9:16 (swipe & rolagem)',
       ic:'<span style="font-size:22px">⚡</span>'},
-    {id:'club',tab:'club',name:'Clube Doki ✨',sub:'100+ extras: minigames, piano, poemas e temas',
+    {id:'club',pick:'club',name:'Clube Doki ✨',sub:'100+ extras: minigames, piano, poemas, temas e OTA',
       ic:'<span style="font-size:22px">🎀</span>'}
   ];
-  $('#modeBody').innerHTML=opts.map(o=>`<button class="mode-opt${curMode===o.id?' on':''}" data-mode-pick="${o.tab}">
+  $('#modeBody').innerHTML=opts.map(o=>`<button class="mode-opt${curMode===o.id?' on':''}" data-mode-pick="${o.pick}">
     <div class="mode-opt-l">
       <div class="mode-opt-ic">${o.ic}</div>
       <div><b>${o.name}</b><small>${o.sub}</small></div>
     </div>
     <div class="mode-chk">${curMode===o.id?IC.chk:''}</div>
   </button>`).join('');
-  $('#modeTitle').textContent=`Trocar aplicativo 🎀 · v${APP_VERSION}`;
+  $('#modeTitle').textContent=`Trocar modo 🎀 · v${APP_VERSION}`;
   $('#modeClose').innerHTML=IC.x;
   $('#modeOv').hidden=false;
   document.body.classList.add('mode-open');
@@ -4517,16 +4356,17 @@ $('#modeOv').onclick=e=>{if(e.target===$('#modeOv'))closeModeSwitcher()};
 document.addEventListener('click',e=>{
   const mp=e.target.closest('[data-mode-pick]');
   if(mp){
-    const tab=mp.dataset.modePick;
+    const pick=mp.dataset.modePick;
     closeModeSwitcher();
-    if(tab==='shorts'){dtLoadShorts(dtState.shortTopic,true,0);toast('Abrindo DokiShorts ⚡');return}
-    goTab(tab);
-    toast(tab==='tube'?'Alternado para DokiTube 🎀':tab==='club'?'Bem-vindo ao Clube Doki ✨':'Alternado para DokiFy 🎵');
+    if(pick==='audius'){openAudiusPage();toast('Modo Audius Sem Limite ♾️');return}
+    if(pick==='shorts'){dtLoadShorts(dtState.shortTopic,true,0);toast('Abrindo DokiShorts ⚡');return}
+    goTab(pick);
+    toast(pick==='tube'?'Alternado para DokiTube 🎀':pick==='club'?'Bem-vindo ao Clube Doki ✨':'DokiFy Músicas 🎵');
   }
 });
 
 /* ===== SISTEMA DE ATUALIZAÇÃO OTA 100% AUTOMÁTICO (Android + Windows + Linux Bazzite) ===== */
-const APP_VERSION='5.6.0';
+const APP_VERSION='6.2.2';
 // Servidor oficial de atualizações automáticas (GitHub Pages do Arthur):
 const DEFAULT_OTA_URL='https://arthurlalaista123-hub.github.io/dokify/version.json';
 const getOtaUrl=()=>LS.rawGet('dokify_ota_url').trim()||DEFAULT_OTA_URL;

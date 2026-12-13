@@ -1,5 +1,5 @@
 {
-  "version": "5.6.0",
-  "notes": "OTA 100% automático (sem clicar), DokiShorts funcionando sem estourar cota + swipe/scroll/botões pra baixo, e recuperação automática da chave YouTube.",
+  "version": "6.2.2",
+  "notes": "Chave nova do projeto dokify-2 ativa no Cloudflare Worker + fallback local (buscas e cache global de 7 dias 100% operacionais!).",
   "url": "https://arthurlalaista123-hub.github.io/dokify/index.html"
 }
