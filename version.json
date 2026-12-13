@@ -1,5 +1,5 @@
 {
-  "version": "6.4.1",
-  "notes": "Músicas do YouTube agora dão play direto e rápido sem precisar abrir a aba do vídeo + player pré-aquecido!",
+  "version": "7.0.1",
+  "notes": "Removidas as auto-playlists pré-preenchidas (Mais Ouvidas e 5 Estrelas) da Biblioteca mantendo suas próprias playlists!",
   "url": "https://arthurlalaista123-hub.github.io/dokify/index.html"
 }
